@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +26,16 @@ jobs:
         with:
           name: thesis-pdf
           path: main.pdf
+
+      # Every successful build on main replaces the "latest" release with the fresh PDF
+      - name: Publish PDF to Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp main.pdf thesis.pdf
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest thesis.pdf \
+            --target "${{ github.sha }}" \
+            --title "Thesis PDF (build #${{ github.run_number }})" \
+            --notes "Auto-built from commit ${{ github.sha }} on $(date -u +'%Y-%m-%d %H:%M UTC')."
