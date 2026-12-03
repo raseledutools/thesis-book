@@ -7,7 +7,9 @@
 \usepackage{fontspec}
 \usepackage[english, bidi=basic, provide=*]{babel}
 \babelprovide[import, onchar=ids fonts]{english}
-\IfFontExistsTF{Noto Serif}{\babelfont{rm}{Noto Serif}}{}
+\IfFontExistsTF{Times New Roman}%
+  {\babelfont{rm}{Times New Roman}}%
+  {\babelfont{rm}{TeX Gyre Termes}}
 
 \usepackage{amsmath}
 \usepackage{booktabs}
