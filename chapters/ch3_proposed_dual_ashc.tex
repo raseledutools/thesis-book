@@ -312,9 +312,9 @@ Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling fact
 where $K_{saw} = \frac{\beta \, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity factor. With $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, $t_{charge} = 5\,\mu\text{s}$, and $\beta = 1.83$, the sensitivity evaluates to $K_{saw} = 3.05\,\text{V/V}$.
 
 \subsection{Small-Signal Perturbation and Disturbance Cancellation}
-For a PWM comparator modulating switch duty cycle $D$ from error signal $E_{sign}$ and ramp height $V_{peak}$:
+In the PWM comparator stage, the active switch gate pulse is asserted whenever the sawtooth carrier $v_{saw1}(t)$ exceeds the compensator control signal $E_{sign}$ ($E_{sign} \le v_{saw1}(t)$). For a linear ramp rising from zero to peak amplitude $V_{peak}(V_{in}, I_{out})$ over switching period $T_s$, the steady-state duty cycle $D$ is governed by:
 \begin{equation}
-    D = \frac{E_{sign}}{V_{peak}(V_{in}, I_{out})}
+    D = 1 - \frac{E_{sign}}{V_{peak}(V_{in}, I_{out})}
     \label{eq:ch3_duty_static}
 \end{equation}
 Linearizing~\eqref{eq:ch3_duty_static} around the quiescent operating point ($D_0, E_{sign0}, V_{in0}, I_{out0}$) via first-order Taylor series expansion yields:
@@ -322,15 +322,15 @@ Linearizing~\eqref{eq:ch3_duty_static} around the quiescent operating point ($D_
     \tilde{d}(s) = \left.\frac{\partial D}{\partial E_{sign}}\right|_0 \tilde{e}_{sign}(s) + \left.\frac{\partial D}{\partial V_{in}}\right|_0 \tilde{v}_{in}(s) + \left.\frac{\partial D}{\partial I_{out}}\right|_0 \tilde{i}_{out}(s)
     \label{eq:ch3_duty_taylor}
 \end{equation}
-Evaluating the three partial derivatives gives the modulator gain $F_m$, line feedforward gain $K_{ff,v}$, and load feedforward gain $K_{ff,i}$:
+Evaluating the partial derivatives using $E_{sign0}/V_{peak0} = 1 - D_0$ gives the modulator gain $F_m$, line feedforward gain $K_{ff,v}$, and load feedforward gain $K_{ff,i}$:
 \begin{align}
-    F_m &= \left.\frac{\partial D}{\partial E_{sign}}\right|_0 = \frac{1}{V_{peak0}} \label{eq:ch3_Fm} \\
-    K_{ff,v} &= -\left.\frac{\partial D}{\partial V_{in}}\right|_0 = \frac{D_0 \, \alpha \, K_{saw}}{V_{peak0}} \label{eq:ch3_Kffv} \\
-    K_{ff,i} &= \left.\frac{\partial D}{\partial I_{out}}\right|_0 = \frac{D_0 \, \gamma \, K_{saw}}{V_{peak0}} \label{eq:ch3_Kffi}
+    F_m &= -\left.\frac{\partial D}{\partial E_{sign}}\right|_0 = \frac{1}{V_{peak0}} \label{eq:ch3_Fm} \\
+    K_{ff,v} &= -\left.\frac{\partial D}{\partial V_{in}}\right|_0 = \frac{(1 - D_0)\,\alpha\,K_{saw}}{V_{peak0}} \label{eq:ch3_Kffv} \\
+    K_{ff,i} &= +\left.\frac{\partial D}{\partial I_{out}}\right|_0 = \frac{(1 - D_0)\,\gamma\,K_{saw}}{V_{peak0}} \label{eq:ch3_Kffi}
 \end{align}
-Thus, the complete small-signal duty-cycle modulation equation of the Dual ASHC block is:
+Accounting for the inverting error-amplifier polarity ($\tilde{e}_{sign} = -G_c(s)H(s)\tilde{v}_{out}$), the complete small-signal duty-cycle modulation law of the Dual ASHC block becomes:
 \begin{equation}
-    \tilde{d}(s) = F_m \, \tilde{e}_{sign}(s) - K_{ff,v} \, \tilde{v}_{in}(s) + K_{ff,i} \, \tilde{i}_{out}(s)
+    \tilde{d}(s) = -F_m \, \tilde{e}_{sign}(s) - K_{ff,v} \, \tilde{v}_{in}(s) + K_{ff,i} \, \tilde{i}_{out}(s)
     \label{eq:ch3_d_tilde_total}
 \end{equation}
 
@@ -481,9 +481,9 @@ Since the modulator gain $F_m = 1/V_{peak}$ reaches its maximum at $V_{peak(\min
     \left| T_{1,\max}(j\omega_c) \right| = \left| \frac{G_c(j\omega_c)\, G_{vd}(j\omega_c)\, H(j\omega_c)}{V_{peak(\min)}(\gamma)} \right| \le 1
     \label{eq:ch3_loop_bound}
 \end{equation}
-Furthermore, to prevent comparator saturation ($E_{sign} > V_{peak}$) at maximum duty cycle $D_{\max}$ and heavy load $I_{out,\max}$, the upper bound on $\gamma$ must satisfy:
+Furthermore, to prevent operational amplifier rail saturation ($V_{peak(\max)} \le V_{\text{rail},\max}$) at minimum input voltage ($V_{in,\min}$) and maximum load current ($I_{out,\max}$), the upper design bound on $\gamma$ must satisfy:
 \begin{equation}
-    0 < \gamma \le \frac{1}{I_{out,\max}} \left( \frac{E_{sign(\max)}}{D_{\max} K_{saw}} - V_{DD} + \alpha V_{in,\min} \right)
+    0 < \gamma \le \frac{1}{I_{out,\max}} \left( \frac{V_{\text{rail},\max}}{K_{saw}} - V_{DD} + \alpha V_{in,\min} \right)
     \label{eq:ch3_gamma_bound}
 \end{equation}
 Within this analytical stability window, $\gamma =$ \valGammaOpt{} is selected via frequency-domain Bode verification across $D < 0.5$, $D = 0.5$, and $D > 0.5$ and time-domain transient optimization.
