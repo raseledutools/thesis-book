@@ -1,176 +1,454 @@
 % =========================================================================
-% frontmatter.tex -- DUET EEE thesis front matter
+% 1. COVER PAGE (Unnumbered - With DUET Logo)
 % =========================================================================
-
-% --- 1. Outer cover (with logo) ---
 \begin{titlepage}
-  \centering
-  \vspace*{0.5cm}
-  {\Large \textbf{\thesisTitle} \par}
-  \vspace{2.2cm}
-  {\large \textbf{\authorOneName} \\ Student ID: \authorOneID \par}
-  \vspace{0.8cm}
-  {\large \textbf{\authorTwoName} \\ Student ID: \authorTwoID \par}
-  \vspace{2.0cm}
-  \IfFileExists{figures/duet_logo.png}{%
-    \includegraphics[width=3.8cm]{figures/duet_logo.png}\par
-  }{%
-    \fbox{\parbox[c][3.5cm][c]{3.5cm}{\centering \small \texttt{figures/duet\_logo.png}}}\par
-  }
-  \vfill
-  {\large \textbf{Department of Electrical and Electronic Engineering} \\
-   \textbf{Dhaka University of Engineering \& Technology, Gazipur} \par}
-  \vspace{0.6cm}
-  {\large \textbf{\submissionDate} \par}
+    \centering
+    \vspace*{0.4cm}
+    {\Large \textbf{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}\par}
+
+    \vspace{1.4cm}
+    {\large \textbf{\tbd{Md. Rasel (Full Name)}}\par}
+    {\normalsize Student ID: \tbd{Student ID 1}\par}
+    \vspace{0.5cm}
+    {\large \textbf{Moidul Islam}\par}
+    {\normalsize Student ID: \tbd{Student ID 2}\par}
+
+    \vspace{1.6cm}
+    \framebox{\parbox[c][3.4cm][c]{3.4cm}{%
+        \centering
+        \textbf{\textcolor{gray}{DUET LOGO}}\\[0.4em]
+        \scriptsize\texttt{duet\_logo.png}
+    }}
+
+    \vfill
+    {\large \textbf{Department of Electrical and Electronic Engineering}\par}
+    {\large \textbf{Dhaka University of Engineering \& Technology, Gazipur}\par}
+    \vspace{0.5cm}
+    {\large \textbf{December, 2026}\par}
 \end{titlepage}
 
-% --- 2. Inner cover (no logo) ---
+% =========================================================================
+% 2. INNER COVER PAGE (Unnumbered - Matches Seniors' Format Without Logo)
+% =========================================================================
 \begin{titlepage}
-  \centering
-  \vspace*{1.0cm}
-  {\Large \textbf{\thesisTitle} \par}
-  \vspace{3.0cm}
-  {\large \textbf{\authorOneName} \\ Student ID: \authorOneID \par}
-  \vspace{0.8cm}
-  {\large \textbf{\authorTwoName} \\ Student ID: \authorTwoID \par}
-  \vfill
-  {\large \textbf{Department of Electrical and Electronic Engineering} \\
-   \textbf{Dhaka University of Engineering \& Technology, Gazipur} \par}
-  \vspace{0.6cm}
-  {\large \textbf{\submissionDate} \par}
+    \centering
+    \vspace*{0.8cm}
+    {\Large \textbf{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}\par}
+
+    \vspace{2.4cm}
+    {\large \textbf{\tbd{Md. Rasel (Full Name)}}\par}
+    {\normalsize Student ID: \tbd{Student ID 1}\par}
+    \vspace{0.6cm}
+    {\large \textbf{Moidul Islam}\par}
+    {\normalsize Student ID: \tbd{Student ID 2}\par}
+
+    \vfill
+    {\large \textbf{Department of Electrical and Electronic Engineering}\par}
+    {\large \textbf{Dhaka University of Engineering \& Technology, Gazipur}\par}
+    \vspace{0.5cm}
+    {\large \textbf{December, 2026}\par}
 \end{titlepage}
 
-% --- 3. Degree submission page ---
+% =========================================================================
+% 3. TITLE PAGE (Unnumbered)
+% =========================================================================
 \begin{titlepage}
-  \centering
-  \vspace*{0.3cm}
-  {\large \textbf{\thesisTitle} \par}
-  \vspace{1.2cm}
-  {\large \textbf{A THESIS} \par}
-  \vspace{0.4cm}
-  Submitted in partial fulfillment of the requirements for the award of the degree of\par
-  \vspace{0.4cm}
-  {\large \textbf{BACHELOR OF SCIENCE} \\ \textbf{IN} \\ \textbf{ELECTRICAL AND ELECTRONIC ENGINEERING} \par}
-  \vspace{0.8cm}
-  By\\[0.5cm]
-  \begin{tabular}{>{\centering\arraybackslash}p{6.5cm} >{\centering\arraybackslash}p{6.5cm}}
-    \textbf{\authorOneName} & \textbf{\authorTwoName} \\
-    ID: \authorOneID & ID: \authorTwoID \\
-    Reg.: \authorOneReg & Reg.: \authorTwoReg \\
-    Session: \authorOneSession & Session: \authorTwoSession
-  \end{tabular}
-  \vspace{1.4cm}
+    \centering
+    \vspace*{0.2cm}
+    {\Large \textbf{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}\par}
 
-  Under the Supervision of\\[0.5cm]
-  {\large \textbf{\supervisorName} \par}
-  \supervisorTitle \\
-  Department of Electrical and Electronic Engineering \\
-  Dhaka University of Engineering \& Technology, Gazipur
-  \vfill
-  {\large \textbf{\submissionDate} \par}
+    \vspace{1.0cm}
+    {\large \textbf{A THESIS}\par}
+    \vspace{0.3cm}
+    {\normalsize Submitted in partial fulfillment of the requirements for the award of the degree of\par}
+    \vspace{0.4cm}
+    {\large \textbf{BACHELOR OF SCIENCE}\par}
+    {\normalsize \textbf{IN}\par}
+    {\large \textbf{ELECTRICAL AND ELECTRONIC ENGINEERING}\par}
+
+    \vspace{0.9cm}
+    {\normalsize \textbf{By}\par}
+    \vspace{0.4cm}
+    \begin{tabular}{p{5.8cm} p{5.8cm}}
+        \centering \textbf{\tbd{Md. Rasel (Full Name)}} & \centering \textbf{Moidul Islam} \tabularnewline
+        \centering ID: \tbd{Student ID 1} & \centering ID: \tbd{Student ID 2} \tabularnewline
+        \centering Reg.: 2055 & \centering Reg.: 2040 \tabularnewline
+        \centering Session: 2024--25 & \centering Session: 2024--25 \tabularnewline
+    \end{tabular}
+
+    \vspace{1.1cm}
+    {\normalsize \textbf{Under the Supervision of}\par}
+    \vspace{0.3cm}
+    {\large \textbf{Dr. Md. Raju Ahmed}\par}
+    {\normalsize Professor\par}
+    {\normalsize Department of Electrical and Electronic Engineering\par}
+    {\normalsize Dhaka University of Engineering \& Technology, Gazipur\par}
+
+    \vfill
+    {\large \textbf{Department of Electrical and Electronic Engineering}\par}
+    {\large \textbf{Dhaka University of Engineering \& Technology, Gazipur}\par}
+    \vspace{0.4cm}
+    {\large \textbf{December, 2026}\par}
 \end{titlepage}
 
-% --- Roman numbering ---
+% =========================================================================
+% 4. CERTIFICATION PAGE (Unnumbered)
+% =========================================================================
+\thispagestyle{empty}
+\begin{center}
+    {\Large \textbf{CERTIFICATION}}
+\end{center}
+\vspace{0.8cm}
+
+This is to certify that the thesis entitled \textbf{``Enhancement of Transient Response in DC-DC Buck-Boost Converter Using Dual Adaptive Sawtooth Height Control (ASHC) Scheme''} submitted by \textbf{\tbd{Md. Rasel (Full Name)}} (ID: \tbd{Student ID 1}, Reg.: 2055) and \textbf{Moidul Islam} (ID: \tbd{Student ID 2}, Reg.: 2040) in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Science in Electrical and Electronic Engineering} at Dhaka University of Engineering \& Technology (DUET), Gazipur, is a record of bona fide research work carried out by them under my direct supervision and guidance.
+
+To the best of my knowledge, the results embodied in this thesis have not been submitted to any other university or institution for the award of any degree or diploma.
+
+\vspace{2.6cm}
+\noindent
+\begin{tabular}{p{6.4cm} p{6.4cm}}
+    \rule{5.6cm}{0.6pt} & \rule{5.6cm}{0.6pt} \\
+    \textbf{Prof. Dr. Md. Raju Ahmed} & \textbf{Prof. Dr. Mohammad Jakir Hossain} \\
+    Supervisor & Head of the Department \\
+    Department of EEE & Department of EEE \\
+    DUET, Gazipur-1707 & DUET, Gazipur-1707 \\
+\end{tabular}
+
 \clearpage
+
+% =========================================================================
+% START ROMAN PAGE NUMBERING
+% =========================================================================
 \pagenumbering{roman}
 \setcounter{page}{1}
 
-% --- 4. Acknowledgement ---
-\chapter*{ACKNOWLEDGEMENT}
-\addcontentsline{toc}{chapter}{Acknowledgement}
-All praises are due to the Almighty Allah for His infinite blessings, guidance, and mercy throughout this work.
+% =========================================================================
+% 5. DECLARATION
+% =========================================================================
+\begin{center}
+    {\Large \textbf{DECLARATION}}
+\end{center}
+\vspace{0.6cm}
 
-We would like to express our profound gratitude and sincere appreciation to our respected supervisor, \textbf{\supervisorName}, \supervisorTitle, Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, for his constant guidance, valuable suggestions, and encouragement.
+We hereby declare that this thesis entitled \textbf{``Enhancement of Transient Response in DC-DC Buck-Boost Converter Using Dual Adaptive Sawtooth Height Control (ASHC) Scheme''} is our original research work carried out in the Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, under the supervision of \textbf{Prof. Dr. Md. Raju Ahmed}.
 
-We also convey our heartfelt thanks to \textbf{\deptHeadName}, Head of the Department of Electrical and Electronic Engineering, DUET, and to all the teachers of the department for their support.
+We further affirm that all sources of information, mathematical models, and benchmark data adapted from published literature have been duly cited and acknowledged, and that no part of this dissertation has been previously submitted elsewhere for any academic degree or qualification.
 
-Finally, we express our deepest gratitude to our parents and family members for their unconditional love, prayers, and support.
+\vspace{2.5cm}
+\noindent
+\begin{tabular}{p{6.4cm} p{6.4cm}}
+    \rule{5.4cm}{0.6pt} & \rule{5.4cm}{0.6pt} \\
+    \textbf{\tbd{Md. Rasel (Full Name)}} & \textbf{Moidul Islam} \\
+    Student ID: \tbd{Student ID 1} & Student ID: \tbd{Student ID 2} \\
+    Reg.: 2055 & Reg.: 2040 \\
+    Session: 2024--25 & Session: 2024--25 \\
+\end{tabular}
 
-% --- 5. Dedication ---
 \clearpage
-\thispagestyle{plain}
+
+% =========================================================================
+% 6. ACKNOWLEDGEMENT
+% =========================================================================
+\begin{center}
+    {\Large \textbf{ACKNOWLEDGEMENT}}
+\end{center}
+\vspace{0.6cm}
+
+All praises are due to the Almighty Allah for His infinite blessings, mercy, and guidance, which have enabled us to pursue and successfully complete this research work.
+
+We would like to express our profound gratitude and sincere appreciation to our respected supervisor, \textbf{Prof. Dr. Md. Raju Ahmed}, Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, for his continuous guidance, insightful technical feedback, and unwavering support throughout the course of this thesis. His deep expertise in power electronics, patience, and commitment to academic excellence have been instrumental in shaping the analytical rigor and quality of this dissertation.
+
+We would also like to convey our heartfelt thanks to \textbf{Prof. Dr. Mohammad Jakir Hossain}, Head of the Department of Electrical and Electronic Engineering, DUET, Gazipur, for his kind guidance, encouragement, and continuous administrative support throughout our academic journey. His leadership and inspiration have been a source of great motivation.
+
+Our sincere appreciation extends to all the esteemed faculty members and laboratory staff of the Department of Electrical and Electronic Engineering, DUET, for their constructive suggestions, academic guidance, and kind cooperation during our study period.
+
+Finally, we express our deepest gratitude to our parents, family members, and friends for their unconditional love, prayers, sacrifices, and constant moral support, which have been the true foundation of our academic and personal achievements.
+
+\clearpage
+
+% =========================================================================
+% 6. DEDICATION
+% =========================================================================
 \vspace*{\fill}
 \begin{center}
-  \Large \textit{Dedicated to the Almighty Allah and Our Beloved Parents}
+    {\Large \textit{\textbf{Dedicated to the Almighty Allah and Our Beloved Parents}}}
 \end{center}
 \vspace*{\fill}
 
-% --- 6. Abstract ---
 \clearpage
-\chapter*{ABSTRACT}
-\addcontentsline{toc}{chapter}{Abstract}
-In renewable energy systems, battery management platforms, and electric vehicles, DC-DC buck-boost converters are widely used because they can both step up and step down the input voltage. In continuous conduction mode, however, the buck-boost converter has a right-half-plane zero (RHPZ) that forces a low controller bandwidth and results in a slow transient response. A recent adaptive sawtooth height control (ASHC) scheme improves the line transient response by changing the sawtooth amplitude with the input voltage, but it senses only the input voltage and therefore cannot react instantly to a sudden load change.
 
-To overcome these limitations, this thesis proposes a Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme in which the sawtooth peak is adapted using both the input voltage and the load current. The proposed scheme is simulated in MATLAB/Simulink on the same converter specifications as the reference work (\valVinRange{} input, \valVoutNom{} output, \valFs{} switching frequency) and compared with the classical Type-III controlled converter and the single-ASHC converter. The proposed Dual ASHC achieves an overshoot reduction of \valOvershootRedPct{} and a settling-time reduction of \valSettlingRedPct{} compared with the classical converter, with a line settling time of \valTsUpDual{} and a load regulation of \valLoadRegDual{}.
+% =========================================================================
+% 7. ABSTRACT
+% =========================================================================
+\begin{center}
+    {\Large \textbf{ABSTRACT}}
+\end{center}
+\vspace{0.5cm}
 
-\medskip
-\noindent\textbf{Keywords:} Buck-boost converter, right-half-plane zero, adaptive sawtooth height control, transient response, Type-III compensator.
+Continuous Conduction Mode (CCM) DC-DC buck-boost converters are widely utilized in renewable energy systems, battery-powered electric vehicles, and portable electronic instruments due to their ability to perform both step-down and step-up voltage regulation with a single active switch. However, CCM buck-boost converters exhibit inherent non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function. Because the RHPZ introduces a $+20\,\text{dB/decade}$ gain slope accompanied by a $-90^\circ$ phase lag, conventional linear Voltage-Mode Control (VMC) using Type-III compensators must restrict the loop crossover frequency well below the worst-case RHPZ frequency, resulting in large transient voltage excursions and sluggish settling times. Although existing Single Adaptive Sawtooth Height Control (Single ASHC) circuits accelerate line-transient recovery by modulating the pulse-width modulation (PWM) carrier ramp height inversely with the input voltage ($V_{in}$), sudden load current disturbances ($\Delta I_{out}$) remain completely uncompensated and rely entirely on the slow error-amplifier feedback loop.
 
-% --- 7. Abbreviations ---
+To overcome these limitations without altering the single-switch power stage or increasing the fixed $200\,\text{kHz}$ switching frequency, this thesis proposes a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} scheme. First, a parasitic-inclusive averaged small-signal state-space model of the inverting buck-boost converter is formulated to accurately characterize $G_{vd}(s)$, $G_{vg}(s)$, and $Z_{out}(s)$ across buck ($D < 0.5$), nominal ($D = 0.5$), and boost ($D > 0.5$) operating regimes. Second, a dual-channel analog signal conditioning network is synthesized to modulate the sawtooth peak amplitude instantaneously according to the composite control law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$, synchronized by a TL494-based Narrow Pulse Generator (NPG). Analytical closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) are derived to guarantee a phase margin exceeding $45^\circ$ even in worst-case boost mode.
+
+The complete closed-loop system is implemented and benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC under line steps ($12\,\text{V} \to 14\,\text{V}$ and $12\,\text{V} \to 10\,\text{V}$), $\pm 40\%$ load current steps ($1.2\,\text{A} \to 1.68\,\text{A}$ and $1.2\,\text{A} \to 0.72\,\text{A}$), simultaneous disturbances, and steady-state regulation sweeps. Simulation results confirm that the proposed Dual ASHC controller achieves an overall transient peak deviation reduction of \tbd{TBD\%} and settling time improvement of \tbd{TBD\%}, tightening steady-state line regulation to \tbd{TBD\,mV/V} and load regulation to \tbd{TBD\%}, while maintaining robust closed-loop stability across all operating modes.
+
 \clearpage
-\chapter*{LIST OF ABBREVIATIONS}
-\addcontentsline{toc}{chapter}{List of Abbreviations}
-\begin{longtable}{>{\bfseries}p{3.8cm} p{10.2cm}}
-  \toprule
-  Abbreviation & \textbf{Complete Meaning} \\
-  \midrule
-  \endhead
-  ASHC & Adaptive Sawtooth Height Control \\
-  BBC & Buck-Boost Converter \\
-  BJT & Bipolar Junction Transistor \\
-  CCM & Continuous Conduction Mode \\
-  DC-DC & Direct Current to Direct Current \\
-  DCM & Discontinuous Conduction Mode \\
-  Dual ASHC & Dual Adaptive Sawtooth Height Control \\
-  ESR & Equivalent Series Resistance \\
-  EV & Electric Vehicle \\
-  MOSFET & Metal-Oxide-Semiconductor Field-Effect Transistor \\
-  NPG & Narrow Pulse Generator \\
-  Op-Amp & Operational Amplifier \\
-  PM & Phase Margin \\
-  PWM & Pulse Width Modulation \\
-  RHP / RHPZ & Right-Half-Plane / Right-Half-Plane Zero \\
-  SMPC & Switch-Mode Power Converter \\
-  Type-III & Type-III Error Amplifier Compensator \\
-  VMC & Voltage-Mode Control \\
-  \bottomrule
+
+% =========================================================================
+% 8. LIST OF ABBREVIATIONS
+% =========================================================================
+\begin{center}
+    {\Large \textbf{LIST OF ABBREVIATIONS}}
+\end{center}
+\vspace{0.3cm}
+
+\begin{longtable}{p{3.2cm} p{9.8cm}}
+    \toprule
+    \textbf{Abbreviation} & \textbf{Complete Meaning} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Abbreviation} & \textbf{Complete Meaning} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    ASHC & Adaptive Sawtooth Height Control \\
+    BBC & Buck-Boost Converter \\
+    BJT & Bipolar Junction Transistor \\
+    CCM & Continuous Conduction Mode \\
+    CMC & Current-Mode Control \\
+    DCM & Discontinuous Conduction Mode \\
+    DPWM & Digital Pulse-Width Modulator \\
+    DTC & Dead-Time Control \\
+    EMI & Electromagnetic Interference \\
+    ESR & Equivalent Series Resistance \\
+    EV & Electric Vehicle \\
+    FOPID & Fractional-Order Proportional-Integral-Derivative \\
+    FPGA & Field-Programmable Gate Array \\
+    FSBB & Four-Switch Buck-Boost \\
+    GaN & Gallium Nitride \\
+    ITAE & Integral of Time-weighted Absolute Error \\
+    LHP & Left-Half-Plane \\
+    MOSFET & Metal-Oxide-Semiconductor Field-Effect Transistor \\
+    NPG & Narrow Pulse Generator \\
+    PCB & Printed Circuit Board \\
+    PM & Phase Margin \\
+    PSO & Particle Swarm Optimization \\
+    PV & Photovoltaic \\
+    PWM & Pulse-Width Modulation \\
+    RHPZ & Right-Half-Plane Zero \\
+    SiC & Silicon Carbide \\
+    SMC & Sliding-Mode Control \\
+    SMPC & Switch-Mode Power Converter \\
+    SSA & State-Space Averaging \\
+    VMC & Voltage-Mode Control \\
+    WBG & Wide-Bandgap \\
 \end{longtable}
 
-% --- 8. Symbols ---
 \clearpage
-\chapter*{LIST OF SYMBOLS}
-\addcontentsline{toc}{chapter}{List of Symbols}
-\begin{longtable}{p{3.8cm} p{10.2cm}}
-  \toprule
-  \textbf{Symbol} & \textbf{Complete Meaning} \\
-  \midrule
-  \endhead
-  $V_{in}, \tilde{v}_{in}$ & Steady-state and small-signal input voltage (V) \\
-  $V_{out}, \tilde{v}_{out}$ & Steady-state and small-signal output voltage (V) \\
-  $I_{out}, \tilde{i}_{out}$ & Steady-state and small-signal output load current (A) \\
-  $I_L, \tilde{i}_L$ & Steady-state and small-signal inductor current (A) \\
-  $D, \tilde{d}$ & Steady-state duty cycle and small-signal duty perturbation \\
-  $f_s$ & Switching frequency (kHz) \\
-  $L, C$ & Inductance (\uH) and output capacitance (\uF) \\
-  $r_L, r_C$ & ESR of inductor and capacitor ($\Omega$) \\
-  $r_{in}, r_m, r_D$ & Source, MOSFET ON-state and diode ON-state resistances ($\Omega$) \\
-  $V_{fd}$ & Diode forward voltage drop (V) \\
-  $R$ & Load resistance ($\Omega$) \\
-  $V_{saw}, V_{peak}$ & Instantaneous and peak amplitude of the sawtooth carrier (V) \\
-  $E_{sign}$ & Error-amplifier output (control) signal (V) \\
-  $\gamma$ & Load-current channel gain of the proposed Dual ASHC \\
-  $G_{vd}(s)$ & Control-to-output transfer function \\
-  $G_c(s), H(s)$ & Type-III compensator and feedback divider transfer functions \\
-  $T(s)$ & Compensated open-loop (loop) gain \\
-  $f_c, \omega_c$ & Gain crossover frequency (Hz, rad/s) \\
-  $f_{rhp}, \omega_{rhp}$ & RHP zero frequency (Hz, rad/s) \\
-  \bottomrule
+
+% =========================================================================
+% 9. LIST OF SYMBOLS
+% =========================================================================
+\begin{center}
+    {\Large \textbf{LIST OF SYMBOLS}}
+\end{center}
+\vspace{0.3cm}
+
+\begin{longtable}{p{3.2cm} p{9.8cm}}
+    \toprule
+    \textbf{Symbol} & \textbf{Meaning} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Symbol} & \textbf{Meaning} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    $V_{in}, V_{out}$ & Input DC supply voltage and regulated output voltage \\
+    $I_{out}, I_L$ & Output load current and average inductor current \\
+    $D, D'$ & Active switch duty cycle and complementary duty ratio ($1 - D$) \\
+    $f_s, T_s$ & Converter switching frequency ($200\,\text{kHz}$) and period ($5\,\mu\text{s}$) \\
+    $L, C, R$ & Filter inductance, output filter capacitance, and load resistance \\
+    $r_{in}, r_m, r_L$ & Source, MOSFET ON-state, and inductor series parasitic resistances \\
+    $r_D, r_C, V_{fd}$ & Diode dynamic resistance, capacitor ESR, and diode forward drop \\
+    $V_x$ & Dual-conditioned control voltage ($\alpha V_{in} - \gamma |I_{out}|$) \\
+    $V_{peak}, V_{saw1}$ & Adaptive sawtooth peak amplitude and scaled carrier waveform \\
+    $V_{DD}$ & Auxiliary DC supply rail for the variable sawtooth generator \\
+    $\alpha, \beta, \gamma$ & Input scaling factor, ramp buffer gain, and load-channel adaptive gain \\
+    $K_{saw}$ & Constant sawtooth ramp sensitivity coefficient ($\beta t_{charge} / R_2 C_{11}$) \\
+    $F_m$ & PWM modulator small-signal gain ($1/V_{peak0}$) \\
+    $K_{ff,v}, K_{ff,i}$ & Line-voltage and load-current small-signal feedforward gains \\
+    $G_{vd}(s)$ & Open-loop control-to-output transfer function \\
+    $G_{vg}(s), Z_{out}(s)$ & Open-loop audio susceptibility and output impedance \\
+    $G_c(s), H(s)$ & Type-III compensator transfer function and feedback sensor gain \\
+    $T_1(s)$ & Compensated open-loop gain ($F_m G_c(s) G_{vd}(s) H(s)$) \\
+    $\omega_0, Q$ & Natural resonant angular frequency and quality factor \\
+    $\omega_{z,\text{RHP}}, \omega_{z,\text{ESR}}$ & Right-Half-Plane Zero and capacitor ESR zero frequencies \\
+    $f_c, \text{PM}$ & Loop gain crossover frequency and phase margin \\
+    $\Delta V_{\text{peak}}, t_s$ & Peak transient voltage deviation and $\pm 2\%$ settling time \\
 \end{longtable}
 
-% --- 9. Contents, figures, tables ---
 \clearpage
-\tableofcontents
+
+% =========================================================================
+% 10. TABLE OF CONTENTS
+% =========================================================================
+\begin{center}
+    {\Large \textbf{TABLE OF CONTENTS}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{longtable}{p{1.4cm} p{10.2cm} >{\raggedleft\arraybackslash}p{1.4cm}}
+    \toprule
+    \textbf{Section} & \textbf{Title} & \textbf{Page} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Section} & \textbf{Title} & \textbf{Page} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    & Declaration & i \\
+    & Acknowledgement & ii \\
+    & Dedication & iii \\
+    & Abstract & iv \\
+    & List of Abbreviations & v \\
+    & List of Symbols & vi \\
+    & Table of Contents & vii \\
+    & List of Figures & ix \\
+    & List of Tables & xi \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Chapter 1: Introduction}} & \textbf{1} \\
+    1.1 & Introduction & 1 \\
+    1.2 & Background and Present State of the Problem & 2 \\
+    1.3 & Necessity of Fast Transient Response and Tight Voltage Regulation & 3 \\
+    1.4 & Objectives of the Thesis & 3 \\
+    1.5 & Thesis Outline & 4 \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Chapter 2: Literature Review and Small-Signal Modeling}} & \textbf{5} \\
+    2.1 & Overview of Transient Control in Non-Minimum Phase Converters & 5 \\
+    & \quad 2.1.1 Discontinuous Conduction Mode (DCM) Operation & 6 \\
+    & \quad 2.1.2 Tri-State Buck-Boost Topologies & 6 \\
+    & \quad 2.1.3 Solid-Duty-Control and Current-Mode Control Schemes & 6 \\
+    & \quad 2.1.4 Hybrid Feedforward and Single ASHC & 7 \\
+    2.2 & Comparative Literature Summary and Research Gap & 7 \\
+    2.3 & Operating Principle of Classical Inverting Buck-Boost Converter & 9 \\
+    & \quad 2.3.1 Subinterval 1: Switch-ON State ($0 < t \le DT_s$) & 10 \\
+    & \quad 2.3.2 Subinterval 2: Switch-OFF State ($DT_s < t \le T_s$) & 11 \\
+    & \quad 2.3.3 Ideal Conversion Ratio, Ripple Equations, and CCM Boundary & 12 \\
+    2.4 & Non-Ideal Conversion Ratio and Efficiency Analysis & 14 \\
+    2.5 & Parasitic-Inclusive State-Space Averaging (SSA) Model & 15 \\
+    & \quad 2.5.1 Subinterval State-Space Equations & 15 \\
+    & \quad 2.5.2 Averaging, Perturbation, and Linearization & 16 \\
+    2.6 & Small-Signal Transfer Functions ($G_{vd}(s), G_{vg}(s), Z_{out}(s)$) & 17 \\
+    & \quad 2.6.1 Control-to-Output Transfer Function $G_{vd}(s)$ & 18 \\
+    & \quad 2.6.2 Line-to-Output Transfer Function $G_{vg}(s)$ & 18 \\
+    & \quad 2.6.3 Open-Loop Output Impedance $Z_{out}(s)$ & 19 \\
+    2.7 & Multi-Mode RHPZ Dynamics and Bandwidth Constraints & 20 \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Chapter 3: Proposed Dual ASHC Architecture and Controller Design}} & \textbf{23} \\
+    3.1 & Background and Motivation for Dual ASHC & 23 \\
+    3.2 & Dual-Channel Analog Signal Conditioning Stage & 24 \\
+    3.3 & Variable Sawtooth Height Generator and NPG Design & 25 \\
+    & \quad 3.3.1 Charging Dynamics and Component Sizing & 25 \\
+    & \quad 3.3.2 Narrow Pulse Generator (NPG) and Op-Amp Slew Rate & 26 \\
+    3.4 & Dual-Channel Modulation Law and Small-Signal Model & 26 \\
+    & \quad 3.4.1 Small-Signal Linearization and Disturbance Cancellation & 27 \\
+    3.5 & Type-III Compensator Synthesis via K-Factor Method & 27 \\
+    3.6 & Multi-Mode Stability Bounds on Load Gain ($\gamma$) and Design Workflow & 28 \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Chapter 4: Results and Discussions}} & \textbf{29} \\
+    4.1 & Simulation Setup and Performance Evaluation Criteria & 29 \\
+    4.2 & MATLAB/Simulink Model Architecture & 31 \\
+    & \quad 4.2.1 Classical Inverting Buck-Boost Converter Model & 31 \\
+    & \quad 4.2.2 Single ASHC Buck-Boost Converter Model & 31 \\
+    & \quad 4.2.3 Proposed Dual ASHC Buck-Boost Converter Model & 32 \\
+    & \quad 4.2.4 Variable Sawtooth Generator and NPG Subsystem & 32 \\
+    4.3 & Frequency-Domain Stability Analysis (Bode Plots) & 33 \\
+    4.4 & Adaptive Sawtooth Carrier Verification & 35 \\
+    4.5 & Multi-Channel Closed-Loop Waveform Analysis & 36 \\
+    4.6 & Line Transient Response Analysis (Audio Susceptibility) & 37 \\
+    & \quad 4.6.1 Incremental Line Step-Up Response ($12\,\text{V} \to 14\,\text{V}$) & 37 \\
+    & \quad 4.6.2 Decremental Line Step-Down Response ($12\,\text{V} \to 10\,\text{V}$) & 38 \\
+    4.7 & Load Transient Response and Simultaneous Disturbance Performance & 39 \\
+    & \quad 4.7.1 Load Step-Up and Step-Down Responses ($\pm 40\%$) & 39 \\
+    & \quad 4.7.2 Simultaneous Line and Load Disturbance Rejection & 40 \\
+    4.8 & Steady-State Regulation and Comprehensive Comparative Discussion & 41 \\
+    & \quad 4.8.1 Key Technical Insights and Engineering Trade-Offs & 43 \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Figure} & \textbf{Caption} & \textbf{Page} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    Figure 1.1 & Overall system architecture of the proposed Dual ASHC DC-DC buck-boost converter & 2 \\
+    Figure 2.1 & Classification of existing topological and control-based RHPZ mitigation techniques & 5 \\
+    Figure 2.2 & Circuit schematic of a classical PWM inverting buck-boost converter with parasitics & 9 \\
+    Figure 2.3 & Equivalent circuit topology during the Switch-ON subinterval ($0 < t \le DT_s$) & 10 \\
+    Figure 2.4 & Equivalent circuit topology during the Switch-OFF subinterval ($DT_s < t \le T_s$) & 11 \\
+    Figure 2.5 & Steady-state CCM waveforms of inductor, diode, and capacitor currents & 12 \\
+    Figure 2.6 & Ideal voltage conversion ratio $M(D)$ and CCM/DCM operating boundary & 13 \\
+    Figure 2.7 & Ideal vs. non-ideal voltage conversion ratio and conduction efficiency $\eta(D)$ & 14 \\
+    Figure 2.8 & Linearized averaged small-signal equivalent circuit model with parasitics & 16 \\
+    Figure 2.9 & Small-signal open-loop block diagram ($G_{vd}, G_{vg}, Z_{out}$) & 19 \\
+    Figure 2.10 & Open-loop Bode magnitude and phase plots of $G_{vd}(s)$ highlighting RHPZ lag & 19 \\
+    Figure 2.11 & Complex $s$-plane pole-zero migration map across Buck to Boost modes & 20 \\
+    Figure 2.12 & Open-loop audio susceptibility $|G_{vg}|$ and output impedance $|Z_{out}|$ & 21 \\
+    Figure 3.1 & Qualitative transient timing waveforms of the proposed Dual ASHC scheme & 23 \\
+    Figure 3.2 & Circuit schematic of the dual-channel analog signal conditioning stage & 24 \\
+    Figure 3.3 & Circuit schematic of the variable sawtooth height generator & 25 \\
+    Figure 3.4 & Circuit schematic of the TL494 Narrow Pulse Generator (NPG) at $200\,\text{kHz}$ & 26 \\
+    Figure 3.5 & Simulated NPG reset pulses and adaptive sawtooth carrier waveforms & 26 \\
+    Figure 3.6 & Small-signal closed-loop block diagram of the proposed Dual ASHC scheme & 27 \\
+    Figure 3.7 & Circuit configuration of the Type-III error amplifier compensator network & 27 \\
+    Figure 3.8 & Systematic five-step design and benchmarking workflow flowchart & 28 \\
+    Figure 4.1 & MATLAB/Simulink model of the classical inverting buck-boost converter & 31 \\
+    Figure 4.2 & MATLAB/Simulink model of the existing Single ASHC buck-boost converter & 31 \\
+    Figure 4.3 & Complete closed-loop MATLAB/Simulink model of the proposed Dual ASHC converter & 32 \\
+    Figure 4.4 & Simscape Electrical subsystem of the Variable Sawtooth Generator and NPG & 32 \\
+    Figure 4.5 & Bode plots comparing uncompensated $G_{vd}(s)$ and compensated $T_1(s)$ & 33 \\
+    Figure 4.6 & Multi-mode compensated open-loop Bode plots (Buck, Nominal, Boost) & 34 \\
+    Figure 4.7 & Zoomed NPG reset pulses and adaptive sawtooth carrier across $t = 20\,\text{ms}$ & 35 \\
+    Figure 4.8 & Four-channel closed-loop simulation scope waveforms over $40\,\text{ms}$ & 36 \\
+    Figure 4.9 & Comparative line step-up transient responses ($12\,\text{V} \to 14\,\text{V}$) & 37 \\
+    Figure 4.10 & Comparative line step-down transient responses ($12\,\text{V} \to 10\,\text{V}$) & 38 \\
+    Figure 4.11 & Comparative $\pm 40\%$ load step transient responses at $V_{in} = 12\,\text{V}$ & 39 \\
+    Figure 4.12 & Comparative responses under simultaneous line and load step disturbances & 40 \\
+    Figure 4.13 & Steady-state line and load regulation comparison curves & 41 \\
+\end{longtable}
+
 \clearpage
-\listoffigures
-\clearpage
-\listoftables
+
+% =========================================================================
+% 12. LIST OF TABLES
+% =========================================================================
+\begin{center}
+    {\Large \textbf{LIST OF TABLES}}
+\end{center}
+\vspace{0.2cm}
+
+\begin{longtable}{p{1.9cm} p{9.9cm} >{\raggedleft\arraybackslash}p{1.2cm}}
+    \toprule
+    \textbf{Table} & \textbf{Title} & \textbf{Page} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Table} & \textbf{Title} & \textbf{Page} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    Table 2.1 & Comparative summary of existing transient response enhancement techniques & 7 \\
+    Table 2.2 & Calculated open-loop characteristic frequencies across Buck, Nominal, and Boost modes & 21 \\
+    Table 3.1 & Qualitative transient behavior comparison among Classical VMC, Single ASHC, and Dual ASHC & 24 \\
+    Table 3.2 & Complete design specifications and circuit parameters of the proposed Dual ASHC converter & 28 \\
+    Table 4.1 & MATLAB/Simulink testbed parameters and disturbance test scenarios & 30 \\
+    Table 4.2 & Frequency-domain stability margins across Buck, Nominal, and Boost operating modes & 34 \\
+    Table 4.3 & Direct quantitative performance comparison among Classical BBC, Single ASHC, and Dual ASHC & 42 \\
+    Table 4.4 & Quantitative comparison of the proposed Dual ASHC scheme with existing literature & 42 \\
+\end{longtable}

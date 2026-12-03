@@ -16,10 +16,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Compile LaTeX (pdflatex + bibtex via latexmk)
+      - name: Compile LaTeX (lualatex via latexmk)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
+          latexmk_use_lualatex: true
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4

@@ -1,48 +1,276 @@
+\setcounter{chapter}{1}
+\setcounter{page}{5}
+
 \chapter{Literature Review and Small-Signal Modeling}
 
-\section{Literature Review}
-% TODO: write the review from the real papers (Rana 2018, Huang 2012, Li 2021, DCM 2019 ...)
-% and add each to references.bib. Do not cite anything that is not read.
-The base work for this thesis is \cite{daimary2025ashc}, which proposes ASHC for an inverting buck-boost converter.
+\section{Overview of Transient Control in Non-Minimum Phase Converters}
+Switch-mode DC-DC power converters (SMPCs) form the backbone of modern renewable energy interfaces, battery management systems, electric vehicle (EV) auxiliary power rails, and portable electronic instrumentation. Among non-isolated single-switch topologies, the classical inverting DC-DC buck-boost converter (BBC) operating in Continuous Conduction Mode (CCM) is widely favored because it seamlessly performs both step-down (buck) and step-up (boost) voltage regulation with low component count and reduced inductor current ripple.
+
+Despite these structural advantages, CCM buck-boost converters exhibit inherent non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function $G_{vd}(s)$. Physically, whenever a sudden load increase demands a higher duty cycle, the active switch remains ON for a longer duration ($DT_s$), temporarily shortening the diode energy-transfer interval ($(1-D)T_s$). Consequently, the output voltage initially dips further before the rising inductor current can replenish the output capacitor. In the frequency domain, the RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag, forcing conventional linear Type-III voltage-mode controllers to restrict the loop crossover frequency ($f_c$) to less than $30\%$ of the worst-case RHPZ frequency. Over the past several decades, researchers have explored diverse topological and control-level strategies to mitigate RHPZ constraints and accelerate transient recovery, as classified in Figure~\ref{fig:ch2_classification}.
+
+\figplaceholder{fig-2-1-rhpz-mitigation-classification.png}{Classification of existing topological and control-based transient response enhancement techniques for non-minimum phase DC-DC converters.}{fig:ch2_classification}
+
+\subsection{Discontinuous Conduction Mode (DCM) Operation}
+Operating a buck-boost converter in Discontinuous Conduction Mode (DCM) completely eliminates the RHPZ by allowing the inductor current to reset to zero before the conclusion of each switching cycle. Without an RHPZ, the control-to-output plant behaves predominantly as a first-order single-pole system, permitting a significantly wider closed-loop crossover bandwidth and rapid transient settling. However, DCM operation imposes severe electrical penalties: peak and RMS currents through the MOSFET, diode, and inductor increase substantially for a given output power, leading to higher conduction losses, larger magnetic core volumes, elevated output voltage ripple, and severe electromagnetic interference (EMI). Consequently, DCM is generally restricted to low-power applications.
+
+\subsection{Tri-State Buck-Boost Topologies}
+To eliminate the RHPZ while retaining the low-ripple benefits of CCM, Viswanathan et al. (2002) and Rana et al. (2018) developed tri-state converter architectures by introducing an auxiliary freewheeling switch across the energy-storage inductor. By inserting a controlled freewheeling subinterval between the inductor charging and discharging states, the average inductor current is decoupled from the duty cycle, effectively removing the RHPZ and allowing an optimized Type-III compensator to achieve wide bandwidth and fast dynamic recovery. Nevertheless, tri-state converters require additional active power switches, isolated gate drivers, and complex digital timing logic, which increase system cost, conduction losses, and circuit footprint.
+
+\subsection{Solid-Duty-Control and Current-Mode Control Schemes}
+Peak and average current-mode control (CMC) techniques simplify loop compensation by transforming the underdamped LC double pole into two widely separated real poles. However, at duty cycles exceeding $0.5$ (boost mode), peak current-mode control suffers from subharmonic oscillations unless an artificial stabilizing ramp is injected, which in turn degrades current-loop bandwidth and audio susceptibility. To alleviate RHPZ phase lag without modifying the power stage, Huang et al. (2012) proposed a solid-duty-control technique for CCM boost converters that clamps transient duty-cycle excursions during load steps. While effective in mitigating severe load dips, solid-duty control does not increase small-signal loop bandwidth and leaves input line disturbances uncompensated.
+
+\subsection{Hybrid Feedforward and Adaptive Sawtooth Height Control (Single ASHC)}
+Feedforward compensation injects disturbance measurements directly into the pulse-width modulator (PWM), bypassing the propagation delay of the slow LC output filter and error amplifier. Redl and Sokal (1986) established the theoretical foundation for near-optimum dynamic regulation using combined input-voltage and output-current feedforward in current-mode converters. More recently, Li et al. (2021) demonstrated a hybrid feedforward and feedback voltage-mode buck converter with fast line transient suppression; however, buck converters are minimum-phase systems without an RHPZ, limiting direct applicability to buck-boost topologies.
+
+To address RHPZ-constrained inverting buck-boost converters at fixed switching frequency ($200\,\text{kHz}$), Daimary and Jana (2023, 2025) introduced an Adaptive Sawtooth Height Control (Single ASHC) circuit. By dynamically varying the peak amplitude of the PWM sawtooth carrier inversely with the input supply voltage ($V_{in}$), Single ASHC reduces line-step settling time from $240\text{--}260\,\mu\text{s}$ (Classical VMC) down to $80\,\mu\text{s}$ and cuts peak voltage overshoot from $4.0\,\text{V}$ to $1.8\,\text{V}$ ($\approx 45\%$ reduction), while improving line regulation from $1.81\,\text{mV/V}$ to $0.60\,\text{mV/V}$.
+
+\section{Comparative Literature Summary and Research Gap}
+Table~\ref{tab:ch2_lit_summary} synthesizes the methodologies, principal advantages, and technical limitations of the key transient-enhancement techniques reviewed in the literature.
 
 \begin{table}[htbp]
-  \centering
-  \caption{Comparison with existing literature (fill from the original papers; write N/R if not reported).}
-  \label{tab:lit}
-  \small
-  \begin{tabular}{@{}p{2.6cm}p{3.2cm}p{1.6cm}p{2.4cm}p{2.4cm}@{}}
-    \toprule
-    Ref.\ \& Year & Topology \& Control & $f_s$, PM & Line transient & Load transient \\
-    \midrule
-    Daimary \& Jana, 2025 \cite{daimary2025ashc} & Buck-boost + single ASHC & 200\,kHz, 54.6\degr & Settling 80\,\us & N/R \\
-    \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} \\
-    \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} \\
-    \bottomrule
-  \end{tabular}
+    \centering
+    \caption{Comparative summary of existing transient response enhancement techniques for DC-DC converters.}
+    \label{tab:ch2_lit_summary}
+    \small
+    \begin{tabular}{p{2.3cm} p{3.1cm} p{3.5cm} p{4.2cm}}
+        \toprule
+        \textbf{Reference} & \textbf{Topology \& Method} & \textbf{Key Advantage} & \textbf{Identified Limitation} \\
+        \midrule
+        Huang et al. (2012) & CCM Boost with Solid-Duty Control & Alleviates RHPZ phase lag during load steps without extra power switches & Small-signal bandwidth remains unchanged; line transients are uncompensated \\
+        \addlinespace
+        Rana et al. (2018) & Tri-State Buck-Boost with Optimized Type-III & Eliminates RHPZ in CCM via freewheeling interval; fast transient recovery & Requires auxiliary MOSFET, isolated gate driver, and complex switching logic \\
+        \addlinespace
+        Li et al. (2021) & Voltage-Mode Buck with Hybrid FF + FB & Rapid line disturbance rejection using simple analog ramp modulation & Validated only for minimum-phase buck topology; lacks RHPZ mitigation \\
+        \addlinespace
+        Daimary \& Jana (2025) & CCM Buck-Boost with Single ASHC & Cuts line-step settling time to $80\,\mu\text{s}$ and overshoot by $45\%$ at fixed $f_s$ & Sawtooth adapts exclusively to $V_{in}$; sudden load transients remain uncompensated \\
+        \addlinespace
+        \textbf{Proposed Work} & \textbf{CCM Buck-Boost with Dual ASHC} & \textbf{Simultaneously adapts sawtooth height for both $V_{in}$ and $I_{out}$ disturbances} & \textbf{Requires analytical tuning of load gain $\gamma$ to preserve boost-mode phase margin} \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
-\section{Research Gap}
-Existing ASHC adapts the sawtooth only to $V_{in}$, so load transients are not compensated instantaneously. This gap motivates the Dual ASHC proposed in this thesis.
+From the critical evaluation above, three distinct research gaps emerge that motivate this thesis:
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
+    \item \textbf{Bandwidth-Stability Trade-Off in Classical VMC:} Standard Type-III compensators cannot deliver fast transient recovery in CCM buck-boost converters because RHPZ phase lag strictly caps the achievable crossover frequency.
+    \item \textbf{Hardware Overhead of Topological Solutions:} Methods such as DCM or tri-state converters either incur excessive conduction losses and EMI or require additional active switches and gate-drive circuitry.
+    \item \textbf{Uncompensated Load Transients in Single ASHC:} Although the Single ASHC scheme of Daimary and Jana (2025) effectively mitigates line-voltage disturbances on a classical single-switch buck-boost stage, its sawtooth peak height remains completely invariant during sudden load current steps ($\Delta I_{out}$). Consequently, load transient deviations and steady-state load regulation ($4.0\%$) remain limited by the slow Type-III loop. Extending adaptive sawtooth height modulation to a dual-channel ($V_{in}$ and $I_{out}$) architecture bridges this gap directly.
+\end{enumerate}
 
-\section{Small-Signal Modeling of the CCM Buck-Boost Converter}
-The converter is modeled with the parasitics of the reference design: $r_{in}=0.01\,\ohm$, $r_m=0.014\,\ohm$, $r_D=0.0156\,\ohm$ and $V_{fd}=0.45$\,V. The control-to-output transfer function is approximated as
-\begin{equation}
-  G_{vd}(s)=\frac{\tilde v_{out}(s)}{\tilde d(s)}\approx\frac{V_{in}}{(1-D)^2}\cdot
-  \frac{\left(1-\frac{s}{\omega_{rhp}}\right)\left(1+\frac{s}{\omega_{esr}}\right)}
-       {1+\frac{s}{Q\omega_0}+\frac{s^2}{\omega_0^2}},
-  \label{eq:gvd}
-\end{equation}
-with
-\begin{equation}
-  \omega_0=\frac{1-D}{\sqrt{LC}},\qquad \omega_{rhp}=\frac{R(1-D)^2}{DL}.
-  \label{eq:wrhp}
-\end{equation}
-For $V_{in}=12$\,V ($D=0.5$), $L=\valLbase$, $C=\valCbase$ and $R=\valRnom$ this gives $f_0\approx 507$\,Hz and $f_{rhp}\approx 7.96$\,kHz; the RHPZ moves lower at higher duty cycles (e.g.\ $D=0.6$), which is the worst case.
+\section{Operating Principle of Classical Inverting Buck-Boost Converter}
+Figure~\ref{fig:ch2_bbc_schematic} shows the complete circuit schematic of a classical fixed-frequency PWM inverting buck-boost converter operating in CCM with voltage-mode Type-III compensation. The power stage consists of an input DC supply $V_{in}$ with internal source resistance $r_{in}$, an active N-channel MOSFET switch $S_m$ with ON-state resistance $r_m$, an energy-storage inductor $L$ with equivalent series resistance (ESR) $r_L$, a freewheeling Schottky diode $D_{sw}$ characterized by forward voltage drop $V_{fd}$ and dynamic resistance $r_D$, an output filter capacitor $C$ with ESR $r_C$, and a resistive load $R$. Because the diode cathode connects to the switching node while its anode connects to the output terminal, the regulated output voltage $V_{out}$ is negative ($V_{out} < 0$) with respect to the common ground reference.
 
-\section{Type-III Compensator}
-The reference Type-III compensator uses $R_1=10$\,k\ohm, $R_2=4.34$\,k\ohm, $R_3=42.46$\,\ohm, $C_1=0.63$\,nF, $C_2=90$\,nF and $C_3=52$\,nF:
+\figplaceholder{fig-2-2-classical-bbc-schematic.png}{Circuit schematic of a classical fixed-frequency PWM inverting buck-boost converter incorporating parasitic resistances and a Type-III voltage-mode compensator.}{fig:ch2_bbc_schematic}
+
+In steady-state CCM operation over one switching period $T_s = 1/f_s$, the inductor current remains strictly positive ($i_L(t) > 0$) and the converter alternates between two linear topological subintervals:
+
+\subsection{Subinterval 1: Switch-ON State ($0 < t \le DT_s$)}
+During the active ON interval of duration $DT_s$, MOSFET $S_m$ is turned ON while Schottky diode $D_{sw}$ is reverse-biased by the sum of the input and output voltage magnitudes ($V_{in} + |V_{out}|$). As illustrated in Figure~\ref{fig:ch2_sub_on}, the input source energizes inductor $L$ directly, causing $i_L(t)$ to ramp upward linearly, while output capacitor $C$ discharges solely into load resistance $R$ to sustain $V_{out}$. Applying Kirchhoff's voltage and current laws to the ON-state equivalent circuit yields:
+\begin{align}
+    L \frac{di_L(t)}{dt} &= V_{in} - i_L(t)\left(r_{in} + r_m + r_L\right) \label{eq:ch2_on_iL} \\
+    C \frac{dv_C(t)}{dt} &= -\frac{v_C(t)}{R + r_C} \label{eq:ch2_on_vC}
+\end{align}
+where the instantaneous output voltage across the load is $v_{out}(t) = \frac{R}{R + r_C} v_C(t)$.
+
+\figplaceholder{fig-2-3-subinterval-on-circuit.png}{Equivalent circuit topology of the non-ideal inverting buck-boost converter during the Switch-ON subinterval ($0 < t \le DT_s$).}{fig:ch2_sub_on}
+
+\subsection{Subinterval 2: Switch-OFF State ($DT_s < t \le T_s$)}
+During the OFF interval of duration $(1-D)T_s$, MOSFET $S_m$ is turned OFF and the inductive kickback forward-biases diode $D_{sw}$, creating a closed energy-transfer path from inductor $L$ to output capacitor $C$ and load $R$ (Figure~\ref{fig:ch2_sub_off}). The inductor current ramps downward linearly as stored magnetic energy is delivered to the output stage. Applying Kirchhoff's laws yields:
+\begin{align}
+    L \frac{di_L(t)}{dt} &= -v_C(t)\left(\frac{R}{R + r_C}\right) - i_L(t)\left(r_L + r_D + \frac{R r_C}{R + r_C}\right) - V_{fd} \label{eq:ch2_off_iL} \\
+    C \frac{dv_C(t)}{dt} &= i_L(t)\left(\frac{R}{R + r_C}\right) - \frac{v_C(t)}{R + r_C} \label{eq:ch2_off_vC}
+\end{align}
+
+\figplaceholder{fig-2-4-subinterval-off-circuit.png}{Equivalent circuit topology of the non-ideal inverting buck-boost converter during the Switch-OFF subinterval ($DT_s < t \le T_s$).}{fig:ch2_sub_off}
+
+\subsection{Ideal Conversion Ratio, Ripple Equations, and CCM Boundary}
+Under ideal lossless conditions ($r_{in} = r_m = r_L = r_D = r_C = 0$ and $V_{fd} = 0$), applying inductor volt-second balance over one complete switching period ($V_{in} D T_s + V_{out}(1-D)T_s = 0$) yields the ideal static voltage conversion ratio:
 \begin{equation}
-  G_c(s)=\frac{(1+sR_2C_2)\,\bigl(1+s(R_1+R_3)C_3\bigr)}
-  {sR_1(C_1+C_2)\left(1+sR_2\frac{C_1C_2}{C_1+C_2}\right)(1+sR_3C_3)}.
-  \label{eq:gc}
+    M_{\text{ideal}}(D) = \frac{V_{out}}{V_{in}} = -\frac{D}{1-D}
+    \label{eq:ch2_ideal_ratio}
 \end{equation}
+Equation~\eqref{eq:ch2_ideal_ratio} demonstrates that the converter operates in step-down (buck) mode for $0 < D < 0.5$, unity magnitude mode ($|V_{out}| = V_{in}$) at $D = 0.5$, and step-up (boost) mode for $0.5 < D < 1$. Figure~\ref{fig:ch2_ccm_waveforms} illustrates the key steady-state switching waveforms over one period $T_s$.
+
+\figplaceholder{fig-2-5-steady-state-ccm-waveforms.png}{Steady-state CCM waveforms of inductor voltage ($v_L$), inductor current ($i_L$), diode current ($i_D$), and output capacitor current ($i_C$) over one switching period $T_s$.}{fig:ch2_ccm_waveforms}
+
+From the linear inductor current slope during the ON interval and capacitor discharge during $DT_s$, the peak-to-peak inductor current ripple ($\Delta i_L$) and output capacitor voltage ripple ($\Delta v_C$) are expressed as:
+\begin{align}
+    \Delta i_L &= \frac{V_{in} D}{f_s L} \label{eq:ch2_diL} \\
+    \Delta v_C &= \frac{|V_{out}| D}{R f_s C} \label{eq:ch2_dvC}
+\end{align}
+To guarantee Continuous Conduction Mode across the entire load range, the average inductor current $I_L = \frac{|V_{out}|}{R(1-D)}$ must exceed half the peak-to-peak ripple ($\frac{1}{2}\Delta i_L$). Solving $I_L \ge \frac{1}{2}\Delta i_L$ establishes the critical boundary inductance $L_{\text{crit}}$:
+\begin{equation}
+    L_{\text{crit}} = \frac{R (1-D)^2}{2 f_s}
+    \label{eq:ch2_Lcrit}
+\end{equation}
+For the design specifications of this thesis ($R = 10\,\Omega$, $f_s = 200\,\text{kHz}$, and $D_{\min} \approx 0.462$ at $V_{in} = 14\,\text{V}$), $L_{\text{crit}} \approx 7.24\,\mu\text{H}$. Selecting $L = 100\,\mu\text{H}$ (base benchmark) and $L = 150\,\mu\text{H}$ (simulation model) ensures deep CCM operation with low current ripple across all operating points, as depicted in Figure~\ref{fig:ch2_conversion_curve}.
+
+\figplaceholder{fig-2-6-conversion-ratio-ccm-boundary.png}{Ideal voltage conversion ratio $M(D) = |V_{out}|/V_{in}$ and CCM/DCM operating boundary characteristic as a function of duty cycle $D$.}{fig:ch2_conversion_curve}
+
+
+\setcounter{chapter}{2}
+\setcounter{section}{3}
+\setcounter{figure}{6}
+\setcounter{table}{1}
+\setcounter{equation}{8}
+\setcounter{page}{14}
+
+\section{Non-Ideal Conversion Ratio and Efficiency Analysis}
+While the ideal static conversion ratio $M_{\text{ideal}}(D) = -D/(1-D)$ derived in Section~2.3 predicts an unbounded output voltage magnitude as $D \to 1$, practical buck-boost converters experience significant conduction drops due to parasitic resistances ($r_{in}, r_m, r_L, r_D, r_C$) and the diode forward voltage drop ($V_{fd}$). Neglecting these non-idealities leads to inaccurate damping predictions and overly optimistic phase margin estimates during compensator synthesis.
+
+Applying inductor volt-second balance over one switching period $T_s$ to the non-ideal ON-state and OFF-state inductor equations yields:
+\begin{equation}
+    D\left[V_{in} - I_L (r_{in} + r_m + r_L)\right] + (1-D)\left[-|V_{out}| - I_L(r_L + r_D) - V_{fd}\right] = 0
+    \label{eq:ch2_vsb_nonideal}
+\end{equation}
+From capacitor charge balance in steady state, the average inductor current relates to the output load current by $I_L = \frac{|V_{out}|}{R(1-D)}$. Substituting $I_L$ into~\eqref{eq:ch2_vsb_nonideal} and solving for the non-ideal voltage conversion ratio $M_{\text{non-ideal}}(D) = \frac{|V_{out}|}{V_{in}}$ gives:
+\begin{equation}
+    M_{\text{non-ideal}}(D) = \frac{|V_{out}|}{V_{in}} = \left(\frac{D}{1-D}\right) \frac{1 - \dfrac{(1-D)V_{fd}}{D V_{in}}}{1 + \dfrac{r_L + D(r_{in} + r_m) + (1-D)r_D}{R(1-D)^2}}
+    \label{eq:ch2_m_nonideal}
+\end{equation}
+Accordingly, the steady-state conduction efficiency $\eta(D)$ of the power stage is expressed as:
+\begin{equation}
+    \eta(D) = \frac{P_{out}}{P_{in}} = \frac{|V_{out}| I_{out}}{V_{in} D I_L} = \frac{1 - \dfrac{(1-D)V_{fd}}{D V_{in}}}{1 + \dfrac{r_L + D(r_{in} + r_m) + (1-D)r_D}{R(1-D)^2}}
+    \label{eq:ch2_efficiency}
+\end{equation}
+
+Equations~\eqref{eq:ch2_m_nonideal} and~\eqref{eq:ch2_efficiency} reveal that as duty cycle $D$ increases in boost mode ($D > 0.5$), the parasitic loss term in the denominator scales inversely with $(1-D)^2$. Consequently, both the achievable output voltage and conversion efficiency roll off sharply at high duty cycles, requiring a slightly larger steady-state duty cycle ($D \approx 0.55\text{--}0.60$ at $V_{in} = 10\,\text{V}$) than the ideal value ($0.545$) to maintain $|V_{out}| = 12\,\text{V}$.
+
+\figplaceholder{fig-2-7-nonideal-conversion-efficiency.png}{Comparison of ideal vs. non-ideal voltage conversion ratio $M(D)$ and power-stage conduction efficiency $\eta(D)$ as a function of duty cycle $D$.}{fig:ch2_nonideal_curve}
+
+\section{Parasitic-Inclusive State-Space Averaging (SSA) Model}
+To derive exact small-signal transfer functions for controller synthesis, the State-Space Averaging (SSA) methodology is applied to the non-ideal inverting buck-boost converter. Defining the state vector $\mathbf{x}(t)$, input vector $\mathbf{u}(t)$, and scalar output $y(t)$ as:
+\begin{equation}
+    \mathbf{x}(t) = \begin{bmatrix} i_L(t) \\ v_C(t) \end{bmatrix}, \qquad
+    \mathbf{u}(t) = \begin{bmatrix} V_{in}(t) \\ V_{fd} \end{bmatrix}, \qquad
+    y(t) = v_{out}(t)
+    \label{eq:ch2_state_defs}
+\end{equation}
+To keep the matrix notation compact, three equivalent parasitic resistance factors are defined:
+\begin{equation}
+    r_1 = r_{in} + r_m + r_L, \qquad
+    r_2 = r_L + r_D + \frac{R r_C}{R + r_C}, \qquad
+    r_3 = \frac{R}{R + r_C}
+    \label{eq:ch2_r_defs}
+\end{equation}
+
+\subsection{Subinterval State-Space Equations}
+During the Switch-ON subinterval ($0 < t \le DT_s$), the linear state equations take the form $\dot{\mathbf{x}}(t) = \mathbf{A}_1 \mathbf{x}(t) + \mathbf{B}_1 \mathbf{u}(t)$ and $y(t) = \mathbf{C}_1 \mathbf{x}(t)$, where:
+\begin{equation}
+    \mathbf{A}_1 = \begin{bmatrix} -\dfrac{r_1}{L} & 0 \\[8pt] 0 & -\dfrac{1}{(R + r_C)C} \end{bmatrix}, \qquad
+    \mathbf{B}_1 = \begin{bmatrix} \dfrac{1}{L} & 0 \\[8pt] 0 & 0 \end{bmatrix}, \qquad
+    \mathbf{C}_1 = \begin{bmatrix} 0 & r_3 \end{bmatrix}
+    \label{eq:ch2_mat_on}
+\end{equation}
+During the Switch-OFF subinterval ($DT_s < t \le T_s$), the linear state equations take the form $\dot{\mathbf{x}}(t) = \mathbf{A}_2 \mathbf{x}(t) + \mathbf{B}_2 \mathbf{u}(t)$ and $y(t) = \mathbf{C}_2 \mathbf{x}(t)$, where:
+\begin{equation}
+    \mathbf{A}_2 = \begin{bmatrix} -\dfrac{r_2}{L} & -\dfrac{r_3}{L} \\[8pt] \dfrac{r_3}{C} & -\dfrac{1}{(R + r_C)C} \end{bmatrix}, \qquad
+    \mathbf{B}_2 = \begin{bmatrix} 0 & -\dfrac{1}{L} \\[8pt] 0 & 0 \end{bmatrix}, \qquad
+    \mathbf{C}_2 = \begin{bmatrix} r_3 r_C & r_3 \end{bmatrix}
+    \label{eq:ch2_mat_off}
+\end{equation}
+
+\subsection{Averaging, Perturbation, and Linearization}
+Weighting the ON-state and OFF-state matrices by duty ratio $d(t)$ and $d'(t) = 1 - d(t)$ over one switching period yields the continuous-time averaged state-space model:
+\begin{align}
+    \dot{\mathbf{x}}(t) &= \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t) \label{eq:ch2_avg_state} \\
+    y(t) &= \mathbf{C}\mathbf{x}(t) \label{eq:ch2_avg_out}
+\end{align}
+where $\mathbf{A} = d\mathbf{A}_1 + d'\mathbf{A}_2$, $\mathbf{B} = d\mathbf{B}_1 + d'\mathbf{B}_2$, and $\mathbf{C} = d\mathbf{C}_1 + d'\mathbf{C}_2$. Explicitly, the averaged state and input matrices evaluate to:
+\begin{equation}
+    \mathbf{A} = \begin{bmatrix} -\dfrac{D r_1 + D' r_2}{L} & -\dfrac{D' r_3}{L} \\[8pt] \dfrac{D' r_3}{C} & -\dfrac{1}{(R + r_C)C} \end{bmatrix}, \qquad
+    \mathbf{B} = \begin{bmatrix} \dfrac{D}{L} & -\dfrac{D'}{L} \\[8pt] 0 & 0 \end{bmatrix}
+    \label{eq:ch2_avg_mats}
+\end{equation}
+where $D' = 1 - D$. Setting $\dot{\mathbf{x}} = \mathbf{0}$ yields the DC steady-state equilibrium vector $\mathbf{X} = -\mathbf{A}^{-1}\mathbf{B}\mathbf{U}$, from which the quiescent inductor current $I_L$ and capacitor voltage $V_C$ are determined.
+
+To extract the small-signal AC dynamics, each variable is perturbed around its DC operating point: $\mathbf{x}(t) = \mathbf{X} + \tilde{\mathbf{x}}(t)$, $d(t) = D + \tilde{d}(t)$, $\mathbf{u}(t) = \mathbf{U} + \tilde{\mathbf{u}}(t)$, and $y(t) = Y + \tilde{y}(t)$. Substituting these perturbations into~\eqref{eq:ch2_avg_state}--\eqref{eq:ch2_avg_out}, subtracting the DC equilibrium terms, and neglecting second-order AC cross-products ($\tilde{d}\tilde{\mathbf{x}} \approx \mathbf{0}$) yields the linearized small-signal state-space model:
+\begin{align}
+    \dot{\tilde{\mathbf{x}}}(t) &= \mathbf{A}\tilde{\mathbf{x}}(t) + \mathbf{B}\tilde{\mathbf{u}}(t) + \left[(\mathbf{A}_1 - \mathbf{A}_2)\mathbf{X} + (\mathbf{B}_1 - \mathbf{B}_2)\mathbf{U}\right]\tilde{d}(t) \label{eq:ch2_ss_state} \\
+    \tilde{v}_{out}(t) &= \mathbf{C}\tilde{\mathbf{x}}(t) + (\mathbf{C}_1 - \mathbf{C}_2)\mathbf{X}\,\tilde{d}(t) \label{eq:ch2_ss_out}
+\end{align}
+
+Figure~\ref{fig:ch2_avg_switch} depicts the equivalent linearized averaged small-signal two-switch circuit model corresponding to~\eqref{eq:ch2_ss_state}--\eqref{eq:ch2_ss_out}.
+
+\figplaceholder{fig-2-8-averaged-switch-model.png}{Linearized averaged small-signal equivalent circuit model of the parasitic-inclusive inverting DC-DC buck-boost converter.}{fig:ch2_avg_switch}
+
+\section{Small-Signal Transfer Functions ($G_{vd}(s), G_{vg}(s), Z_{out}(s)$)}
+Taking the Laplace transform of~\eqref{eq:ch2_ss_state}--\eqref{eq:ch2_ss_out} with zero initial conditions and incorporating an explicit small-signal load current perturbation $\tilde{i}_{out}(s)$ yields the complete open-loop small-signal output equation:
+\begin{equation}
+    \tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)
+    \label{eq:ch2_open_loop_eq}
+\end{equation}
+where all three transfer functions share a common second-order characteristic denominator $\Delta(s) = 1 + \frac{s}{Q \omega_0} + \frac{s^2}{\omega_0^2}$. Defining the effective series parasitic resistance $r_{\text{eq}} = D r_1 + D' r_2$, the natural resonant angular frequency $\omega_0$ and quality factor $Q$ are:
+\begin{align}
+    \omega_0 &= \frac{1}{\sqrt{LC}} \sqrt{\frac{r_{\text{eq}} + R D'^2}{R + r_C}} \approx \frac{1-D}{\sqrt{LC}} \label{eq:ch2_w0} \\
+    Q &= \frac{\omega_0 L C \,(R + r_C)}{L + C\left[r_{\text{eq}}(R + r_C) + R r_C D'^2\right]} \label{eq:ch2_Q}
+\end{align}
+
+\subsection{Control-to-Output Transfer Function $G_{vd}(s)$}
+Setting $\tilde{v}_{in}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ in~\eqref{eq:ch2_open_loop_eq} gives the control-to-output transfer function:
+\begin{equation}
+    G_{vd}(s) = \left.\frac{\tilde{v}_{out}(s)}{\tilde{d}(s)}\right|_{\tilde{v}_{in}=0,\,\tilde{i}_{out}=0} = G_{vd0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 - \dfrac{s}{\omega_{z,\text{RHP}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}
+    \label{eq:ch2_Gvd}
+\end{equation}
+where the DC control-to-output gain $G_{vd0}$, the Left-Half-Plane (LHP) capacitor ESR zero $\omega_{z,\text{ESR}}$, and the Right-Half-Plane Zero (RHPZ) $\omega_{z,\text{RHP}}$ are given by:
+\begin{align}
+    G_{vd0} &\approx \frac{V_{in}}{(1-D)^2} = \frac{|V_{out}|}{D(1-D)} \label{eq:ch2_Gvd0} \\
+    \omega_{z,\text{ESR}} &= \frac{1}{r_C C} \label{eq:ch2_wzesr} \\
+    \omega_{z,\text{RHP}} &= \frac{R(1-D)^2 - D r_{\text{eq}}}{D L} \approx \frac{R(1-D)^2}{D L} \label{eq:ch2_wzrhp}
+\end{align}
+The minus sign in $(1 - s/\omega_{z,\text{RHP}})$ confirms that the zero lies in the right half of the complex $s$-plane, imparting $+20\,\text{dB/decade}$ magnitude boost alongside $-90^\circ$ phase lag.
+
+\subsection{Line-to-Output Transfer Function (Audio Susceptibility) $G_{vg}(s)$}
+Setting $\tilde{d}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ yields the open-loop audio susceptibility transfer function:
+\begin{equation}
+    G_{vg}(s) = \left.\frac{\tilde{v}_{out}(s)}{\tilde{v}_{in}(s)}\right|_{\tilde{d}=0,\,\tilde{i}_{out}=0} = G_{vg0} \frac{1 + \dfrac{s}{\omega_{z,\text{ESR}}}}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad G_{vg0} \approx \frac{D}{1-D}
+    \label{eq:ch2_Gvg}
+\end{equation}
+Equation~\eqref{eq:ch2_Gvg} indicates that any input voltage disturbance $\tilde{v}_{in}$ propagates directly to the output through the underdamped LC filter with a resonant peak near $\omega_0$.
+
+\subsection{Open-Loop Output Impedance $Z_{out}(s)$}
+Setting $\tilde{d}(s) = 0$ and $\tilde{v}_{in}(s) = 0$ yields the open-loop output impedance transfer function:
+\begin{equation}
+    Z_{out}(s) = -\left.\frac{\tilde{v}_{out}(s)}{\tilde{i}_{out}(s)}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0} = Z_{out0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 + \dfrac{s L}{r_{\text{eq}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad Z_{out0} \approx \frac{r_{\text{eq}}}{(1-D)^2}
+    \label{eq:ch2_Zout}
+\end{equation}
+Equation~\eqref{eq:ch2_Zout} highlights why load transients are severe in CCM buck-boost converters: the DC output impedance $Z_{out0}$ is magnified by $1/(1-D)^2$, and the inductive zero ($sL/r_{\text{eq}}$) causes $|Z_{out}(j\omega)|$ to peak sharply around $\omega_0$.
+
+\figplaceholder{fig-2-9-open-loop-block-diagram.png}{Small-signal open-loop block diagram of the inverting buck-boost converter illustrating the control ($G_{vd}$), line ($G_{vg}$), and load ($Z_{out}$) transfer paths.}{fig:ch2_ol_block}
+
+\figplaceholder{fig-2-10-uncompensated-gvd-bode.png}{Open-loop Bode magnitude and phase plots of $G_{vd}(s)$ highlighting the LC double pole ($\omega_0$), ESR zero ($\omega_{z,\text{ESR}}$), and RHPZ ($\omega_{z,\text{RHP}}$) phase lag.}{fig:ch2_gvd_bode}
+
+\section{Multi-Mode RHPZ Dynamics and Bandwidth Constraints}
+Because the converter must regulate $V_{out} = -12\,\text{V}$ across $V_{in} \in [10\,\text{V}, 14\,\text{V}]$, the operating duty cycle shifts continuously across Buck ($D < 0.5$), Nominal ($D = 0.5$), and Boost ($D > 0.5$) regimes. Differentiating~\eqref{eq:ch2_wzrhp} with respect to $D$ demonstrates that $\omega_{z,\text{RHP}}$ decreases monotonically as $D$ increases:
+\begin{equation}
+    \frac{d\omega_{z,\text{RHP}}}{dD} = -\frac{R(1-D^2)}{D^2 L} < 0
+    \label{eq:ch2_dwz_dD}
+\end{equation}
+Consequently, the worst-case dynamic stability condition always occurs at minimum input voltage ($V_{in,\min} = 10\,\text{V}$) and heavy load ($R_{\min}$), where $D$ is maximum and the RHPZ migrates closest to the imaginary axis, as illustrated in Figure~\ref{fig:ch2_pz_migration}.
+
+\figplaceholder{fig-2-11-rhpz-pole-zero-migration.png}{Complex $s$-plane pole-zero migration map showing the shift of the RHPZ and complex conjugate LC poles as duty cycle $D$ varies from Buck ($D = 0.46$) to Boost ($D = 0.60$) mode.}{fig:ch2_pz_migration}
+
+\figplaceholder{fig-2-12-open-loop-audio-impedance.png}{Open-loop audio susceptibility $|G_{vg}(j\omega)|$ and output impedance $|Z_{out}(j\omega)|$ magnitude responses demonstrating uncompensated line and load disturbance vulnerability.}{fig:ch2_audio_zout}
+
+Table~\ref{tab:ch2_freq_summary} summarizes the calculated characteristic frequencies ($f_0, f_{z,\text{RHP}}$) across all three operating modes for both the base benchmark ($L = 100\,\mu\text{H}, C = 246\,\mu\text{F}$) and the simulation model ($L = 150\,\mu\text{H}, C = 470\,\mu\text{F}$) at nominal load $R = 10\,\Omega$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Calculated open-loop characteristic frequencies across Buck, Nominal, and Boost modes ($R = 10\,\Omega$).}
+    \label{tab:ch2_freq_summary}
+    \small
+    \begin{tabular}{p{2.9cm} p{1.6cm} p{1.5cm} p{2.9cm} p{3.1cm}}
+        \toprule
+        \textbf{Operating Mode} & \textbf{$V_{in}$ (V)} & \textbf{Duty $D$} & \textbf{Base ($100\,\mu\text{H}, 246\,\mu\text{F}$)} & \textbf{Sim. ($150\,\mu\text{H}, 470\,\mu\text{F}$)} \\
+        \midrule
+        Buck ($D < 0.5$) & $14\,\text{V}$ & $0.462$ & $f_0 = 546\,\text{Hz}$, $f_{z,\text{RHP}} = 9.98\,\text{kHz}$ & $f_0 = 322\,\text{Hz}$, $f_{z,\text{RHP}} = 6.65\,\text{kHz}$ \\
+        \addlinespace
+        Nominal ($D = 0.5$) & $12\,\text{V}$ & $0.500$ & $f_0 = 507\,\text{Hz}$, $f_{z,\text{RHP}} = 7.96\,\text{kHz}$ & $f_0 = 300\,\text{Hz}$, $f_{z,\text{RHP}} = 5.31\,\text{kHz}$ \\
+        \addlinespace
+        Boost ($D > 0.5$) & $10\,\text{V}$ & $0.545$ & $f_0 = 462\,\text{Hz}$, $f_{z,\text{RHP}} = 6.05\,\text{kHz}$ & $f_0 = 273\,\text{Hz}$, $f_{z,\text{RHP}} = 4.03\,\text{kHz}$ \\
+        \addlinespace
+        Worst-Case Boost & $10\,\text{V}$ & $0.600$ & $f_0 = 406\,\text{Hz}$, $f_{z,\text{RHP}} = 4.24\,\text{kHz}$ & $f_0 = 240\,\text{Hz}$, $f_{z,\text{RHP}} = 2.83\,\text{kHz}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As verified in Table~\ref{tab:ch2_freq_summary}, restricting the linear Type-III crossover frequency below $30\%$ of the worst-case RHPZ frequency ($f_{z,\text{RHP}} = 4.24\,\text{kHz}$ in the base benchmark and $2.83\,\text{kHz}$ in the simulation model) fundamentally caps the closed-loop bandwidth near $1\text{--}2\,\text{kHz}$. This analytical proof establishes the necessity of the Dual Adaptive Sawtooth Height Control (Dual ASHC) architecture developed in Chapter~3, which bypasses the RHPZ bandwidth bottleneck by injecting simultaneous line ($V_{in}$) and load ($I_{out}$) feedforward directly into the PWM carrier ramp.

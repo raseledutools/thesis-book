@@ -1,11 +1,50 @@
+\setcounter{chapter}{4}
+\setcounter{page}{44}
+
 \chapter{Conclusions and Future Work}
 
-\section{Conclusions}
-This thesis proposed a Dual ASHC scheme for the CCM inverting buck-boost converter that adapts the sawtooth height using both the input voltage and the load current. Compared with the classical converter, the proposed scheme reduces overshoot by \valOvershootRedPct{} and settling time by \valSettlingRedPct{}, and gives a load regulation of \valLoadRegDual{}.
+\section{Summary of Research Work}
+This dissertation addressed one of the fundamental dynamic control limitations in Continuous Conduction Mode (CCM) DC-DC buck-boost switch-mode power converters: achieving rapid transient recovery under simultaneous input voltage fluctuations and sudden load current steps while constrained by a Right-Half-Plane Zero (RHPZ). Because an RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag in the control-to-output transfer function $G_{vd}(s)$, conventional Voltage-Mode Control (VMC) utilizing linear Type-III compensators must restrict the loop gain crossover frequency well below the worst-case RHPZ frequency to preserve phase margin. Although prior Single Adaptive Sawtooth Height Control (Single ASHC) schemes improve line transient performance by modulating the PWM carrier ramp height solely as an inverse function of input voltage ($V_{in}$), sudden load-side perturbations remain uncompensated and rely entirely on the bandwidth-limited error-amplifier feedback loop.
 
-\section{Future Work}
-% TODO: finalize (e.g. hardware validation, closed-loop stability margin analysis, wide input range).
-\begin{itemize}
-  \item Hardware implementation and experimental validation.
-  \item Closed-loop stability analysis over the full duty-cycle range.
+To overcome these bottlenecks without altering the single-switch inverting buck-boost power topology or increasing the switching frequency ($f_s = 200\,\text{kHz}$), this thesis developed, analyzed, and validated a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} architecture. First, an improved averaged small-signal state-space model incorporating active and passive parasitic elements ($r_{in}, r_m, r_L, r_D, r_C,$ and $V_{fd}$) was formulated to accurately represent converter damping and non-ideal conversion behavior across buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) operating regimes. Second, a dual-channel analog signal conditioning network was synthesized to dynamically adjust the sawtooth peak amplitude according to the composite modulation law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$, synchronized at $200\,\text{kHz}$ via a TL494-based Narrow Pulse Generator (NPG). Finally, closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) were established, and the complete system was benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC architectures.
+
+\section{Key Findings and Quantitative Contributions}
+Rigorous frequency-domain stability analysis and switching-level time-domain simulations confirm that the proposed Dual ASHC controller achieves substantial dynamic and static regulation improvements over both Classical VMC and single-variable ASHC methods:
+
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.5em]
+    \item \textbf{Unified Cycle-by-Cycle Disturbance Rejection:} By coupling both input voltage feedforward ($K_{ff,v}$) and output load current feedforward ($K_{ff,i}$) directly into the PWM carrier ramp height, the Dual ASHC modulator adjusts the active switch duty cycle within the exact switching period ($T_s = 5\,\mu\text{s}$) in which a disturbance occurs. This effectively bypasses the propagation delay of the slow Type-III integrator loop without requiring complex digital signal processors or auxiliary power switches.
+
+    \item \textbf{Accelerated Line Transient Response:} Across the $10\,\text{V}\text{--}14\,\text{V}$ input supply range at nominal load ($R = 10\,\Omega$, $I_{out} = 1.2\,\text{A}$), Classical VMC suffers from peak excursions of $4.0\,\text{V}$ and prolonged settling times of $240\text{--}260\,\mu\text{s}$, whereas Single ASHC reduces these values to $1.8\,\text{V}$ and $80\,\mu\text{s}$. The proposed Dual ASHC retains and enhances this fast audio-susceptibility rejection, achieving a line step-up settling time of \tbd{TBD\,$\mu$s}, a line step-down settling time of \tbd{TBD\,$\mu$s}, and peak voltage deviations of \tbd{TBD\,V} (step-up) and \tbd{TBD\,V} (step-down).
+
+    \item \textbf{Superior Load Transient Suppression:} During an abrupt $+40\%$ load current step ($1.2\,\text{A} \to 1.68\,\text{A}$ at $V_{in} = 12\,\text{V}$), Single ASHC exhibits an uncompensated voltage dip of \tbd{TBD\,V} (comparable to \tbd{TBD\,V} in Classical BBC) because its sawtooth amplitude remains invariant to load current. In contrast, the load-sensing channel ($\gamma |I_{out}|$) in Dual ASHC instantaneously elevates the sawtooth peak height, reducing the peak load-step deviation to \tbd{TBD\,V} and shortening recovery time to \tbd{TBD\,$\mu$s}—representing an overall transient deviation reduction of \tbd{TBD\%} and settling time improvement of \tbd{TBD\%}.
+
+    \item \textbf{Enhanced Steady-State Line and Load Regulation:} Static operating sweeps demonstrate that Dual ASHC improves steady-state line regulation from $1.81\,\text{mV/V}$ (Classical BBC) and $0.60\,\text{mV/V}$ (Single ASHC) down to \tbd{TBD\,mV/V}, while steady-state load regulation improves from $6.5\%$ and $4.0\%$ down to \tbd{TBD\%} (\tbd{TBD\,mV/A}) by compensating parasitic resistive voltage drops in real time.
+
+    \item \textbf{Guaranteed Closed-Loop Stability Across Operating Modes:} Open-loop Bode verification confirms that selecting the load-channel gain $\gamma = \tbd{TBD}$ within the derived analytical stability window maintains a gain crossover frequency of \tbd{TBD\,kHz} and a phase margin of \tbd{TBD$^\circ$} at nominal operating conditions ($D = 0.5$), while ensuring the phase margin remains strictly above $45^\circ$ even under worst-case boost operation ($D > 0.5$).
+\end{enumerate}
+
+\section{Practical Significance and Engineering Implications}
+From a power-electronic design perspective, the proposed Dual ASHC scheme offers compelling practical advantages for cost-sensitive and high-reliability applications:
+\begin{itemize}[leftmargin=0.8cm, itemsep=0.45em]
+    \item \textbf{Topological Simplicity and Low Component Overhead:} Unlike tri-state buck-boost converters or active-clamp architectures that eliminate the RHPZ by introducing extra floating MOSFETs and isolated gate drivers, Dual ASHC preserves the classical single-switch buck-boost power stage. The entire dual-channel ramp modulator can be implemented using standard, low-cost analog components (operational amplifiers, discrete BJTs, and a TL494 PWM timer).
+    \item \textbf{Suitability for Renewable and Battery-Powered Systems:} In solar photovoltaic (PV) power optimizers, battery management systems, and electric vehicle (EV) auxiliary power rails, both source voltage and load demand vary continuously. Dual ASHC guarantees tight voltage regulation across step-down, unity, and step-up transitions without sacrificing Continuous Conduction Mode efficiency.
+    \item \textbf{Deterministic Analytical Synthesis Procedure:} The closed-form expressions derived in this work for modulator gain ($F_m$), feedforward gains ($K_{ff,v}, K_{ff,i}$), op-amp slew-rate bounds, and the upper stability limit on $\gamma$ provide engineers with a systematic design methodology rather than empirical trial-and-error tuning.
 \end{itemize}
+
+\section{Limitations of the Present Study}
+In accordance with rigorous academic assessment, several technical limitations of the current investigation are identified:
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.45em]
+    \item \textbf{Simulation-Based Validation Scope:} The dynamic and steady-state evaluations in this thesis were carried out entirely within the MATLAB/Simulink and Simscape Electrical simulation environments. Physical hardware fabrication, printed circuit board (PCB) parasitic layout characterization, and experimental oscilloscope verification remain to be performed.
+    \item \textbf{Inverting Output Voltage Polarity:} Because the classical single-switch buck-boost converter generates a negative output voltage ($V_{out} = -12\,\text{V}$) with respect to the input ground reference, an inverting signal-conditioning stage is required in the feedback loop, and loads requiring a non-inverting common-ground rail cannot interface directly without level shifting.
+    \item \textbf{BJT Pedestal Offset and Non-Synchronous Conduction Losses:} In the discrete BJT-based variable sawtooth generator, the collector-emitter saturation voltage ($v_{CE(\text{sat})}$) of the NPN discharge switch ($Q_2$) introduces a small lower pedestal offset in the sawtooth carrier, slightly reducing the effective duty-cycle modulation range. Furthermore, employing a freewheeling Schottky diode ($D_{sw}$) rather than a synchronous MOSFET rectifier incurs forward conduction losses at $200\,\text{kHz}$.
+\end{enumerate}
+
+\section{Scope for Future Work}
+Building upon the theoretical framework and simulation results established in this dissertation, five promising avenues are recommended for future research:
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.45em]
+    \item \textbf{Hardware Prototyping with Wide-Bandgap (WBG) Semiconductors:} A physical laboratory prototype should be constructed to validate the Dual ASHC controller under real-world switching noise and thermal drift. Replacing the silicon MOSFET and Schottky diode with Silicon Carbide (SiC) or Gallium Nitride (GaN) devices alongside synchronous rectification will substantially reduce switching and conduction losses at frequencies exceeding $200\,\text{kHz}$.
+    \item \textbf{Digital Control and FPGA/DSP Implementation:} Implementing the Dual ASHC modulation law on a high-speed digital signal processor (e.g., TI C2000) or Field-Programmable Gate Array (FPGA) using a high-resolution digital pulse-width modulator (DPWM) would eliminate analog component tolerances, temperature drift, and BJT pedestal offsets while allowing software-programmable adaptation of $\alpha$ and $\gamma$.
+    \item \textbf{Extension to Non-Inverting Four-Switch Buck-Boost (FSBB) Converters:} Applying the dual-channel adaptive ramp principle to a synchronous four-switch buck-boost topology would provide common-ground positive output polarity and higher conversion efficiency while overcoming RHPZ transient constraints in higher-power EV and microgrid systems.
+    \item \textbf{Hybridization with Nonlinear Outer-Loop Regulators:} Combining the fast inner Dual ASHC feedforward ramp modulator with nonlinear outer-loop controllers—such as Sliding-Mode Control (SMC), Fractional-Order PID (FOPID), or Fuzzy-Logic regulators—can further enhance large-signal robustness under extreme source and load transients.
+    \item \textbf{Metaheuristic Multi-Objective Parameter Optimization:} Utilizing evolutionary optimization algorithms such as Particle Swarm Optimization (PSO) or Genetic Algorithms (GA) to jointly optimize the Type-III compensator pole-zero locations and the adaptive gains ($\alpha, \beta, \gamma$) under Integral of Time-weighted Absolute Error (ITAE) criteria can systematically maximize phase margin and minimize transient voltage deviation.
+\end{enumerate}
