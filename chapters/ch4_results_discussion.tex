@@ -1,0 +1,38 @@
+\chapter{Simulation Results and Discussion}
+
+\section{Simulation Setup}
+All three controllers (classical Type-III, single ASHC, proposed Dual ASHC) are simulated on the same converter: $V_{in}=\valVinRange{}$, $V_{out}=\valVoutNom{}$, $R=\valRnom{}$, $f_s=\valFs{}$. Settling time is measured to a $\pm2\%$ band around $-12$\,V.
+
+\section{Frequency Response}
+\smartfig{fig_bode_compare.png}{0.85}{Loop gain for $D<0.5$, $D=0.5$ and $D>0.5$.}{fig:bode_compare}
+
+\section{Line Transient}
+\smartfig{fig_line_step.png}{0.9}{Line step response ($12\to14$\,V and $12\to10$\,V) of the three controllers.}{fig:line_step}
+
+\section{Load Transient}
+\smartfig{fig_load_step.png}{0.9}{Load step response ($\pm40\%$) of the three controllers.}{fig:load_step}
+
+\section{Comparative Summary}
+\begin{table}[htbp]
+  \centering
+  \caption{Performance comparison. Classical and single-ASHC values are from the reference paper \cite{daimary2025ashc}.}
+  \label{tab:compare}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Parameter & Classical BBC & Single ASHC & Proposed Dual ASHC \\
+    \midrule
+    Crossover frequency $f_c$ & \valFcClass & \valFcSingle & \valFcDual \\
+    Phase margin & \valPMClass & \valPMSingle & \valPMDual \\
+    Line regulation & \valLineRegClass & \valLineRegSingle & \valLineRegDual \\
+    Load regulation & \valLoadRegClass & \valLoadRegSingle & \valLoadRegDual \\
+    Settling time ($12\to14$\,V) & \valTsUpClass & \valTsUpSingle & \valTsUpDual \\
+    Settling time ($12\to10$\,V) & \valTsDnClass & \valTsDnSingle & \valTsDnDual \\
+    Peak overshoot / undershoot (line) & \valPeakClass & \valPeakSingle & \valPeakUpDual \\
+    Load-step deviation & \valLoadDevClass & \valLoadDevSingle & \valLoadDevDual \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Discussion}
+% TODO: write after the final simulation values are locked in values.tex.

@@ -1,0 +1,176 @@
+% =========================================================================
+% frontmatter.tex -- DUET EEE thesis front matter
+% =========================================================================
+
+% --- 1. Outer cover (with logo) ---
+\begin{titlepage}
+  \centering
+  \vspace*{0.5cm}
+  {\Large \textbf{\thesisTitle} \par}
+  \vspace{2.2cm}
+  {\large \textbf{\authorOneName} \\ Student ID: \authorOneID \par}
+  \vspace{0.8cm}
+  {\large \textbf{\authorTwoName} \\ Student ID: \authorTwoID \par}
+  \vspace{2.0cm}
+  \IfFileExists{figures/duet_logo.png}{%
+    \includegraphics[width=3.8cm]{figures/duet_logo.png}\par
+  }{%
+    \fbox{\parbox[c][3.5cm][c]{3.5cm}{\centering \small \texttt{figures/duet\_logo.png}}}\par
+  }
+  \vfill
+  {\large \textbf{Department of Electrical and Electronic Engineering} \\
+   \textbf{Dhaka University of Engineering \& Technology, Gazipur} \par}
+  \vspace{0.6cm}
+  {\large \textbf{\submissionDate} \par}
+\end{titlepage}
+
+% --- 2. Inner cover (no logo) ---
+\begin{titlepage}
+  \centering
+  \vspace*{1.0cm}
+  {\Large \textbf{\thesisTitle} \par}
+  \vspace{3.0cm}
+  {\large \textbf{\authorOneName} \\ Student ID: \authorOneID \par}
+  \vspace{0.8cm}
+  {\large \textbf{\authorTwoName} \\ Student ID: \authorTwoID \par}
+  \vfill
+  {\large \textbf{Department of Electrical and Electronic Engineering} \\
+   \textbf{Dhaka University of Engineering \& Technology, Gazipur} \par}
+  \vspace{0.6cm}
+  {\large \textbf{\submissionDate} \par}
+\end{titlepage}
+
+% --- 3. Degree submission page ---
+\begin{titlepage}
+  \centering
+  \vspace*{0.3cm}
+  {\large \textbf{\thesisTitle} \par}
+  \vspace{1.2cm}
+  {\large \textbf{A THESIS} \par}
+  \vspace{0.4cm}
+  Submitted in partial fulfillment of the requirements for the award of the degree of\par
+  \vspace{0.4cm}
+  {\large \textbf{BACHELOR OF SCIENCE} \\ \textbf{IN} \\ \textbf{ELECTRICAL AND ELECTRONIC ENGINEERING} \par}
+  \vspace{0.8cm}
+  By\\[0.5cm]
+  \begin{tabular}{>{\centering\arraybackslash}p{6.5cm} >{\centering\arraybackslash}p{6.5cm}}
+    \textbf{\authorOneName} & \textbf{\authorTwoName} \\
+    ID: \authorOneID & ID: \authorTwoID \\
+    Reg.: \authorOneReg & Reg.: \authorTwoReg \\
+    Session: \authorOneSession & Session: \authorTwoSession
+  \end{tabular}
+  \vspace{1.4cm}
+
+  Under the Supervision of\\[0.5cm]
+  {\large \textbf{\supervisorName} \par}
+  \supervisorTitle \\
+  Department of Electrical and Electronic Engineering \\
+  Dhaka University of Engineering \& Technology, Gazipur
+  \vfill
+  {\large \textbf{\submissionDate} \par}
+\end{titlepage}
+
+% --- Roman numbering ---
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --- 4. Acknowledgement ---
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+All praises are due to the Almighty Allah for His infinite blessings, guidance, and mercy throughout this work.
+
+We would like to express our profound gratitude and sincere appreciation to our respected supervisor, \textbf{\supervisorName}, \supervisorTitle, Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, for his constant guidance, valuable suggestions, and encouragement.
+
+We also convey our heartfelt thanks to \textbf{\deptHeadName}, Head of the Department of Electrical and Electronic Engineering, DUET, and to all the teachers of the department for their support.
+
+Finally, we express our deepest gratitude to our parents and family members for their unconditional love, prayers, and support.
+
+% --- 5. Dedication ---
+\clearpage
+\thispagestyle{plain}
+\vspace*{\fill}
+\begin{center}
+  \Large \textit{Dedicated to the Almighty Allah and Our Beloved Parents}
+\end{center}
+\vspace*{\fill}
+
+% --- 6. Abstract ---
+\clearpage
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+In renewable energy systems, battery management platforms, and electric vehicles, DC-DC buck-boost converters are widely used because they can both step up and step down the input voltage. In continuous conduction mode, however, the buck-boost converter has a right-half-plane zero (RHPZ) that forces a low controller bandwidth and results in a slow transient response. A recent adaptive sawtooth height control (ASHC) scheme improves the line transient response by changing the sawtooth amplitude with the input voltage, but it senses only the input voltage and therefore cannot react instantly to a sudden load change.
+
+To overcome these limitations, this thesis proposes a Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme in which the sawtooth peak is adapted using both the input voltage and the load current. The proposed scheme is simulated in MATLAB/Simulink on the same converter specifications as the reference work (\valVinRange{} input, \valVoutNom{} output, \valFs{} switching frequency) and compared with the classical Type-III controlled converter and the single-ASHC converter. The proposed Dual ASHC achieves an overshoot reduction of \valOvershootRedPct{} and a settling-time reduction of \valSettlingRedPct{} compared with the classical converter, with a line settling time of \valTsUpDual{} and a load regulation of \valLoadRegDual{}.
+
+\medskip
+\noindent\textbf{Keywords:} Buck-boost converter, right-half-plane zero, adaptive sawtooth height control, transient response, Type-III compensator.
+
+% --- 7. Abbreviations ---
+\clearpage
+\chapter*{LIST OF ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{longtable}{>{\bfseries}p{3.8cm} p{10.2cm}}
+  \toprule
+  Abbreviation & \textbf{Complete Meaning} \\
+  \midrule
+  \endhead
+  ASHC & Adaptive Sawtooth Height Control \\
+  BBC & Buck-Boost Converter \\
+  BJT & Bipolar Junction Transistor \\
+  CCM & Continuous Conduction Mode \\
+  DC-DC & Direct Current to Direct Current \\
+  DCM & Discontinuous Conduction Mode \\
+  Dual ASHC & Dual Adaptive Sawtooth Height Control \\
+  ESR & Equivalent Series Resistance \\
+  EV & Electric Vehicle \\
+  MOSFET & Metal-Oxide-Semiconductor Field-Effect Transistor \\
+  NPG & Narrow Pulse Generator \\
+  Op-Amp & Operational Amplifier \\
+  PM & Phase Margin \\
+  PWM & Pulse Width Modulation \\
+  RHP / RHPZ & Right-Half-Plane / Right-Half-Plane Zero \\
+  SMPC & Switch-Mode Power Converter \\
+  Type-III & Type-III Error Amplifier Compensator \\
+  VMC & Voltage-Mode Control \\
+  \bottomrule
+\end{longtable}
+
+% --- 8. Symbols ---
+\clearpage
+\chapter*{LIST OF SYMBOLS}
+\addcontentsline{toc}{chapter}{List of Symbols}
+\begin{longtable}{p{3.8cm} p{10.2cm}}
+  \toprule
+  \textbf{Symbol} & \textbf{Complete Meaning} \\
+  \midrule
+  \endhead
+  $V_{in}, \tilde{v}_{in}$ & Steady-state and small-signal input voltage (V) \\
+  $V_{out}, \tilde{v}_{out}$ & Steady-state and small-signal output voltage (V) \\
+  $I_{out}, \tilde{i}_{out}$ & Steady-state and small-signal output load current (A) \\
+  $I_L, \tilde{i}_L$ & Steady-state and small-signal inductor current (A) \\
+  $D, \tilde{d}$ & Steady-state duty cycle and small-signal duty perturbation \\
+  $f_s$ & Switching frequency (kHz) \\
+  $L, C$ & Inductance (\uH) and output capacitance (\uF) \\
+  $r_L, r_C$ & ESR of inductor and capacitor ($\Omega$) \\
+  $r_{in}, r_m, r_D$ & Source, MOSFET ON-state and diode ON-state resistances ($\Omega$) \\
+  $V_{fd}$ & Diode forward voltage drop (V) \\
+  $R$ & Load resistance ($\Omega$) \\
+  $V_{saw}, V_{peak}$ & Instantaneous and peak amplitude of the sawtooth carrier (V) \\
+  $E_{sign}$ & Error-amplifier output (control) signal (V) \\
+  $\gamma$ & Load-current channel gain of the proposed Dual ASHC \\
+  $G_{vd}(s)$ & Control-to-output transfer function \\
+  $G_c(s), H(s)$ & Type-III compensator and feedback divider transfer functions \\
+  $T(s)$ & Compensated open-loop (loop) gain \\
+  $f_c, \omega_c$ & Gain crossover frequency (Hz, rad/s) \\
+  $f_{rhp}, \omega_{rhp}$ & RHP zero frequency (Hz, rad/s) \\
+  \bottomrule
+\end{longtable}
+
+% --- 9. Contents, figures, tables ---
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables

@@ -1,0 +1,48 @@
+\chapter{Literature Review and Small-Signal Modeling}
+
+\section{Literature Review}
+% TODO: write the review from the real papers (Rana 2018, Huang 2012, Li 2021, DCM 2019 ...)
+% and add each to references.bib. Do not cite anything that is not read.
+The base work for this thesis is \cite{daimary2025ashc}, which proposes ASHC for an inverting buck-boost converter.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison with existing literature (fill from the original papers; write N/R if not reported).}
+  \label{tab:lit}
+  \small
+  \begin{tabular}{@{}p{2.6cm}p{3.2cm}p{1.6cm}p{2.4cm}p{2.4cm}@{}}
+    \toprule
+    Ref.\ \& Year & Topology \& Control & $f_s$, PM & Line transient & Load transient \\
+    \midrule
+    Daimary \& Jana, 2025 \cite{daimary2025ashc} & Buck-boost + single ASHC & 200\,kHz, 54.6\degr & Settling 80\,\us & N/R \\
+    \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} \\
+    \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} & \tbd{xx} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Research Gap}
+Existing ASHC adapts the sawtooth only to $V_{in}$, so load transients are not compensated instantaneously. This gap motivates the Dual ASHC proposed in this thesis.
+
+\section{Small-Signal Modeling of the CCM Buck-Boost Converter}
+The converter is modeled with the parasitics of the reference design: $r_{in}=0.01\,\ohm$, $r_m=0.014\,\ohm$, $r_D=0.0156\,\ohm$ and $V_{fd}=0.45$\,V. The control-to-output transfer function is approximated as
+\begin{equation}
+  G_{vd}(s)=\frac{\tilde v_{out}(s)}{\tilde d(s)}\approx\frac{V_{in}}{(1-D)^2}\cdot
+  \frac{\left(1-\frac{s}{\omega_{rhp}}\right)\left(1+\frac{s}{\omega_{esr}}\right)}
+       {1+\frac{s}{Q\omega_0}+\frac{s^2}{\omega_0^2}},
+  \label{eq:gvd}
+\end{equation}
+with
+\begin{equation}
+  \omega_0=\frac{1-D}{\sqrt{LC}},\qquad \omega_{rhp}=\frac{R(1-D)^2}{DL}.
+  \label{eq:wrhp}
+\end{equation}
+For $V_{in}=12$\,V ($D=0.5$), $L=\valLbase$, $C=\valCbase$ and $R=\valRnom$ this gives $f_0\approx 507$\,Hz and $f_{rhp}\approx 7.96$\,kHz; the RHPZ moves lower at higher duty cycles (e.g.\ $D=0.6$), which is the worst case.
+
+\section{Type-III Compensator}
+The reference Type-III compensator uses $R_1=10$\,k\ohm, $R_2=4.34$\,k\ohm, $R_3=42.46$\,\ohm, $C_1=0.63$\,nF, $C_2=90$\,nF and $C_3=52$\,nF:
+\begin{equation}
+  G_c(s)=\frac{(1+sR_2C_2)\,\bigl(1+s(R_1+R_3)C_3\bigr)}
+  {sR_1(C_1+C_2)\left(1+sR_2\frac{C_1C_2}{C_1+C_2}\right)(1+sR_3C_3)}.
+  \label{eq:gc}
+\end{equation}

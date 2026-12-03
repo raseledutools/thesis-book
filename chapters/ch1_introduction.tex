@@ -1,0 +1,18 @@
+\chapter{Introduction}
+
+\section{Background and Motivation}
+DC-DC switch-mode converters are the building blocks of renewable energy systems, battery management platforms, and electric vehicles. Among them, the buck-boost converter (BBC) is attractive because its output voltage can be either lower or higher than the input. In continuous conduction mode (CCM), however, the control-to-output transfer function of the BBC contains a right-half-plane zero (RHPZ). The RHPZ limits the achievable controller bandwidth and makes the transient response slow \cite{daimary2025ashc}.
+
+\section{Problem Statement}
+A conventional Type-III compensated converter must keep its crossover frequency well below the RHPZ frequency, which results in a slow response to line and load disturbances. The adaptive sawtooth height control (ASHC) scheme of \cite{daimary2025ashc} improves the line transient response by varying the sawtooth amplitude with the input voltage $V_{in}$. Because it senses only $V_{in}$, it cannot respond instantly to a sudden load change, and the load regulation remains at \valLoadRegSingle{}.
+
+\section{Objectives}
+The objectives of this thesis are:
+\begin{enumerate}
+  \item to model the CCM buck-boost converter with parasitic elements and design the Type-III compensator;
+  \item to propose a Dual ASHC scheme that adapts the sawtooth height using both $V_{in}$ and the load current;
+  \item to compare the classical converter, the single-ASHC converter, and the proposed Dual ASHC in MATLAB/Simulink under line and load transients.
+\end{enumerate}
+
+\section{Thesis Outline}
+Chapter~2 reviews the literature and presents the small-signal model. Chapter~3 describes the proposed Dual ASHC and the compensator design. Chapter~4 presents the simulation results and comparisons. Chapter~5 concludes the thesis and gives directions for future work.

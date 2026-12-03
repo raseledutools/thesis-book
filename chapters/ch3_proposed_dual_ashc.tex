@@ -1,0 +1,23 @@
+\chapter{Proposed Dual ASHC and Compensator Design}
+
+\section{Principle of Single ASHC}
+In \cite{daimary2025ashc} the sawtooth peak $V_{peak}$ varies inversely with $V_{in}$: when $V_{in}$ rises the sawtooth amplitude falls instantly, so the PWM duty cycle is reduced without waiting for the slow feedback loop.
+
+\section{Proposed Dual ASHC}
+The proposed scheme adds a second channel that senses the load current $I_{out}$ and shifts the ASHC input so that the sawtooth peak depends on both quantities,
+\begin{equation}
+  V_{peak}=f(V_{in}, I_{out}).
+\end{equation}
+In the Simulink model the ASHC input is formed as $V_x=V_{in}-\gamma\,|I_{out}|$, where $\gamma$ is the load-channel gain (\texttt{Gain4}). A sudden increase in load current lowers $V_x$, which raises $V_{peak}$ and increases the duty cycle immediately.
+
+\smartfig{fig_dual_ashc_block.png}{0.9}{Block diagram of the proposed Dual ASHC scheme.}{fig:dual_block}
+
+\section{Simulation Model}
+The Simulink model uses $L=\valLsim{}$, $C=\valCsim{}$, $f_s=\valFs{}$ and an ASHC timing capacitor of \valCtiming{}. The input step is $10\to14$\,V applied at $t=20$\,ms.
+
+\smartfig{fig_simulink_model.png}{0.95}{Simulink model of the converter with Dual ASHC.}{fig:simulink}
+
+\section{Stability Bound on $\gamma$}
+The load-channel gain $\gamma$ changes the effective sawtooth height and therefore the loop gain. The upper bound on $\gamma$ is chosen so that the phase margin remains above $45\degr$ at the worst-case duty cycle ($D=0.6$). The final value is $\gamma=\valGammaOpt{}$.
+
+\smartfig{fig_bode.png}{0.85}{Loop-gain Bode plot of the compensated converter.}{fig:bode}
