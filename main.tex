@@ -20,21 +20,22 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning}
 \usepackage{titlesec}
+\usepackage{graphicx}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 
 \titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries\centering}
-  {\chaptertitlename\ \thechapter}{12pt}{\LARGE}
+  {\normalfont\bfseries\centering}
+  {\fontsize{20}{24}\selectfont\chaptertitlename\ \thechapter}{8pt}{\fontsize{20}{24}\selectfont}
 \titlespacing*{\chapter}{0pt}{-15pt}{25pt}
-\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
-\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesubsection}{1em}{}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyfoot[C]{\thepage}
+\fancyhead[R]{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 \newcommand{\tbd}[1]{\textcolor{red}{\textbf{[#1]}}}
 
