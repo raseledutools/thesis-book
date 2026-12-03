@@ -65,12 +65,14 @@
     \vspace{0.9cm}
     {\normalsize \textbf{By}\par}
     \vspace{0.4cm}
+    {\singlespacing
     \begin{tabular}{p{5.8cm} p{5.8cm}}
         \centering \textbf{Rasel Mia} & \centering \textbf{Md. Maidul Islam} \tabularnewline
         \centering ID: 212113 & \centering ID: 212067 \tabularnewline
         \centering Reg.: 2055 & \centering Reg.: 2040 \tabularnewline
         \centering Session: 2021--22 & \centering Session: 2021--22 \tabularnewline
     \end{tabular}
+    }
 
     \vspace{1.1cm}
     {\normalsize \textbf{Under the Supervision of}\par}
@@ -88,55 +90,11 @@
 \end{titlepage}
 
 % =========================================================================
-% 4. CERTIFICATION PAGE (Unnumbered)
-% =========================================================================
-\thispagestyle{empty}
-\fmheadingnotoc{CERTIFICATION}
-\vspace{0.8cm}
-
-This is to certify that the thesis entitled \textbf{``Enhancement of Transient Response in DC-DC Buck-Boost Converter Using Dual Adaptive Sawtooth Height Control (ASHC) Scheme''} submitted by \textbf{Rasel Mia} (ID: 212113, Reg.: 2055) and \textbf{Md. Maidul Islam} (ID: 212067, Reg.: 2040) in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Science in Electrical and Electronic Engineering} at Dhaka University of Engineering \& Technology (DUET), Gazipur, is a record of bona fide research work carried out by them under my direct supervision and guidance.
-
-To the best of my knowledge, the results embodied in this thesis have not been submitted to any other university or institution for the award of any degree or diploma.
-
-\vspace{2.6cm}
-\noindent
-\begin{tabular}{p{6.4cm} p{6.4cm}}
-    \rule{5.6cm}{0.6pt} & \rule{5.6cm}{0.6pt} \\
-    \textbf{Prof. Dr. Md. Raju Ahmed} & \textbf{Prof. Dr. Mohammad Jakir Hossain} \\
-    Supervisor & Head of the Department \\
-    Department of EEE & Department of EEE \\
-    DUET, Gazipur-1707 & DUET, Gazipur-1707 \\
-\end{tabular}
-
-\clearpage
-
-% =========================================================================
 % START ROMAN PAGE NUMBERING
 % =========================================================================
+\clearpage
 \pagenumbering{roman}
 \setcounter{page}{1}
-
-% =========================================================================
-% 5. DECLARATION
-% =========================================================================
-\fmheading{DECLARATION}{Declaration}
-\vspace{0.6cm}
-
-We hereby declare that this thesis entitled \textbf{``Enhancement of Transient Response in DC-DC Buck-Boost Converter Using Dual Adaptive Sawtooth Height Control (ASHC) Scheme''} is our original research work carried out in the Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, under the supervision of \textbf{Prof. Dr. Md. Raju Ahmed}.
-
-We further affirm that all sources of information, mathematical models, and benchmark data adapted from published literature have been duly cited and acknowledged, and that no part of this dissertation has been previously submitted elsewhere for any academic degree or qualification.
-
-\vspace{2.5cm}
-\noindent
-\begin{tabular}{p{6.4cm} p{6.4cm}}
-    \rule{5.4cm}{0.6pt} & \rule{5.4cm}{0.6pt} \\
-    \textbf{Rasel Mia} & \textbf{Md. Maidul Islam} \\
-    Student ID: 212113 & Student ID: 212067 \\
-    Reg.: 2055 & Reg.: 2040 \\
-    Session: 2021--22 & Session: 2021--22 \\
-\end{tabular}
-
-\clearpage
 
 % =========================================================================
 % 6. ACKNOWLEDGEMENT
@@ -172,13 +130,14 @@ Finally, we express our deepest gratitude to our parents, family members, and fr
 % 7. ABSTRACT
 % =========================================================================
 \fmheading{ABSTRACT}{Abstract}
-\vspace{0.5cm}
-
+\vspace{0.2cm}
+{\setstretch{1.2}
 Continuous Conduction Mode (CCM) DC-DC buck-boost converters are widely utilized in renewable energy systems, battery-powered electric vehicles, and portable electronic instruments due to their ability to perform both step-down and step-up voltage regulation with a single active switch. However, CCM buck-boost converters exhibit inherent non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function. Because the RHPZ introduces a $+20\,\text{dB/decade}$ gain slope accompanied by a $-90^\circ$ phase lag, conventional linear Voltage-Mode Control (VMC) using Type-III compensators must restrict the loop crossover frequency well below the worst-case RHPZ frequency, resulting in large transient voltage excursions and sluggish settling times. Although existing Single Adaptive Sawtooth Height Control (Single ASHC) circuits accelerate line-transient recovery by modulating the pulse-width modulation (PWM) carrier ramp height inversely with the input voltage ($V_{in}$), sudden load current disturbances ($\Delta I_{out}$) remain completely uncompensated and rely entirely on the slow error-amplifier feedback loop.
 
 To overcome these limitations without altering the single-switch power stage or increasing the fixed $200\,\text{kHz}$ switching frequency, this thesis proposes a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} scheme. First, a parasitic-inclusive averaged small-signal state-space model of the inverting buck-boost converter is formulated to accurately characterize $G_{vd}(s)$, $G_{vg}(s)$, and $Z_{out}(s)$ across buck ($D < 0.5$), nominal ($D = 0.5$), and boost ($D > 0.5$) operating regimes. Second, a dual-channel analog signal conditioning network is synthesized to modulate the sawtooth peak amplitude instantaneously according to the composite control law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$, synchronized by a TL494-based Narrow Pulse Generator (NPG). Analytical closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) are derived to guarantee a phase margin exceeding $45^\circ$ even in worst-case boost mode.
 
 The complete closed-loop system is implemented and benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC under line steps ($12\,\text{V} \to 14\,\text{V}$ and $12\,\text{V} \to 10\,\text{V}$), $\pm 40\%$ load current steps ($1.2\,\text{A} \to 1.68\,\text{A}$ and $1.2\,\text{A} \to 0.72\,\text{A}$), simultaneous disturbances, and steady-state regulation sweeps. Simulation results confirm that the proposed Dual ASHC controller achieves an overall transient peak deviation reduction of \tbd{TBD\%} and settling time improvement of \tbd{TBD\%}, tightening steady-state line regulation to \tbd{TBD\,mV/V} and load regulation to \tbd{TBD\%}, while maintaining robust closed-loop stability across all operating modes.
+}
 
 \clearpage
 
