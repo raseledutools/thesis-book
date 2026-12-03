@@ -5,36 +5,37 @@
     % Left Energizing Loop (Switch ON)
     \draw[color=blue!70!black]
       (0,0) node[ground] {} to[V, l=$V_{in}$, invert] (0,3.2)
-      to[R, l=$r_{in}$] (2.1,3.2)
-      to[R, l=$r_m$, i>^=$i_L(t)$] (4.3,3.2) coordinate (sw)
-      to[L, l_=$L$, v^=$v_L(t)$] (4.3,1.55)
-      to[R, l_=$r_L$] (4.3,0) -- (0,0);
+      to[R, l=$r_{in}$] (1.9,3.2)
+      to[short, i>^=$i_L(t)$] (2.6,3.2)
+      to[R, l=$r_m$] (4.4,3.2) coordinate (sw)
+      to[L, l_=$L$, v^=$v_L(t)$] (4.4,1.55)
+      to[R, l_=$r_L$] (4.4,0) -- (0,0);
 
-    \node[above=0.6cm, font=\scriptsize\bfseries, color=blue!70!black] at (2.15,3.2) {$S_m$ CLOSED (ON)};
-    \node[font=\scriptsize, color=blue!70!black] at (2.15,1.55) {Loop 1: Charging $L$};
+    \node[above=0.72cm, font=\scriptsize\bfseries, color=blue!70!black] at (2.2,3.2) {$S_m$ CLOSED (ON)};
+    \node[font=\scriptsize, color=blue!70!black] at (2.2,1.55) {Loop 1: Charging $L$};
 
     % Open Diode Gap (OFF)
     \draw[dashed, color=gray!80] (sw) -- (5.5,3.2) node[ocirc] {};
-    \draw[dashed, color=gray!80] (7.1,3.2) node[ocirc] {} -- (8.1,3.2) coordinate (vout);
-    \node[above=0.2cm, font=\scriptsize\bfseries, color=red!70!black] at (6.3,3.2) {$D_{sw}$ OFF (Open)};
+    \draw[dashed, color=gray!80] (7.1,3.2) node[ocirc] {} -- (8.3,3.2) coordinate (vout);
+    \node[above=0.22cm, font=\scriptsize\bfseries, color=red!70!black] at (6.3,3.2) {$D_{sw}$ OFF (Open)};
     \node[below=0.25cm, font=\scriptsize, color=gray!70!black] at (6.3,3.2) {Reverse-biased};
 
     % Right Discharging Loop (Capacitor supplies Load: + at ground, - at vout)
     \draw[color=teal!65!black]
-      (vout) to[R, l_=$r_C$, *-] (8.1,1.75)
-      to[C, l_=$C$] (8.1,0) -- (4.3,0);
+      (vout) to[R, l=$r_C$, *-] (8.3,1.75)
+      to[C, l=$C$] (8.3,0) -- (4.4,0);
     \draw[color=teal!65!black]
-      (8.1,0) -- (10.5,0) to[R, l_=$R$, i>_=$i_R$] (10.5,3.2) -- (vout);
+      (8.3,0) -- (10.9,0) to[R, l=$R$, i>_=$i_R$] (10.9,3.2) -- (vout);
 
     % Capacitor & Output polarity annotations (vC > 0 magnitude convention)
-    \node[left=0.18cm, font=\scriptsize, color=teal!65!black] at (8.1,0.35) {$+$};
-    \node[left=0.18cm, font=\scriptsize, color=teal!65!black] at (8.1,1.35) {$-$};
-    \node[left=0.22cm, font=\scriptsize, color=teal!65!black] at (8.1,0.85) {$v_C(t)$};
+    \node[left=0.28cm, font=\scriptsize, color=teal!65!black] at (8.3,0.35) {$+$};
+    \node[left=0.28cm, font=\scriptsize, color=teal!65!black] at (8.3,1.35) {$-$};
+    \node[left=0.32cm, font=\scriptsize, color=teal!65!black] at (8.3,0.85) {$v_C(t)$};
 
-    \node[right=0.15cm, font=\scriptsize] at (10.5,3.0) {$-$};
-    \node[right=0.15cm, font=\scriptsize] at (10.5,0.2) {$+$};
-    \node[right=0.2cm, font=\scriptsize\bfseries] at (10.5,1.6) {$v_o(t) = |v_{out}(t)|$};
-    \node[font=\scriptsize, color=teal!65!black] at (9.3,3.65) {Loop 2: $C$ Discharging};
+    \node[right=0.22cm, font=\scriptsize] at (10.9,3.0) {$-$};
+    \node[right=0.22cm, font=\scriptsize] at (10.9,0.2) {$+$};
+    \node[right=0.28cm, font=\scriptsize\bfseries] at (10.9,1.6) {$v_o(t) = |v_{out}(t)|$};
+    \node[font=\scriptsize, color=teal!65!black] at (9.6,3.7) {Loop 2: $C$ Discharging};
   \end{circuitikz}%
   }
   \caption{Equivalent circuit topology of the non-ideal inverting buck-boost converter during the Switch-ON subinterval ($0 < t \le DT_s$).}

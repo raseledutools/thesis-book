@@ -4,9 +4,9 @@
     \begin{groupplot}[
       group style={
         group size=2 by 1,
-        horizontal sep=1.35cm
+        horizontal sep=1.65cm
       },
-      width=0.47\textwidth,
+      width=0.45\textwidth,
       height=5.2cm,
       xmode=log,
       xmin=10, xmax=100000,
@@ -23,7 +23,7 @@
         title={(a) Audio Susceptibility $|G_{vg}(j\omega)|$},
         xlabel={Frequency $f$ (Hz)},
         ylabel={Magnitude $|G_{vg}(j\omega)|$ (dB)},
-        ymin=-85, ymax=12,
+        ymin=-88, ymax=20,
         legend pos=south west
       ]
       \addplot[blue!75!black, line width=1.15pt] table[x=f_Hz, y=gvg_buck] {figures/ch2/data/fig2_12_audio_zout.dat};
@@ -35,14 +35,14 @@
       \addplot[red!75!black, line width=1.25pt] table[x=f_Hz, y=gvg_boost] {figures/ch2/data/fig2_12_audio_zout.dat};
       \addlegendentry{Boost ($D=0.600$)}
 
-      \node[font=\tiny\bfseries, red!75!black, anchor=south west] at (axis cs:320,4.5) {Resonant peak};
+      \node[font=\tiny\bfseries, red!75!black, anchor=south west] at (axis cs:320,6.0) {Resonant peak};
 
       % Panel (b): Open-Loop Output Impedance |Z_out(jw)|
       \nextgroupplot[
         title={(b) Output Impedance $|Z_{out}(j\omega)|$},
         xlabel={Frequency $f$ (Hz)},
         ylabel={Magnitude $|Z_{out}(j\omega)|$ ($\text{dB}\Omega$)},
-        ymin=-38, ymax=12,
+        ymin=-38, ymax=18,
         legend pos=south west
       ]
       \addplot[blue!75!black, line width=1.15pt] table[x=f_Hz, y=zout_buck] {figures/ch2/data/fig2_12_audio_zout.dat};
@@ -54,7 +54,7 @@
       \addplot[red!75!black, line width=1.25pt] table[x=f_Hz, y=zout_boost] {figures/ch2/data/fig2_12_audio_zout.dat};
       \addlegendentry{Boost ($D=0.600$)}
 
-      \node[font=\tiny\bfseries, red!75!black, anchor=south west] at (axis cs:320,6.8) {Boost peaking};
+      \node[font=\tiny\bfseries, red!75!black, anchor=south west] at (axis cs:320,8.0) {Boost peaking};
     \end{groupplot}
   \end{tikzpicture}
   \caption{Open-loop audio susceptibility $|G_{vg}(j\omega)|$ and output impedance $|Z_{out}(j\omega)|$ magnitude responses across Buck, Nominal, and Worst-Case Boost operating modes ($L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$, $R = 10\,\Omega$).}
