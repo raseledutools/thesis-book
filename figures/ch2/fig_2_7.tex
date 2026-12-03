@@ -1,0 +1,56 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={
+        group size=2 by 1,
+        horizontal sep=1.35cm
+      },
+      width=0.47\textwidth,
+      height=5.2cm,
+      grid=major,
+      grid style={dashed, gray!35},
+      tick label style={font=\scriptsize},
+      label style={font=\footnotesize},
+      title style={font=\footnotesize\bfseries},
+      legend style={font=\scriptsize, draw=black!40, fill=white, fill opacity=0.9}
+    ]
+      % Panel (a): Ideal vs Non-Ideal Conversion Ratio
+      \nextgroupplot[
+        title={(a) Ideal vs. Non-Ideal Voltage Gain $M(D)$},
+        xlabel={Duty Cycle $D$},
+        ylabel={Conversion Ratio $|V_{out}| / V_{in}$},
+        xmin=0.05, xmax=0.95,
+        ymin=0, ymax=6.5,
+        legend pos=north west
+      ]
+      \fill[teal!10] (axis cs:0.46,0) rectangle (axis cs:0.60,6.5);
+      \addplot[blue!75!black, dashed, line width=1.15pt] table[x=D, y=M_ideal] {figures/ch2/data/fig2_7_nonideal_eff.dat};
+      \addlegendentry{Ideal $M_{\text{ideal}}(D)$}
+
+      \addplot[red!75!black, line width=1.3pt] table[x=D, y=M_nonideal] {figures/ch2/data/fig2_7_nonideal_eff.dat};
+      \addlegendentry{Non-Ideal $M(D)$}
+
+      \node[font=\tiny\bfseries, teal!65!black, rotate=90] at (axis cs:0.53,4.4) {Thesis Band};
+      \node[font=\tiny, red!75!black, anchor=north] at (axis cs:0.78,2.65) {Parasitic roll-off};
+
+      % Panel (b): Power-Stage Conduction Efficiency eta(D)
+      \nextgroupplot[
+        title={(b) Power-Stage Conduction Efficiency $\eta(D)$},
+        xlabel={Duty Cycle $D$},
+        ylabel={Efficiency $\eta$ (\%)},
+        xmin=0.05, xmax=0.95,
+        ymin=0, ymax=100,
+        legend pos=south west
+      ]
+      \fill[teal!10] (axis cs:0.46,0) rectangle (axis cs:0.60,100);
+      \addplot[teal!70!black, line width=1.3pt] table[x=D, y=eta_pct] {figures/ch2/data/fig2_7_nonideal_eff.dat};
+      \addlegendentry{$\eta(D)$ (Eq.~2.11)}
+
+      \node[font=\tiny\bfseries, teal!65!black] at (axis cs:0.53,22) {Operating\\[-2pt]Band};
+      \node[font=\tiny, teal!70!black, anchor=south] at (axis cs:0.35,90.5) {Peak $\approx 90.0\%$};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Comparison of ideal vs. non-ideal voltage conversion ratio $M(D)$ and power-stage conduction efficiency $\eta(D)$ as a function of duty cycle $D$ ($V_{in} = 12\,\text{V}$, $R = 10\,\Omega$, $r_{in}=0.05\,\Omega$, $r_m=0.077\,\Omega$, $r_L=0.10\,\Omega$, $r_D=0.05\,\Omega$, $V_{fd}=0.45\,\text{V}$).}
+  \label{fig:ch2_nonideal_curve}
+\end{figure}

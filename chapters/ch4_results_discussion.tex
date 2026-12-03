@@ -11,7 +11,7 @@ To establish a rigorous and unbiased comparative benchmark, three closed-loop co
     \item \textbf{Proposed Dual ASHC Buck-Boost Converter:} The complete dual-channel adaptive ramp scheme where the sawtooth peak amplitude responds simultaneously to input voltage variations ($\alpha V_{in}$) and output load current disturbances ($\gamma |I_{out}|$).
 \end{enumerate}
 
-The dynamic and steady-state performance of each controller is quantified using six standard power-electronic evaluation metrics:
+The dynamic and steady-state performance of each controller is quantified across five primary evaluation categories (comprising six standard power-electronic metrics):
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.4em]
     \item \textbf{Peak Voltage Deviation ($\Delta V_{\text{peak}}$) and Percentage Excursion:} The maximum instantaneous deviation of the output voltage from its nominal regulated value ($V_{out(\text{nom})} = -12\,\text{V}$) following a step disturbance at $t_{\text{step}}$:
     \begin{equation}
@@ -32,10 +32,10 @@ The dynamic and steady-state performance of each controller is quantified using 
     \end{equation}
 
     \item \textbf{Steady-State Load Regulation:} The output voltage variation across a $\pm 40\%$ load current sweep ($I_{out} \in [0.72\,\text{A}, 1.68\,\text{A}]$) at nominal input voltage ($V_{in} = 12\,\text{V}$):
-    \begin{equation}
-        \text{Load Regulation (\%)} = \frac{\left|V_{out,\text{light}} - V_{out,\text{heavy}}\right|}{\left|V_{out(\text{nom})}\right|} \times 100\%, \qquad \text{Load Regulation (mV/A)} = \frac{\left|V_{out,\text{light}} - V_{out,\text{heavy}}\right|}{\left|I_{\text{heavy}} - I_{\text{light}}\right|} \times 1000
-        \label{eq:ch4_load_reg}
-    \end{equation}
+    \begin{align}
+        \text{Load Regulation (\%)} &= \frac{\left|V_{out,\text{light}} - V_{out,\text{heavy}}\right|}{\left|V_{out(\text{nom})}\right|} \times 100\% \label{eq:ch4_load_reg_pct} \\
+        \text{Load Regulation (mV/A)} &= \frac{\left|V_{out,\text{light}} - V_{out,\text{heavy}}\right|}{\left|I_{\text{heavy}} - I_{\text{light}}\right|} \times 1000 \label{eq:ch4_load_reg}
+    \end{align}
 
     \item \textbf{Frequency-Domain Stability Margins ($f_c$ and $\text{PM}$):} The gain crossover frequency $f_c$ (where $|T_1(j2\pi f_c)| = 1$) and phase margin $\text{PM} = 180^\circ + \angle T_1(j2\pi f_c)$ evaluated across buck, nominal, and boost duty-cycle regimes.
 \end{itemize}
@@ -68,7 +68,7 @@ Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and d
 To systematically isolate the performance contribution of each control enhancement, three distinct closed-loop models are constructed in MATLAB/Simulink.
 
 \subsection{Classical Inverting Buck-Boost Converter Model}
-Figure~\ref{fig:ch4_classical_simulink} shows the baseline Simulink model of the classical inverting buck-boost converter regulated by a linear Type-III compensator. The output voltage $V_{out}$ is inverted and scaled by the feedback divider gain ($H = 0.208$), compared against the reference voltage ($V_{ref} = 2.5\,\text{V}$), and processed by the continuous-time Type-III transfer function $G_c(s)$. The resulting control signal $E_{sign}$ is compared against a constant-amplitude $200\,\text{kHz}$ sawtooth carrier to generate the MOSFET gate drive signal.
+Figure~\ref{fig:ch4_classical_simulink} shows the baseline Simulink model of the classical inverting buck-boost converter regulated by a linear Type-III compensator. The output voltage $V_{out}$ is inverted and scaled by the feedback divider gain ($H = 0.2083$), compared against the reference voltage ($V_{ref} = 2.5\,\text{V}$), and processed by the continuous-time Type-III transfer function $G_c(s)$. The resulting control signal $E_{sign}$ is compared against a constant-amplitude $200\,\text{kHz}$ sawtooth carrier to generate the MOSFET gate drive signal.
 
 \figplaceholder{fig-4-1-classical-bbc-simulink.png}{MATLAB/Simulink model of the classical inverting DC-DC buck-boost converter with Type-III voltage-mode control and fixed-amplitude sawtooth carrier.}{fig:ch4_classical_simulink}
 
@@ -78,7 +78,7 @@ Figure~\ref{fig:ch4_single_ashc_simulink} presents the Simulink implementation o
 \figplaceholder{fig-4-2-single-ashc-simulink.png}{MATLAB/Simulink model of the existing Single ASHC buck-boost converter incorporating input-voltage-dependent sawtooth height modulation.}{fig:ch4_single_ashc_simulink}
 
 \subsection{Proposed Dual ASHC Buck-Boost Converter Model}
-Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MATLAB/Simulink implementation of the proposed Dual ASHC buck-boost converter. An output current sensor measures $|I_{out}|$ in real time and scales it via the adaptive load gain block $\gamma$ (`Gain4`). The conditioned difference signal $V_x = \alpha V_{in} - \gamma |I_{out}|$ drives the variable sawtooth generator, enabling simultaneous feedforward compensation for both line and load transients.
+Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MATLAB/Simulink implementation of the proposed Dual ASHC buck-boost converter. An output current sensor measures $|I_{out}|$ in real time and scales it via the adaptive load gain block $\gamma$ (\texttt{Gain4}). The conditioned difference signal $V_x = \alpha V_{in} - \gamma |I_{out}|$ drives the variable sawtooth generator, enabling simultaneous feedforward compensation for both line and load transients.
 
 \figplaceholder{fig-4-3-dual-ashc-simulink.png}{Complete closed-loop MATLAB/Simulink model of the proposed Dual ASHC-controlled DC-DC buck-boost converter with simultaneous $V_{in}$ and $I_{out}$ sensing channels.}{fig:ch4_dual_ashc_simulink}
 
@@ -207,12 +207,12 @@ Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples p
     \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
     \centering
     \caption{Quantitative comparison of the proposed Dual ASHC scheme with existing literature.}
     \label{tab:ch4_literature_benchmark}
     \scriptsize
-    \begin{tabular}{p{2.2cm} p{2.4cm} p{1.4cm} p{1.3cm} p{1.6cm} p{1.6cm} p{1.9cm}}
+    \begin{tabular}{p{2.1cm} p{2.3cm} p{1.3cm} p{1.2cm} p{1.5cm} p{1.5cm} p{2.1cm}}
         \toprule
         \textbf{Reference} & \textbf{Topology / Method} & \textbf{$f_c$ (kHz)} & \textbf{PM ($^\circ$)} & \textbf{Line Reg.} & \textbf{Load Reg.} & \textbf{Settling Time} \\
         \midrule

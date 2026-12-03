@@ -1,0 +1,43 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{0.94\textwidth}{!}{%
+  \begin{tikzpicture}[
+    blk/.style={draw, rectangle, rounded corners=2.5pt, align=center, font=\footnotesize, minimum height=1.15cm, minimum width=3.5cm, line width=0.8pt},
+    sum/.style={draw, circle, inner sep=2.5pt, line width=0.8pt, fill=white, font=\footnotesize\bfseries},
+    arr/.style={-{Stealth[length=2.2mm]}, line width=0.8pt}
+  ]
+    % Three Transfer Function Blocks
+    \node[blk, fill=blue!8, draw=blue!60!black] (gvd) at (4.2, 2.3)
+      {\textbf{Control-to-Output}\\$G_{vd}(s) = \left.\dfrac{\tilde{v}_{out}}{\tilde{d}}\right|_{\tilde{v}_{in}=0,\,\tilde{i}_{out}=0}$};
+
+    \node[blk, fill=teal!10, draw=teal!65!black] (gvg) at (4.2, 0.0)
+      {\textbf{Audio Susceptibility}\\$G_{vg}(s) = \left.\dfrac{\tilde{v}_{out}}{\tilde{v}_{in}}\right|_{\tilde{d}=0,\,\tilde{i}_{out}=0}$};
+
+    \node[blk, fill=orange!10, draw=orange!70!black] (zout) at (4.2, -2.3)
+      {\textbf{Output Impedance}\\$Z_{out}(s) = -\left.\dfrac{\tilde{v}_{out}}{\tilde{i}_{out}}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0}$};
+
+    % Summing Junction
+    \node[sum] (sum) at (9.0, 0.0) {$\Sigma$};
+
+    % Input Arrows
+    \draw[arr] (0.2, 2.3) node[left, font=\footnotesize\bfseries, blue!65!black] {$\tilde{d}(s)$} -- (gvd.west);
+    \draw[arr] (0.2, 0.0) node[left, font=\footnotesize\bfseries, teal!65!black] {$\tilde{v}_{in}(s)$} -- (gvg.west);
+    \draw[arr] (0.2, -2.3) node[left, font=\footnotesize\bfseries, orange!75!black] {$\tilde{i}_{out}(s)$} -- (zout.west);
+
+    % Connecting Blocks to Summing Junction
+    \draw[arr] (gvd.east) -| (sum.north) node[pos=0.90, left, font=\scriptsize\bfseries] {$+$};
+    \draw[arr] (gvg.east) -- (sum.west) node[pos=0.88, above, font=\scriptsize\bfseries] {$+$};
+    \draw[arr] (zout.east) -| (sum.south) node[pos=0.90, left, font=\scriptsize\bfseries] {$-$};
+
+    % Output Arrow
+    \draw[arr] (sum.east) -- (11.5, 0.0) node[right, font=\footnotesize\bfseries] {$\tilde{v}_{out}(s)$};
+
+    % Equation summary tag
+    \node[draw=gray!50, rounded corners=2pt, fill=gray!6, font=\scriptsize, inner sep=4pt]
+      at (5.8, -3.55)
+      {$\tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)$};
+  \end{tikzpicture}%
+  }
+  \caption{Small-signal open-loop block diagram of the inverting buck-boost converter illustrating the control ($G_{vd}$), line ($G_{vg}$), and load ($Z_{out}$) transfer paths.}
+  \label{fig:ch2_ol_block}
+\end{figure}

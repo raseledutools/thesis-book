@@ -1,0 +1,68 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={
+        group size=1 by 2,
+        vertical sep=0.45cm,
+        x descriptions at=edge bottom
+      },
+      width=0.92\textwidth,
+      height=4.5cm,
+      xmode=log,
+      xmin=10, xmax=100000,
+      grid=both,
+      major grid style={gray!35},
+      minor grid style={dotted, gray!22},
+      tick label style={font=\scriptsize},
+      label style={font=\footnotesize},
+      legend style={font=\scriptsize, draw=black!40, fill=white, fill opacity=0.92}
+    ]
+      % Top Panel: Magnitude |G_vd(jw)| in dB
+      \nextgroupplot[
+        ylabel={Magnitude $|G_{vd}(j\omega)|$ (dB)},
+        ymin=-35, ymax=42,
+        ytick={-30, -15, 0, 15, 30},
+        legend pos=south west
+      ]
+      \addplot[blue!75!black, line width=1.25pt] table[x=f_Hz, y=base_mag_dB] {figures/ch2/data/fig2_10_gvd_bode.dat};
+      \addlegendentry{Base ($100\,\mu\text{H}, 246\,\mu\text{F}$)}
+
+      \addplot[red!75!black, dashed, line width=1.25pt] table[x=f_Hz, y=sim_mag_dB] {figures/ch2/data/fig2_10_gvd_bode.dat};
+      \addlegendentry{Sim. ($150\,\mu\text{H}, 470\,\mu\text{F}$)}
+
+      % Characteristic Frequency Markers (Base)
+      \draw[dotted, blue!65!black, line width=0.8pt] (axis cs:526,-35) -- (axis cs:526,42);
+      \draw[dotted, orange!80!black, line width=0.85pt] (axis cs:7650,-35) -- (axis cs:7650,42);
+      \draw[dotted, teal!70!black, line width=0.8pt] (axis cs:43130,-35) -- (axis cs:43130,42);
+      \draw[gray!60, line width=0.6pt] (axis cs:10,0) -- (axis cs:100000,0);
+
+      \node[font=\tiny\bfseries, blue!65!black, anchor=south west] at (axis cs:560,36) {$f_0$};
+      \node[font=\tiny\bfseries, orange!80!black, anchor=south west] at (axis cs:8000,26) {$f_{z,\text{RHP}}$};
+      \node[font=\tiny\bfseries, teal!70!black, anchor=south east] at (axis cs:41000,26) {$f_{z,\text{ESR}}$};
+      \node[font=\tiny, black!75, anchor=west] at (axis cs:1400,15) {$-40\,\text{dB/dec}$};
+      \node[font=\tiny, orange!80!black, anchor=west] at (axis cs:9200,-12) {$-20\,\text{dB/dec}$ (RHPZ)};
+
+      % Bottom Panel: Phase angle G_vd(jw) in deg
+      \nextgroupplot[
+        xlabel={Frequency $f$ (Hz)},
+        ylabel={Phase $\angle G_{vd}(j\omega)$ ($^\circ$)},
+        ymin=-245, ymax=15,
+        ytick={0, -45, -90, -135, -180, -225}
+      ]
+      \addplot[blue!75!black, line width=1.25pt] table[x=f_Hz, y=base_phase_deg] {figures/ch2/data/fig2_10_gvd_bode.dat};
+      \addplot[red!75!black, dashed, line width=1.25pt] table[x=f_Hz, y=sim_phase_deg] {figures/ch2/data/fig2_10_gvd_bode.dat};
+
+      % -180 deg Stability Limit & Characteristic Frequency Lines
+      \draw[red!70!black, dash dot, line width=0.8pt] (axis cs:10,-180) -- (axis cs:100000,-180);
+      \draw[dotted, blue!65!black, line width=0.8pt] (axis cs:526,-245) -- (axis cs:526,15);
+      \draw[dotted, orange!80!black, line width=0.85pt] (axis cs:7650,-245) -- (axis cs:7650,15);
+      \draw[dotted, teal!70!black, line width=0.8pt] (axis cs:43130,-245) -- (axis cs:43130,15);
+
+      \node[font=\tiny\bfseries, red!70!black, anchor=south west] at (axis cs:15,-177) {$-180^\circ$ Phase Limit};
+      \node[font=\tiny, orange!80!black, anchor=north west] at (axis cs:8000,-224) {Extra RHPZ lag ($<-180^\circ$)};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Open-loop Bode magnitude and phase plots of $G_{vd}(s)$ at nominal operating conditions ($D = 0.5$, $V_{in} = 12\,\text{V}$, $R = 10\,\Omega$, $r_C = 15\,\text{m}\Omega$) highlighting the LC double pole ($f_0$), RHPZ ($f_{z,\text{RHP}}$) phase lag, and capacitor ESR zero ($f_{z,\text{ESR}}$).}
+  \label{fig:ch2_gvd_bode}
+\end{figure}

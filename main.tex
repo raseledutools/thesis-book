@@ -18,8 +18,14 @@
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{float}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage[american]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
 \usepackage{titlesec}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
@@ -27,14 +33,22 @@
 \usepackage[titles]{tocloft}
 \usepackage[hidelinks]{hyperref}
 
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.78}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.78}
+
 % --- Front-matter headings: 20pt bold, centred (as in the reference thesis) ---
 \newcommand{\fmheadingnotoc}[1]{\begin{center}{\fontsize{20}{24}\selectfont\bfseries #1}\end{center}\vspace{0.6cm}}
 \newcommand{\fmheading}[2]{\phantomsection\addcontentsline{toc}{chapter}{#2}\fmheadingnotoc{#1}}
 
-% --- TOC / LOF / LOT: dotted leaders, "Chapter N", "Figure N.N:", "Table N.N:" ---
-\renewcommand{\contentsname}{TABLE OF CONTENTS}
-\renewcommand{\listfigurename}{LIST OF FIGURES}
-\renewcommand{\listtablename}{LIST OF TABLES}
+% --- TOC / LOF / LOT: dotted leaders, ALL-CAPS titles (override babel captions) ---
+\AtBeginDocument{%
+  \renewcommand{\contentsname}{TABLE OF CONTENTS}%
+  \renewcommand{\listfigurename}{LIST OF FIGURES}%
+  \renewcommand{\listtablename}{LIST OF TABLES}%
+}
 \renewcommand{\cfttoctitlefont}{\hfill\fontsize{20}{24}\selectfont\bfseries}
 \renewcommand{\cftaftertoctitle}{\hfill}
 \renewcommand{\cftloftitlefont}{\hfill\fontsize{20}{24}\selectfont\bfseries}
@@ -50,8 +64,10 @@
 \setlength{\cftsubsecindent}{3em}\setlength{\cftsubsecnumwidth}{3.5em}
 \renewcommand{\cftfigpresnum}{Figure }\renewcommand{\cftfigaftersnum}{:}
 \setlength{\cftfignumwidth}{6em}\setlength{\cftfigindent}{0pt}
+\setlength{\cftbeforefigskip}{2pt}
 \renewcommand{\cfttabpresnum}{Table }\renewcommand{\cfttabaftersnum}{:}
 \setlength{\cfttabnumwidth}{5.5em}\setlength{\cfttabindent}{0pt}
+\setlength{\cftbeforetabskip}{3pt}
 \setcounter{tocdepth}{2}
 
 \titleformat{\chapter}[display]

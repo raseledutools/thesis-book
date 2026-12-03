@@ -20,7 +20,7 @@ Figure~\ref{fig:ch3_timing} illustrates the operating principle of the proposed 
 
 Table~\ref{tab:ch3_qualitative} compares the qualitative transient response mechanisms of Classical VMC, Single ASHC, and the proposed Dual ASHC scheme.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
     \centering
     \caption{Qualitative transient behavior comparison among Classical VMC, Single ASHC, and Proposed Dual ASHC.}
     \label{tab:ch3_qualitative}
@@ -52,7 +52,7 @@ Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U
     V_x = \frac{R_f}{R_s}\left(\alpha V_{in} - \gamma |I_{out}|\right) = \alpha V_{in} - \gamma |I_{out}|
     \label{eq:ch3_vx}
 \end{equation}
-In the MATLAB/Simulink implementation, $\alpha = 1$ (`Gain3`) is selected for direct line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
+In the MATLAB/Simulink implementation, $\alpha = 1$ (\texttt{Gain3}) is selected for direct line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
 
 \section{Variable Sawtooth Height Generator and NPG Design}
 The core variable-amplitude sawtooth generator, shown in Figure~\ref{fig:ch3_ashc_circuit}, employs a high-speed operational amplifier $U_1$ (LT1213) and a PNP transistor $Q_1$ (2N2907) to form a precision voltage-controlled current source, while an NPN transistor $Q_2$ (2N2222) operates as a synchronous reset switch driven by a Narrow Pulse Generator (NPG).
@@ -89,7 +89,7 @@ Choosing $C_T = 1\,\text{nF}$ and tuning $R_T \approx 5.5\,\text{k}\Omega$ ($1\,
 
 \figplaceholder{fig-3-4-tl494-npg-circuit.png}{Circuit schematic of the Narrow Pulse Generator (NPG) implemented using a TL494 controller operating at $f_{NPG} = 200\,\text{kHz}$.}{fig:ch3_npg}
 
-The raw capacitor ramp $v_{C11}(t)$ is amplified by a non-inverting gain stage $\beta = 1.83$ (realized via a high-slew-rate op-amp such as LF347N) to produce the scaled PWM carrier $V_{saw1}(t) = \beta\, v_{C11}(t)$. For a maximum scaled peak amplitude $V_{peak(\max)} \approx 18\,\text{V}$ and reset fall time $t_{reset} \approx 0.6\,\mu\text{s}$, the scaling op-amp slew rate ($SR$) must satisfy:
+The raw capacitor ramp $v_{C11}(t)$ is amplified by a non-inverting gain stage $\beta = 1.83$ (realized via a high-slew-rate op-amp such as LF347N powered from sufficient dual rails, e.g., $\pm 20\,\text{V}$, to prevent output clipping) to produce the scaled PWM carrier $V_{saw1}(t) = \beta\, v_{C11}(t)$. For a maximum scaled peak amplitude $V_{peak(\max)} \approx 18\,\text{V}$ and reset fall time $t_{reset} \approx 0.6\,\mu\text{s}$, the scaling op-amp slew rate ($SR$) must satisfy:
 \begin{equation}
     SR > \frac{V_{peak(\max)}}{t_{reset}} = \frac{18\,\text{V}}{0.6\,\mu\text{s}} = 30\,\text{V}/\mu\text{s}
     \label{eq:ch3_sr}
@@ -104,7 +104,7 @@ Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling fact
     V_{peak}(V_{in}, I_{out}) = \frac{\beta\, t_{charge}}{R_2 C_{11}} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right) = K_{saw} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right)
     \label{eq:ch3_vpeak_dual}
 \end{equation}
-where $K_{saw} = \frac{\beta\, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity coefficient. For $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, $t_{charge} = 5\,\mu\text{s}$, and $\beta = 1.83$, $K_{saw} = 3.05\,\text{V/V}$.
+where $K_{saw} = \frac{\beta\, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity coefficient. For $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, and $\beta = 1.83$, using the nominal full-period approximation $t_{charge} \approx T_s = 5\,\mu\text{s}$ ($5 R_4 C_{11}$) yields $K_{saw} = 3.05\,\text{V/V}$ (whereas accounting explicitly for the $0.6\,\mu\text{s}$ reset pulse gives $t_{charge} = 4.4\,\mu\text{s}$ and $K_{saw} = 2.68\,\text{V/V}$).
 
 \subsection{Small-Signal Linearization and Disturbance Cancellation}
 In the PWM comparator stage, the active MOSFET gate pulse is asserted whenever the sawtooth carrier $v_{saw1}(t)$ exceeds the error amplifier output $E_{sign}$ ($E_{sign} \le v_{saw1}(t)$). For a linear ramp rising from zero to $V_{peak}(V_{in}, I_{out})$ over period $T_s$, the steady-state duty cycle $D$ is governed by:
@@ -112,7 +112,7 @@ In the PWM comparator stage, the active MOSFET gate pulse is asserted whenever t
     D = 1 - \frac{E_{sign}}{V_{peak}(V_{in}, I_{out})}
     \label{eq:ch3_duty_static}
 \end{equation}
-Applying first-order Taylor series expansion around the quiescent operating point ($D_0, E_{sign0}, V_{in0}, I_{out0}$) gives the small-signal duty-cycle perturbation:
+Applying a first-order Taylor series expansion around the quiescent operating point ($D_0$, $E_{sign0}$, $V_{in0}$, and $I_{out0}$) gives the small-signal duty-cycle perturbation:
 \begin{equation}
     \tilde{d}(s) = \left.\frac{\partial D}{\partial E_{sign}}\right|_0 \tilde{e}_{sign}(s) + \left.\frac{\partial D}{\partial V_{in}}\right|_0 \tilde{v}_{in}(s) + \left.\frac{\partial D}{\partial I_{out}}\right|_0 \tilde{i}_{out}(s)
     \label{eq:ch3_taylor}
@@ -167,7 +167,7 @@ Under worst-case boost operation ($V_{in,\min} = 10\,\text{V}$, $|V_{out}| = 12\
         \label{eq:ch3_kfactor}
     \end{equation}
     \item \textbf{Place Compensator Poles and Zeros:} Position $f_{z1} = f_{z2} = f_c/K$ and $f_{p1} = f_{p2} = K f_c$ (subject to $f_{p2} \le 0.7 f_s$).
-    \item \textbf{Solve Passive Component Values and Simulation Transfer Function:} Fixing $R_1 = 10\,\text{k}\Omega$ and $R_b = 2.5\,\text{k}\Omega$ ($H = 0.2$), the benchmark hardware elements are $R_2 = 4.34\,\text{k}\Omega$, $R_3 = 42.46\,\Omega$, $C_1 = 0.63\,\text{nF}$, $C_2 = 90\,\text{nF}$, and $C_3 = 52\,\text{nF}$. In the continuous-time MATLAB/Simulink implementation with double zeros placed at $f_z = 3\,\text{kHz}$ ($\omega_z \approx 18{,}840\,\text{rad/s}$) and double poles at $f_p = 8\,\text{kHz}$ ($\omega_p \approx 50{,}265\,\text{rad/s}$), the synthesized compensator transfer function is:
+    \item \textbf{Solve Passive Component Values and Simulation Transfer Function:} Fixing $R_1 = 10\,\text{k}\Omega$ and $R_b = 2.5\,\text{k}\Omega$ ($H = 0.200$ for $V_{ref} = 2.4\,\text{V}$), the benchmark hardware elements are $R_2 = 4.34\,\text{k}\Omega$, $R_3 = 42.46\,\Omega$, $C_1 = 0.63\,\text{nF}$, $C_2 = 90\,\text{nF}$, and $C_3 = 52\,\text{nF}$. In the continuous-time MATLAB/Simulink implementation utilizing a standard $V_{ref} = 2.5\,\text{V}$ reference to regulate $|V_{out}| = 12\,\text{V}$, the feedback divider gain is set to $H = V_{ref}/|V_{out}| = 0.2083$ (corresponding to $R_b = 2.63\,\text{k}\Omega$ for $R_1 = 10\,\text{k}\Omega$). Placing double zeros at $f_z = 3\,\text{kHz}$ ($\omega_z \approx 18{,}840\,\text{rad/s}$) and double poles at $f_p = 8\,\text{kHz}$ ($\omega_p \approx 50{,}265\,\text{rad/s}$), the synthesized compensator transfer function is:
     \begin{equation}
         G_c(s) = \frac{2500\,(s + 18{,}840)^2}{s\,(s + 50{,}265)^2} = \frac{2500 s^2 + 9.42 \times 10^7 s + 8.874 \times 10^{11}}{s^3 + 1.0053 \times 10^5 s^2 + 2.526 \times 10^9 s}
         \label{eq:ch3_sim_tf}
@@ -217,7 +217,7 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
         MOSFET / Diode Models & IRF540 / 1N5820 & Ideal/Parasitic Switch Model \\
         \midrule
         \multicolumn{3}{l}{\textit{\textbf{Type-III Error Amplifier Compensator}}} \\
-        Input Resistors ($R_1, R_3, R_b$) & $10\,\text{k}\Omega$, $42.46\,\Omega$, $2.5\,\text{k}\Omega$ & Feedback Gain $H = 0.208$ \\
+        Input Resistors ($R_1, R_3, R_b$) & $10\,\text{k}\Omega$, $42.46\,\Omega$, $2.5\,\text{k}\Omega$ & Feedback Gain $H = 0.2083$ \\
         Feedback Resistor ($R_2$) & $4.34\,\text{k}\Omega$ & $G_c(s)$ per Eq.~\eqref{eq:ch3_sim_tf} \\
         Capacitors ($C_1, C_2, C_3$) & $0.63\,\text{nF}$, $90\,\text{nF}$, $52\,\text{nF}$ & $V_{ref} = 2.5\,\text{V}$ \\
         \midrule

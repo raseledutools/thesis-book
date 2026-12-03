@@ -1,0 +1,50 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{circuitikz}[american, font=\footnotesize, line width=0.8pt]
+    % Left Side: Averaged Input + Control Voltage Sources + r_eq + L
+    \draw (0,0) node[ground] {}
+          to[cV, l=$D\tilde{v}_{in}(t)$, invert] (0,2.0)
+          to[cV, l=$e_d\,\tilde{d}(t)$, invert] (0,4.0)
+          to[R, l=$r_{\text{eq}}$] (2.6,4.0)
+          to[L, l=$L$, i>^=$\tilde{i}_L(t)$] (5.2,4.0)
+          to[cV, l=$D'\tilde{v}_o(t)$] (5.2,0) -- (0,0);
+
+    % Dotted separation indicating ideal D':1 coupling
+    \draw[dashed, blue!55!black, line width=0.7pt] (6.35,-0.35) -- (6.35,4.4);
+    \node[above, font=\scriptsize\bfseries, blue!60!black] at (6.35,4.4) {Averaged $D':1$ Coupling};
+
+    % Right Side: Controlled Current Sources + Output Filter + Load + Perturbation i_out
+    \draw (7.5,0) node[ground] {}
+          to[cI, l=$D'\tilde{i}_L(t)$] (7.5,4.0) -- (9.6,4.0) coordinate (n1);
+
+    % RHPZ current source -I_L * d_tilde (flows downward, reducing output charging current when d increases)
+    \draw (9.6,4.0) to[cI, l_=$I_L\tilde{d}(t)$, *-*] (9.6,0) -- (7.5,0);
+
+    % Output Capacitor + ESR
+    \draw (n1) -- (11.8,4.0) coordinate (n2)
+          to[R, l_=$r_C$, *-] (11.8,2.1)
+          to[C, l_=$C$] (11.8,0) -- (9.6,0);
+
+    % Load Resistor R
+    \draw (n2) -- (13.6,4.0) coordinate (n3)
+          to[R, l_=$R$, *-] (13.6,0) -- (11.8,0);
+
+    % Small-signal load current perturbation i_out(t)
+    \draw (n3) -- (15.4,4.0)
+          to[I, l=$\tilde{i}_{out}(t)$] (15.4,0) -- (13.6,0);
+
+    % Output voltage label
+    \node[right=0.12cm, font=\footnotesize] at (15.4,3.7) {$+$};
+    \node[right=0.12cm, font=\footnotesize] at (15.4,0.3) {$-$};
+    \node[right=0.18cm, font=\footnotesize\bfseries] at (15.4,2.0) {$\tilde{v}_o(t)$};
+
+    % Footnote legend inside figure for e_d and r_eq
+    \node[draw=gray!50, rounded corners=2pt, fill=gray!6, font=\scriptsize, align=center, inner sep=4pt]
+      at (7.8,-1.15)
+      {$e_d = V_{in} + V_o + V_{fd} + I_L(r_2 - r_1)$, \quad $r_{\text{eq}} = D r_1 + D' r_2$, \quad $D' = 1 - D$};
+  \end{circuitikz}%
+  }
+  \caption{Linearized averaged small-signal equivalent circuit model of the parasitic-inclusive inverting DC--DC buck-boost converter.}
+  \label{fig:ch2_avg_switch}
+\end{figure}

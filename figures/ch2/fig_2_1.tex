@@ -1,0 +1,70 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.6cm and 0.45cm,
+    box/.style={draw, rectangle, rounded corners=2.5pt, align=center, font=\footnotesize, line width=0.7pt, inner sep=4.5pt},
+    root/.style={box, fill=blue!12, draw=blue!55!black, font=\footnotesize\bfseries, minimum width=9.4cm, minimum height=0.85cm},
+    cat/.style={box, fill=blue!6, draw=blue!45!black, font=\footnotesize\bfseries, minimum width=4.4cm, minimum height=0.75cm},
+    subcat/.style={box, fill=gray!10, draw=gray!60!black, font=\scriptsize\bfseries, minimum width=3.2cm, minimum height=0.7cm},
+    leaf/.style={box, fill=white, draw=black!65, font=\scriptsize, minimum width=3.1cm, minimum height=0.9cm},
+    ashc/.style={box, fill=yellow!15, draw=orange!70!black, font=\scriptsize, minimum width=3.4cm, minimum height=0.9cm},
+    prop/.style={box, fill=teal!15, draw=teal!65!black, line width=1.1pt, font=\scriptsize\bfseries, minimum width=3.7cm, minimum height=0.95cm},
+    edge/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=black!75}
+  ]
+    % Root
+    \node[root] (root) at (0, 0) {Transient Response Enhancement \& RHPZ Mitigation in Non-Minimum Phase DC--DC Converters};
+
+    % Level 1: Two Main Branches
+    \node[cat] (topo) at (-4.3, -1.5) {Topological Modifications};
+    \node[cat] (ctrl) at (3.2, -1.5) {Control-Level Strategies\\(Unmodified Single-Switch CCM Stage)};
+
+    % Level 2 under Topological
+    \node[leaf] (dcm) at (-6.0, -3.2) {\textbf{DCM Operation [9], [10]}\\Eliminates RHPZ\\{\tiny High ripple, stress \& EMI}};
+    \node[leaf] (tri) at (-2.5, -3.2) {\textbf{Tri-State BBC [3], [12]}\\Freewheeling removes RHPZ\\{\tiny Extra MOSFET \& driver cost}};
+
+    % Level 2 under Control-Level
+    \node[subcat] (fb) at (0.8, -3.1) {Linear / Clamped\\Feedback};
+    \node[subcat] (nl) at (4.3, -3.1) {Nonlinear / Advanced\\Feedback};
+    \node[subcat] (ff) at (7.9, -3.1) {Feedforward / Adaptive\\Ramp Modulation};
+
+    % Level 3 under Linear / Clamped Feedback
+    \node[leaf] (vmc) at (0.8, -4.7) {\textbf{Classical VMC [8]}\\Type-III Compensator\\{\tiny Bandwidth capped by RHPZ}};
+    \node[leaf] (cmc) at (0.8, -6.1) {\textbf{CMC [13], [15]}\\Peak / Average Current\\{\tiny Slope comp. needed ($D>0.5$)}};
+    \node[leaf] (sdc) at (0.8, -7.5) {\textbf{Solid-Duty Control [4]}\\Duty clamping on load step\\{\tiny Line transients uncompensated}};
+
+    % Level 3 under Nonlinear / Advanced
+    \node[leaf] (smc) at (4.3, -4.7) {\textbf{Sliding-Mode [19]}\\Fast large-signal response\\{\tiny Variable $f_s$ \& chattering}};
+    \node[leaf] (fopid) at (4.3, -6.1) {\textbf{Fractional-Order [20]}\\FOPID loop shaping\\{\tiny High analog/digital complexity}};
+
+    % Level 3 under Feedforward / Adaptive Ramp
+    \node[leaf] (hyb) at (7.9, -4.7) {\textbf{Hybrid FF + FB [5]}\\Voltage-mode Buck only\\{\tiny Minimum-phase (no RHPZ)}};
+    \node[ashc] (sashc) at (7.9, -6.15) {\textbf{Single ASHC [1], [2]}\\Modulates $V_{peak}(V_{in})$ at $200\,\text{kHz}$\\{\tiny Load steps ($\Delta I_{out}$) uncompensated}};
+    \node[prop] (dashc) at (7.9, -7.65) {Proposed Dual ASHC\\$V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD}-\alpha V_{in}+\gamma|I_{out}|)$\\{\tiny Simultaneous line \& load rejection}};
+
+    % Connections
+    \draw[edge] (root.south) -- ++(0,-0.32) -| (topo.north);
+    \draw[edge] (root.south) -- ++(0,-0.32) -| (ctrl.north);
+
+    \draw[edge] (topo.south) -- ++(0,-0.32) -| (dcm.north);
+    \draw[edge] (topo.south) -- ++(0,-0.32) -| (tri.north);
+
+    \draw[edge] (ctrl.south) -- ++(0,-0.32) -| (fb.north);
+    \draw[edge] (ctrl.south) -- ++(0,-0.32) -| (nl.north);
+    \draw[edge] (ctrl.south) -- ++(0,-0.32) -| (ff.north);
+
+    \draw[edge] (fb.south) -- (vmc.north);
+    \draw[edge] (vmc.south) -- (cmc.north);
+    \draw[edge] (cmc.south) -- (sdc.north);
+
+    \draw[edge] (nl.south) -- (smc.north);
+    \draw[edge] (smc.south) -- (fopid.north);
+
+    \draw[edge] (ff.south) -- (hyb.north);
+    \draw[edge] (hyb.south) -- (sashc.north);
+    \draw[edge, draw=teal!65!black, line width=1.0pt] (sashc.south) -- (dashc.north);
+  \end{tikzpicture}%
+  }
+  \caption{Classification of existing topological and control-based transient response enhancement techniques for non-minimum phase DC--DC converters.}
+  \label{fig:ch2_classification}
+\end{figure}

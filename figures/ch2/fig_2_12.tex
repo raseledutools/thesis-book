@@ -1,0 +1,62 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={
+        group size=2 by 1,
+        horizontal sep=1.35cm
+      },
+      width=0.47\textwidth,
+      height=5.2cm,
+      xmode=log,
+      xmin=10, xmax=100000,
+      grid=both,
+      major grid style={gray!35},
+      minor grid style={dotted, gray!22},
+      tick label style={font=\scriptsize},
+      label style={font=\footnotesize},
+      title style={font=\footnotesize\bfseries},
+      legend style={font=\scriptsize, draw=black!40, fill=white, fill opacity=0.92}
+    ]
+      % Panel (a): Audio Susceptibility |G_vg(jw)|
+      \nextgroupplot[
+        title={(a) Audio Susceptibility $|G_{vg}(j\omega)|$},
+        xlabel={Frequency $f$ (Hz)},
+        ylabel={Magnitude $|G_{vg}(j\omega)|$ (dB)},
+        ymin=-85, ymax=12,
+        legend pos=south west
+      ]
+      \addplot[blue!75!black, line width=1.15pt] table[x=f_Hz, y=gvg_buck] {figures/ch2/data/fig2_12_audio_zout.dat};
+      \addlegendentry{Buck ($D=0.462$)}
+
+      \addplot[teal!70!black, dashed, line width=1.15pt] table[x=f_Hz, y=gvg_nom] {figures/ch2/data/fig2_12_audio_zout.dat};
+      \addlegendentry{Nominal ($D=0.500$)}
+
+      \addplot[red!75!black, line width=1.25pt] table[x=f_Hz, y=gvg_boost] {figures/ch2/data/fig2_12_audio_zout.dat};
+      \addlegendentry{Boost ($D=0.600$)}
+
+      \node[font=\tiny\bfseries, red!75!black, anchor=south west] at (axis cs:320,4.5) {Resonant peak};
+
+      % Panel (b): Open-Loop Output Impedance |Z_out(jw)|
+      \nextgroupplot[
+        title={(b) Output Impedance $|Z_{out}(j\omega)|$},
+        xlabel={Frequency $f$ (Hz)},
+        ylabel={Magnitude $|Z_{out}(j\omega)|$ ($\text{dB}\Omega$)},
+        ymin=-38, ymax=12,
+        legend pos=south west
+      ]
+      \addplot[blue!75!black, line width=1.15pt] table[x=f_Hz, y=zout_buck] {figures/ch2/data/fig2_12_audio_zout.dat};
+      \addlegendentry{Buck ($D=0.462$)}
+
+      \addplot[teal!70!black, dashed, line width=1.15pt] table[x=f_Hz, y=zout_nom] {figures/ch2/data/fig2_12_audio_zout.dat};
+      \addlegendentry{Nominal ($D=0.500$)}
+
+      \addplot[red!75!black, line width=1.25pt] table[x=f_Hz, y=zout_boost] {figures/ch2/data/fig2_12_audio_zout.dat};
+      \addlegendentry{Boost ($D=0.600$)}
+
+      \node[font=\tiny\bfseries, red!75!black, anchor=south west] at (axis cs:320,6.8) {Boost peaking};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Open-loop audio susceptibility $|G_{vg}(j\omega)|$ and output impedance $|Z_{out}(j\omega)|$ magnitude responses across Buck, Nominal, and Worst-Case Boost operating modes ($L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$, $R = 10\,\Omega$).}
+  \label{fig:ch2_audio_zout}
+\end{figure}
