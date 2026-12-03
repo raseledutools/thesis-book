@@ -1,23 +1,553 @@
-\chapter{Proposed Dual ASHC and Compensator Design}
+% =========================================================================
+% chapters/ch3_proposed_dual_ashc.tex
+% Chapter 3: Proposed Dual ASHC Architecture and Controller Design
+% =========================================================================
 
-\section{Principle of Single ASHC}
-In \cite{daimary2025ashc} the sawtooth peak $V_{peak}$ varies inversely with $V_{in}$: when $V_{in}$ rises the sawtooth amplitude falls instantly, so the PWM duty cycle is reduced without waiting for the slow feedback loop.
+\chapter{Proposed Dual ASHC Architecture and Controller Design}
 
-\section{Proposed Dual ASHC}
-The proposed scheme adds a second channel that senses the load current $I_{out}$ and shifts the ASHC input so that the sawtooth peak depends on both quantities,
+\section{Limitations of Single ASHC and Motivation for Dual ASHC}
+As established in Chapter~2, conventional fixed-frequency PWM buck-boost converters operating in Continuous Conduction Mode (CCM) exhibit non-minimum phase behavior due to a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function \cite{daimary2025ashc, erickson2020fundamentals}. To prevent phase inversion and closed-loop instability, the Type-III error amplifier crossover frequency must be severely restricted below $30\%$ of the worst-case RHPZ frequency. While the existing Single Adaptive Sawtooth Height Control (Single ASHC) scheme overcomes this bandwidth bottleneck during input supply disturbances by modulating the PWM sawtooth carrier peak amplitude solely as an inverse function of $V_{in}$, it leaves load-side dynamic disturbances completely uncompensated \cite{daimary2025ashc}.
+
+Specifically, when a sudden load current step ($\Delta I_{out}$) occurs at a constant input supply voltage ($V_{in}$), a Single ASHC circuit maintains a static sawtooth peak amplitude. Consequently, the entire burden of adjusting the switch duty cycle falls back on the slow, RHPZ-constrained Type-III feedback loop, causing pronounced output voltage dips or spikes and sluggish load recovery. To achieve fast, cycle-by-cycle transient suppression under both source and load perturbations without altering the single-switch power stage topology or switching frequency (\valFs{}), this chapter presents a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} architecture.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Stealth, font=\footnotesize, line width=0.8pt]
+        % --- LEFT PANEL: LINE TRANSIENT (Vin Step-Up) ---
+        \node[font=\small\bfseries] at (3.2, 6.2) {(a) Line Step-Up Transient ($V_{in}\uparrow$)};
+        
+        % Vin waveform
+        \node[left] at (0.6, 5.3) {$V_{in}$};
+        \draw (0.7, 5.1) -- (2.8, 5.1) -- (2.8, 5.6) -- (5.8, 5.6);
+        
+        % Vout waveform
+        \node[left] at (0.6, 4.3) {$|V_{out}|$};
+        \draw[red!80!black, line width=1pt] (0.7, 4.2) -- (2.8, 4.2) .. controls (3.0, 4.55) and (3.3, 4.22) .. (3.8, 4.2) -- (5.8, 4.2);
+        \draw[<-] (3.05, 4.52) -- (3.05, 4.82) node[right, font=\scriptsize] {Suppressed Overshoot};
+
+        % Sawtooth & Esign waveform
+        \node[left] at (0.6, 2.3) {$V_{saw}, E_{sign}$};
+        \draw[gray!60] (0.7, 1.6) -- (5.8, 1.6);
+        % High sawtooth before step (3 cycles)
+        \draw (0.7, 1.6) -- (1.4, 3.2) -- (1.4, 1.6)
+              -- (2.1, 3.2) -- (2.1, 1.6)
+              -- (2.8, 3.2) -- (2.8, 1.6);
+        % Reduced sawtooth after step (4 cycles)
+        \draw (2.8, 1.6) -- (3.5, 2.4) -- (3.5, 1.6)
+              -- (4.2, 2.4) -- (4.2, 1.6)
+              -- (4.9, 2.4) -- (4.9, 1.6)
+              -- (5.6, 2.4) -- (5.6, 1.6);
+        % Esign line
+        \draw[blue!80!black, line width=1pt] (0.7, 2.45) -- (2.8, 2.45) -- (3.6, 2.15) -- (5.8, 2.05);
+        \node[blue!80!black, font=\scriptsize] at (1.5, 2.68) {$E_{sign}$};
+
+        % PWM pulses
+        \node[left] at (0.6, 0.7) {PWM};
+        \draw (0.7, 0.4) -- (0.7, 1.0) -- (1.05, 1.0) -- (1.05, 0.4)
+              -- (1.4, 0.4) -- (1.4, 1.0) -- (1.75, 1.0) -- (1.75, 0.4)
+              -- (2.1, 0.4) -- (2.1, 1.0) -- (2.45, 1.0) -- (2.45, 0.4)
+              -- (2.8, 0.4) -- (4.9, 0.4) -- (4.9, 1.0) -- (5.1, 1.0) -- (5.1, 0.4) -- (5.8, 0.4);
+        \draw[dashed, gray] (2.8, 0.2) -- (2.8, 5.8);
+
+        % --- RIGHT PANEL: LOAD TRANSIENT (Iout Step-Up) ---
+        \node[font=\small\bfseries] at (10.2, 6.2) {(b) Load Step-Up Transient ($I_{out}\uparrow$)};
+        
+        % Iout waveform
+        \node[left] at (7.6, 5.3) {$I_{out}$};
+        \draw (7.7, 5.1) -- (9.8, 5.1) -- (9.8, 5.6) -- (12.8, 5.6);
+        
+        % Vout waveform
+        \node[left] at (7.6, 4.3) {$|V_{out}|$};
+        \draw[red!80!black, line width=1pt] (7.7, 4.3) -- (9.8, 4.3) .. controls (10.0, 3.95) and (10.3, 4.28) .. (10.8, 4.3) -- (12.8, 4.3);
+        \draw[<-] (10.05, 3.98) -- (10.05, 3.68) node[right, font=\scriptsize] {Suppressed Dip};
+
+        % Sawtooth & Esign waveform
+        \node[left] at (7.6, 2.3) {$V_{saw}, E_{sign}$};
+        \draw[gray!60] (7.7, 1.6) -- (12.8, 1.6);
+        % Nominal sawtooth before step
+        \draw (7.7, 1.6) -- (8.4, 2.6) -- (8.4, 1.6)
+              -- (9.1, 2.6) -- (9.1, 1.6)
+              -- (9.8, 2.6) -- (9.8, 1.6);
+        % Increased sawtooth after load step
+        \draw (9.8, 1.6) -- (10.5, 3.3) -- (10.5, 1.6)
+              -- (11.2, 3.3) -- (11.2, 1.6)
+              -- (11.9, 3.3) -- (11.9, 1.6)
+              -- (12.6, 3.3) -- (12.6, 1.6);
+        % Esign line
+        \draw[blue!80!black, line width=1pt] (7.7, 2.15) -- (9.8, 2.15) -- (10.8, 2.45) -- (12.8, 2.52);
+        \node[blue!80!black, font=\scriptsize] at (8.5, 2.38) {$E_{sign}$};
+
+        % PWM pulses (wider duty cycle immediately)
+        \node[left] at (7.6, 0.7) {PWM};
+        \draw (7.7, 0.4) -- (7.7, 1.0) -- (8.05, 1.0) -- (8.05, 0.4)
+              -- (8.4, 0.4) -- (8.4, 1.0) -- (8.75, 1.0) -- (8.75, 0.4)
+              -- (9.1, 0.4) -- (9.1, 1.0) -- (9.45, 1.0) -- (9.45, 0.4)
+              -- (9.8, 0.4) -- (9.8, 1.0) -- (10.28, 1.0) -- (10.28, 0.4)
+              -- (10.5, 0.4) -- (10.5, 1.0) -- (10.98, 1.0) -- (10.98, 0.4)
+              -- (11.2, 0.4) -- (11.2, 1.0) -- (11.68, 1.0) -- (11.68, 0.4)
+              -- (11.9, 0.4) -- (11.9, 1.0) -- (12.38, 1.0) -- (12.38, 0.4) -- (12.8, 0.4);
+        \draw[dashed, gray] (9.8, 0.2) -- (9.8, 5.8);
+    \end{tikzpicture}
+    \caption{Qualitative transient timing waveforms of the proposed Dual ASHC scheme: (a) immediate sawtooth amplitude reduction during an input voltage step-up, and (b) immediate sawtooth amplitude elevation during a load current step-up.}
+    \label{fig:ch3_timing_waveforms}
+\end{figure}
+
+Figure~\ref{fig:ch3_timing_waveforms} illustrates the cycle-by-cycle transient response mechanism of the proposed Dual ASHC controller under both source and load perturbations:
+\begin{enumerate}
+    \item \textbf{Line Step-Up ($V_{in}\uparrow$, Figure~\ref{fig:ch3_timing_waveforms}a):} A sudden rise in $V_{in}$ increases the conditioning control voltage $V_x$, which immediately reduces the capacitor charging current $I_{charge}$ and drops the sawtooth peak height $V_{peak}$. In the comparator configuration where the active gate interval is governed by the instantaneous ramp height (narrowing the duty cycle when $V_{peak}$ falls), the PWM pulse width contracts within the same switching cycle, suppressing output overshoot before $E_{sign}$ slowly adjusts.
+    \item \textbf{Line Step-Down ($V_{in}\downarrow$):} Conversely, a sudden drop in $V_{in}$ lowers $V_x$, boosting $I_{charge}$ and immediately increasing $V_{peak}$. This expands the effective duty cycle within one switching period, preventing deep output voltage undershoot.
+    \item \textbf{Load Step-Up ($I_{out}\uparrow$, Figure~\ref{fig:ch3_timing_waveforms}b):} When load current rises abruptly, the load-sensing channel subtracts a scaled current signal ($\gamma |I_{out}|$) from the line-sensing signal ($V_x = \alpha V_{in} - \gamma |I_{out}|$). Lowering $V_x$ increases $I_{charge}$, instantaneously elevating $V_{peak}$ and widening the PWM duty cycle to offset parasitic conduction drops and arrest the capacitor voltage dip.
+    \item \textbf{Load Step-Down ($I_{out}\downarrow$):} When load demand drops suddenly, $V_x$ increases, reducing $V_{peak}$ and narrowing the duty cycle immediately so excess inductor energy does not overcharge the output capacitor.
+\end{enumerate}
+
+Table~\ref{tab:ch3_qualitative_comparison} summarizes the qualitative operational differences among Classical VMC, Single ASHC, and the proposed Dual ASHC scheme across all four transient regimes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Qualitative transient behavior comparison among Classical VMC, Single ASHC, and Proposed Dual ASHC.}
+    \label{tab:ch3_qualitative_comparison}
+    \small
+    \begin{tabular}{p{2.3cm} p{3.3cm} p{3.6cm} p{4.2cm}}
+        \toprule
+        \textbf{Disturbance Event} & \textbf{Classical BBC (Fixed $V_{saw}$)} & \textbf{Single ASHC ($V_{in}$ Only) \cite{daimary2025ashc}} & \textbf{Proposed Dual ASHC ($V_{in}$ \& $I_{out}$)} \\
+        \midrule
+        Line Step-Up ($V_{in}\uparrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; \textbf{Slow recovery} & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; \textbf{Fast recovery} & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; \textbf{Fast recovery} \\
+        \addlinespace
+        Line Step-Down ($V_{in}\downarrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; \textbf{Slow recovery} & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; \textbf{Fast recovery} & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; \textbf{Fast recovery} \\
+        \addlinespace
+        Load Step-Up ($I_{out}\uparrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; \textbf{Slow recovery} & $V_{peak}$ unchanged; relies on $E_{sign}$; \textbf{Slow recovery} & $V_{peak}\uparrow$ instantly via $\gamma I_{out}$; $D\uparrow$ immediately; \textbf{Fast recovery} \\
+        \addlinespace
+        Load Step-Down ($I_{out}\downarrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; \textbf{Slow recovery} & $V_{peak}$ unchanged; relies on $E_{sign}$; \textbf{Slow recovery} & $V_{peak}\downarrow$ instantly via $\gamma I_{out}$; $D\downarrow$ immediately; \textbf{Fast recovery} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Circuit Design of Dual ASHC and Narrow Pulse Generator}
+The proposed Dual ASHC subsystem consists of three interconnected analog stages: (i) a dual-channel signal conditioning network that combines scaled input voltage and load current signals, (ii) a voltage-controlled current-source variable sawtooth generator, and (iii) a fixed-frequency Narrow Pulse Generator (NPG) for synchronous ramp reset.
+
+\subsection{Dual-Channel Signal Conditioning Stage}
+Figure~\ref{fig:ch3_dual_conditioning} illustrates the precision analog conditioning network used to generate the composite control potential $V_x$. The input supply voltage $V_{in}$ is scaled by a resistive divider factor $\alpha = R_{b1}/(R_{a1}+R_{b1})$ to maintain $V_x$ strictly below the auxiliary rail $V_{DD}$ for linear operation \cite{daimary2025ashc}. Simultaneously, the output load current $I_{out}$ is sensed across a low-value shunt resistor $R_{sh}$ (or Hall-effect current sensor) and amplified by a differential sense amplifier of gain $A_{cs}$, producing a unipolar signal $\gamma |I_{out}|$ where $\gamma = R_{sh} A_{cs}$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape, >=Stealth, font=\footnotesize]
+        % Input Voltage Divider (Channel 1)
+        \draw (0.0, 4.2) node[left] {$V_{in}$} to[R, l=$R_{a1}$] (2.2, 4.2) -- (2.8, 4.2);
+        \draw (2.2, 4.2) to[R, l=$R_{b1}$] (2.2, 2.7) node[ground]{};
+        \node[above, font=\scriptsize] at (2.5, 4.25) {$\alpha V_{in}$};
+
+        % Load Current Sensor (Channel 2)
+        \draw (0.0, 1.3) node[left] {$|I_{out}|$} to[R, l=$R_{sh}$] (2.2, 1.3) -- (2.8, 1.3);
+        \node[draw, rectangle, minimum width=1.4cm, minimum height=0.75cm, align=center, fill=blue!6] (csa) at (3.5, 1.3) {Sense Amp\\Gain $A_{cs}$};
+        \draw[->] (2.8, 1.3) -- (csa.west);
+        \draw (csa.east) -- (5.0, 1.3) node[above, font=\scriptsize] {$\gamma |I_{out}|$};
+
+        % Difference Amplifier Subtractor
+        \node[op amp, scale=0.9] (sub) at (7.4, 2.75) {};
+        \node[above] at (sub.north) {$U_{sub}$};
+
+        % Non-inverting path (alpha Vin)
+        \draw (2.8, 4.2) -- (5.0, 4.2) to[R, l=$R_s$] (6.2, 4.2) -- (6.2, 3.0) -- (sub.+);
+        \draw (6.2, 3.0) to[R, l_=$R_f$] (6.2, 1.5) node[ground]{};
+
+        % Inverting path (gamma Iout)
+        \draw (5.0, 1.3) -- (5.3, 1.3) -- (5.3, 2.5) to[R, l_=$R_s$] (6.4, 2.5) -- (sub.-);
+        \draw (6.4, 2.5) -- (6.4, 3.8) to[R, l=$R_f$] (8.5, 3.8) -- (8.5, 2.75);
+
+        % Output Vx
+        \draw[->] (sub.out) -- (9.8, 2.75) node[right, align=left] {$V_x = \alpha V_{in} - \gamma |I_{out}|$\\(for $R_f = R_s$)};
+    \end{circuitikz}
+    \caption{Dual-channel analog signal conditioning and difference amplifier stage synthesizing $V_x = \alpha V_{in} - \gamma |I_{out}|$.}
+    \label{fig:ch3_dual_conditioning}
+\end{figure}
+
+Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U_{sub}$ in Figure~\ref{fig:ch3_dual_conditioning}, the resulting conditioning voltage applied to the sawtooth generator is:
 \begin{equation}
-  V_{peak}=f(V_{in}, I_{out}).
+    V_x = \frac{R_f}{R_s}\left(\alpha V_{in} - \gamma |I_{out}|\right) = \alpha V_{in} - \gamma |I_{out}|
+    \label{eq:ch3_vx_diff_amp}
 \end{equation}
-In the Simulink model the ASHC input is formed as $V_x=V_{in}-\gamma\,|I_{out}|$, where $\gamma$ is the load-channel gain (\texttt{Gain4}). A sudden increase in load current lowers $V_x$, which raises $V_{peak}$ and increases the duty cycle immediately.
+In the MATLAB/Simulink implementation, $\alpha = 1$ is chosen for direct input sensing across \valVinRange{}, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
 
-\smartfig{fig_dual_ashc_block.png}{0.9}{Block diagram of the proposed Dual ASHC scheme.}{fig:dual_block}
+\subsection{Variable Sawtooth Height Generator Dynamics}
+The core variable-amplitude sawtooth generator is shown in Figure~\ref{fig:ch3_dual_ashc_circuit} \cite{daimary2025ashc}. High-speed operational amplifier $U_1$ (LT1213) and PNP transistor $Q_1$ (2N2907) form a precision voltage-controlled current source, while NPN transistor $Q_2$ (2N2222) acts as a synchronous discharge switch driven by the Narrow Pulse Generator (NPG).
 
-\section{Simulation Model}
-The Simulink model uses $L=\valLsim{}$, $C=\valCsim{}$, $f_s=\valFs{}$ and an ASHC timing capacitor of \valCtiming{}. The input step is $10\to14$\,V applied at $t=20$\,ms.
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape, >=Stealth]
+        % Supply Rail VDD
+        \draw (5.5, 6.2) node[above]{$V_{DD}$} -- (7.2, 6.2);
+        \draw (6.5, 6.2) to[R, l=$R_2$] (6.5, 4.4);
 
-\smartfig{fig_simulink_model.png}{0.95}{Simulink model of the converter with Dual ASHC.}{fig:simulink}
+        % Op-Amp U1 & Feedback Resistor R1
+        \node[op amp, scale=0.85] (u1) at (4.2, 3.6) {};
+        \node[above] at (u1.north) {$U_1$};
+        \draw (6.5, 4.4) -- (4.8, 4.4) to[R, l_=$R_1$] (3.0, 4.4) -- (3.0, 3.85) -- (u1.-);
 
-\section{Stability Bound on $\gamma$}
-The load-channel gain $\gamma$ changes the effective sawtooth height and therefore the loop gain. The upper bound on $\gamma$ is chosen so that the phase margin remains above $45\degr$ at the worst-case duty cycle ($D=0.6$). The final value is $\gamma=\valGammaOpt{}$.
+        % Dual-Channel Conditioning Input feeding U1+
+        \node[draw, rectangle, minimum width=2.2cm, minimum height=0.8cm, align=center, font=\scriptsize, fill=teal!8] (cond) at (1.1, 3.35) {Dual Conditioning\\$V_x = \alpha V_{in} - \gamma |I_{out}|$};
+        \draw[->] (cond.east) -- (u1.+) node[midway, above, font=\footnotesize] {$V_x$};
 
-\smartfig{fig_bode.png}{0.85}{Loop-gain Bode plot of the compensated converter.}{fig:bode}
+        % PNP Transistor Q1
+        \node[pnp] (q1) at (6.5, 3.6) {};
+        \node[right] at (q1.E) {$Q_1$};
+        \draw (u1.out) -- (q1.B);
+        \draw (6.5, 4.4) -- (q1.E);
+
+        % Charging node and I_charge arrow
+        \draw (q1.C) -- (6.5, 1.5);
+        \draw[->, blue!80!black, line width=1pt] (6.85, 2.7) -- (6.85, 1.8) node[midway, right, font=\footnotesize] {$I_{charge}$};
+
+        % Timing Capacitor C11
+        \draw (6.5, 1.5) to[C, l=$C_{11}$] (6.5, -0.5) node[ground]{};
+
+        % NPN Discharge Switch Q2 & NPG
+        \node[npn] (q2) at (3.6, 0.7) {};
+        \node[below right] at (q2.E) {$Q_2$};
+        \draw (6.5, 1.5) to[R, l_=$R_3$] (3.6, 1.5) -- (q2.C);
+        \draw (q2.E) -- (3.6, -0.5) node[ground]{};
+        \draw (q2.B) to[R, l_=$R_6$] (1.5, 0.7);
+        \draw (2.4, 0.7) to[R, l=$R_5$] (2.4, -0.5) node[ground]{};
+
+        \node[draw, rectangle, minimum width=2.1cm, minimum height=0.85cm, align=center, font=\footnotesize, fill=gray!10] (npg) at (0.1, 0.7) {Narrow Pulse\\Generator (NPG)};
+        \draw[->] (npg.east) -- (1.5, 0.7) node[midway, above, font=\scriptsize] {$V_{pulse}$};
+
+        % Output Buffer R4 and Scaling Block Beta
+        \draw (6.5, 1.5) to[R, l=$R_4$] (8.6, 1.5);
+        \node[draw, rectangle, minimum width=1.1cm, minimum height=0.8cm, font=\small, fill=teal!10] (beta) at (9.6, 1.5) {$\beta$};
+        \draw[->] (8.6, 1.5) -- (beta.west);
+        \draw[->] (beta.east) -- (11.1, 1.5) node[right, align=left, font=\footnotesize] {$V_{saw1}(t)$\\to PWM};
+    \end{circuitikz}
+    \caption{Schematic diagram of the proposed Dual ASHC variable sawtooth height generator driven by the dual-conditioned control signal $V_x$.}
+    \label{fig:ch3_dual_ashc_circuit}
+\end{figure}
+
+Because negative feedback through $R_1$ forces the inverting terminal of $U_1$ (and hence the emitter of $Q_1$) to equal $V_x$, the constant charging current $I_{charge}$ flowing into timing capacitor $C_{11}$ is governed by:
+\begin{equation}
+    I_{charge} = I_C \approx I_E = \frac{V_{DD} - V_x}{R_2} = \frac{V_{DD} - \alpha V_{in} + \gamma |I_{out}|}{R_2}
+    \label{eq:ch3_icharge}
+\end{equation}
+To guarantee linear current-source operation without saturating $Q_1$, the supply rail $V_{DD}$ must exceed $V_{x(\max)} + V_{CE(\text{sat}),Q1}$ across all operating conditions.
+
+The switching cycle of the ramp generator comprises two intervals controlled by $Q_2$ (biased via $R_5 = R_6 = 3.3\,\text{k}\Omega$):
+\begin{enumerate}
+    \item \textbf{Capacitor Discharge Interval ($V_{pulse} = \text{High}$, $t_{reset} \approx 0.6\,\mu\text{s}$):} NPN transistor $Q_2$ saturates, discharging $C_{11}$ through current-limiting resistor $R_3 = 100\,\Omega$. The discharge time constant is $\tau_{dis} = R_3 C_{11} = 100\,\Omega \times 1\,\text{nF} = 0.1\,\mu\text{s}$. Since $t_{reset} = 6\,\tau_{dis}$, $C_{11}$ fully resets down to the collector-emitter saturation pedestal ($v_{CE(\text{sat})} \approx 0.1\text{--}0.7\,\text{V}$) within every narrow pulse.
+    \item \textbf{Linear Ramp Charging Interval ($V_{pulse} = \text{Low}$, $t_{charge} = T_s - t_{reset}$):} Transistor $Q_2$ turns OFF, and $I_{charge}$ charges $C_{11}$ linearly toward $V_{DD}$. The ramp slope ($V_{slope}$) and raw peak capacitor voltage ($V_{peak,C11}$) are given by \cite{daimary2025ashc}:
+    \begin{align}
+        V_{slope} &= \frac{I_{charge}}{C_{11}} = \frac{V_{DD} - \alpha V_{in} + \gamma |I_{out}|}{R_2 C_{11}} \label{eq:ch3_vslope} \\
+        V_{peak,C11} &= v_{CE(\text{sat})} + \frac{I_{charge}}{C_{11}} \times t_{charge} \label{eq:ch3_vpeak_c11}
+    \end{align}
+\end{enumerate}
+
+The buffer time constant $\tau_{buf} = R_4 C_{11}$ defines the effective charging horizon $t_{charge} \approx 5 R_4 C_{11}$ \cite{daimary2025ashc}. Selecting $R_4 = 1\,\text{k}\Omega$ and $C_{11} =$ \valCtiming{} gives $t_{charge} = 5\,\mu\text{s}$, matching the switching frequency $f_s = 1/t_{charge} =$ \valFs{}.
+
+\subsection{Narrow Pulse Generator (NPG) and Slew-Rate Requirements}
+Figure~\ref{fig:ch3_npg_circuit} depicts the TL494-based Narrow Pulse Generator used to trigger $Q_2$ at \valFs{} \cite{daimary2025ashc}. Setting Pin~4 (DTC) to $0.2\,\text{V}$ produces narrow reset pulses of width $\approx 0.6\,\mu\text{s}$ at a repetition frequency governed by external timing elements $R_T$ and $C_T$:
+\begin{equation}
+    f_{NPG} = \frac{1.1}{R_T C_T}
+    \label{eq:ch3_fnpg}
+\end{equation}
+With $C_T = 1\,\text{nF}$ and $R_T = 5.5\,\text{k}\Omega$ ($1\,\text{k}\Omega$ fixed resistor in series with a $4.7\,\text{k}\Omega$ potentiometer), $f_{NPG} = 200\,\text{kHz}$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.88, transform shape, >=Stealth, font=\footnotesize]
+        % TL494 IC Package
+        \draw[line width=1pt, fill=blue!4] (3.0, 0.0) rectangle (6.6, 5.4);
+        \node[font=\normalsize\bfseries] at (4.8, 2.7) {TL494};
+
+        % Left Pins
+        \draw (3.0, 4.8) -- (2.2, 4.8) node[right, at start] {4 (DTC)};
+        \draw (2.2, 4.8) to[V, l_=$0.2\,\text{V}$] (2.2, 3.6) node[ground]{};
+
+        \draw (3.0, 3.4) -- (2.2, 3.4) node[right, at start] {1 (1IN+)};
+        \draw (3.0, 2.8) -- (2.2, 2.8) node[right, at start] {3 (FB)};
+        \draw (3.0, 2.2) -- (2.2, 2.2) node[right, at start] {16 (2IN+)};
+        \draw (2.2, 3.4) -- (2.2, 1.7) node[ground]{};
+
+        \draw (3.0, 1.3) -- (1.4, 1.3) node[right, at start] {6 ($R_T$)};
+        \draw (1.4, 1.3) to[vR, l_=$R_T$] (1.4, 0.0) node[ground]{};
+
+        \draw (3.0, 0.7) -- (2.3, 0.7) node[right, at start] {5 ($C_T$)};
+        \draw (2.3, 0.7) to[C, l=$C_T$] (2.3, 0.0) node[ground]{};
+
+        % Right Pins
+        \draw (6.6, 4.8) -- (7.8, 4.8) node[left, at start] {12 ($V_{CC}$)};
+        \draw (7.8, 4.8) -- (7.8, 5.4) node[above] {$V_{CC}$};
+        \draw (7.8, 4.8) to[R, l=$1\,\text{k}\Omega$] (7.8, 3.7);
+
+        \draw (6.6, 4.1) -- (7.8, 4.1) node[left, at start] {8 (C1)};
+        \draw (6.6, 3.5) -- (7.8, 3.5) node[left, at start] {11 (C2)};
+        \draw[->] (7.8, 3.8) -- (9.2, 3.8) node[right, align=left] {$V_{pulse}$ ($T_s = 5\,\mu\text{s}$)};
+
+        \draw (6.6, 2.7) -- (7.5, 2.7) node[left, at start] {9,10 (E1,E2)};
+        \draw (7.5, 2.7) -- (7.5, 2.1) node[ground]{};
+
+        \draw (6.6, 1.7) -- (7.8, 1.7) node[left, at start] {14 (REF)};
+        \draw (6.6, 1.1) -- (7.8, 1.1) node[left, at start] {13 (OC)};
+        \draw (7.8, 1.7) -- (7.8, 1.1) to[R, l=$47\,\text{k}\Omega$] (7.8, 0.2) -- (6.6, 0.2) node[left, at start] {15 (2IN-)};
+
+        % Bottom GND & 1IN-
+        \draw (4.2, 0.0) node[above] {7 (GND)} -- (4.2, -0.5) node[ground]{};
+        \draw (5.4, 0.0) node[above] {2 (1IN-)} -- (5.4, -0.3) -- (7.8, -0.3) -- (7.8, 0.2);
+    \end{circuitikz}
+    \caption{Circuit schematic of the Narrow Pulse Generator (NPG) implemented using a TL494 controller operating at $f_{NPG} \approx$ \valFs{} \cite{daimary2025ashc}.}
+    \label{fig:ch3_npg_circuit}
+\end{figure}
+
+The capacitor ramp $v_{C11}(t)$ is amplified by a non-inverting gain stage $\beta = 1.83$ (realized via a high-speed op-amp such as LF347N) to generate the final PWM carrier $V_{saw1}(t) = \beta \, v_{C11}(t)$. For a maximum scaled sawtooth amplitude $V_{peak(\max)} \approx 18\,\text{V}$ and reset fall time $t_{reset} \approx 0.6\,\mu\text{s}$, the scaling op-amp slew rate ($SR$) must satisfy:
+\begin{equation}
+    SR > \frac{V_{peak(\max)}}{t_{reset}} = \frac{18\,\text{V}}{0.6\,\mu\text{s}} = 30\,\text{V}/\mu\text{s}
+    \label{eq:ch3_slew_rate}
+\end{equation}
+satisfying distortion-free sawtooth reconstruction at \valFs{}.
+
+\smartfig{fig_ch3_ashc_npg_waveforms.png}{0.88}{Simulated output waveforms of the Narrow Pulse Generator ($V_{pulse}$ at 200\,kHz) and the variable-amplitude sawtooth carrier ($V_{saw1}$) demonstrating instantaneous peak height adaptation during a step disturbance.}{fig:ch3_ashc_npg_waveforms}
+
+\section{Dual-Channel Modulation Law and Small-Signal Model}
+Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling factor $\beta$ (neglecting the small constant $v_{CE(\text{sat})}$ pedestal for AC perturbation analysis) yields the dual-variable sawtooth peak amplitude function:
+\begin{equation}
+    V_{peak}(V_{in}, I_{out}) = \frac{\beta \, t_{charge}}{R_2 C_{11}} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right) = K_{saw} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right)
+    \label{eq:ch3_vpeak_dual}
+\end{equation}
+where $K_{saw} = \frac{\beta \, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity factor. With $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, $t_{charge} = 5\,\mu\text{s}$, and $\beta = 1.83$, the sensitivity evaluates to $K_{saw} = 3.05\,\text{V/V}$.
+
+\subsection{Small-Signal Perturbation and Disturbance Cancellation}
+For a PWM comparator modulating switch duty cycle $D$ from error signal $E_{sign}$ and ramp height $V_{peak}$:
+\begin{equation}
+    D = \frac{E_{sign}}{V_{peak}(V_{in}, I_{out})}
+    \label{eq:ch3_duty_static}
+\end{equation}
+Linearizing~\eqref{eq:ch3_duty_static} around the quiescent operating point ($D_0, E_{sign0}, V_{in0}, I_{out0}$) via first-order Taylor series expansion yields:
+\begin{equation}
+    \tilde{d}(s) = \left.\frac{\partial D}{\partial E_{sign}}\right|_0 \tilde{e}_{sign}(s) + \left.\frac{\partial D}{\partial V_{in}}\right|_0 \tilde{v}_{in}(s) + \left.\frac{\partial D}{\partial I_{out}}\right|_0 \tilde{i}_{out}(s)
+    \label{eq:ch3_duty_taylor}
+\end{equation}
+Evaluating the three partial derivatives gives the modulator gain $F_m$, line feedforward gain $K_{ff,v}$, and load feedforward gain $K_{ff,i}$:
+\begin{align}
+    F_m &= \left.\frac{\partial D}{\partial E_{sign}}\right|_0 = \frac{1}{V_{peak0}} \label{eq:ch3_Fm} \\
+    K_{ff,v} &= -\left.\frac{\partial D}{\partial V_{in}}\right|_0 = \frac{D_0 \, \alpha \, K_{saw}}{V_{peak0}} \label{eq:ch3_Kffv} \\
+    K_{ff,i} &= \left.\frac{\partial D}{\partial I_{out}}\right|_0 = \frac{D_0 \, \gamma \, K_{saw}}{V_{peak0}} \label{eq:ch3_Kffi}
+\end{align}
+Thus, the complete small-signal duty-cycle modulation equation of the Dual ASHC block is:
+\begin{equation}
+    \tilde{d}(s) = F_m \, \tilde{e}_{sign}(s) - K_{ff,v} \, \tilde{v}_{in}(s) + K_{ff,i} \, \tilde{i}_{out}(s)
+    \label{eq:ch3_d_tilde_total}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth,
+        font=\footnotesize,
+        block/.style={draw, rectangle, minimum height=0.95cm, minimum width=1.8cm, align=center, line width=0.8pt},
+        sum/.style={draw, circle, inner sep=1.5pt, line width=0.8pt},
+        line/.style={->, line width=0.8pt}
+    ]
+        % Main Forward Loop Nodes
+        \node (vref) at (0,0) {$\tilde{v}_{ref}(s)$};
+        \node[sum] (sum1) at (1.5,0) {};
+        \node[block, fill=yellow!10] (gc) at (3.3,0) {$G_c(s)$};
+        \node[block, fill=teal!10] (fm) at (5.6,0) {Modulator\\$F_m = 1/V_{peak0}$};
+        \node[sum] (sum2) at (7.7,0) {};
+        \node[block, fill=blue!8] (gvd) at (9.7,0) {$G_{vd}(s)$};
+        \node[sum] (sum3) at (11.7,0) {};
+        \node (vout) at (13.3,0) {$\tilde{v}_{out}(s)$};
+
+        % Disturbance Transfer Function Blocks (Top)
+        \node[block, fill=blue!5] (gvg) at (9.7, 2.3) {$G_{vg}(s)$};
+        \node[block, fill=blue!5] (zout) at (11.7, 1.5) {$Z_{out}(s)$};
+
+        % Feedforward Blocks (Bottom / Side)
+        \node[block, fill=teal!12] (kffv) at (5.6, 2.3) {$K_{ff,v}$};
+        \node[block, fill=teal!12] (kffi) at (7.7, -1.7) {$K_{ff,i}$};
+        \node[block, fill=gray!10] (hs) at (6.6, -3.1) {$H(s)$};
+
+        % Main Loop Connections
+        \draw[line] (vref) -- (sum1) node[pos=0.8, above] {$+$};
+        \draw[line] (sum1) -- (gc);
+        \draw[line] (gc) -- (fm) node[midway, above] {$\tilde{e}_{sign}$};
+        \draw[line] (fm) -- (sum2) node[pos=0.85, above] {$+$};
+        \draw[line] (sum2) -- (gvd) node[midway, above] {$\tilde{d}$};
+        \draw[line] (gvd) -- (sum3) node[pos=0.85, above] {$+$};
+        \draw[line] (sum3) -- (vout);
+
+        % Line Disturbance & Line Feedforward Path
+        \node (vin) at (7.7, 3.3) {$\tilde{v}_{in}(s)$};
+        \draw[line] (vin) -| (gvg.north);
+        \draw[line] (gvg.east) -| (sum3.north) node[pos=0.92, right] {$+$};
+        \draw[line] (vin) -| (kffv.north);
+        \draw[line] (kffv.south) -| (sum2.north) node[pos=0.9, right] {$-$};
+
+        % Load Disturbance & Load Feedforward Path
+        \node (iout) at (13.3, 1.5) {$\tilde{i}_{out}(s)$};
+        \draw[line] (iout) -- (zout.east);
+        \draw[line] (zout.south) -- (sum3.310) node[pos=0.7, right] {$-$};
+        \draw[line] (12.6, 1.5) |- (kffi.east);
+        \draw[line] (kffi.north) -- (sum2.south) node[pos=0.85, right] {$+$};
+
+        % Output Voltage Feedback Path
+        \fill (12.5, 0) circle (1.6pt);
+        \draw[line] (12.5, 0) |- (hs.east);
+        \draw[line] (hs.west) -| (sum1.south) node[pos=0.94, left] {$-$};
+    \end{tikzpicture}
+    \caption{Small-signal closed-loop block diagram of the proposed Dual ASHC scheme illustrating simultaneous line ($K_{ff,v}$) and load ($K_{ff,i}$) feedforward disturbance cancellation.}
+    \label{fig:ch3_small_signal_block}
+\end{figure}
+
+Substituting~\eqref{eq:ch3_d_tilde_total} into the converter output equation $\tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)$ yields the closed-loop dynamic transfer matrix shown in Figure~\ref{fig:ch3_small_signal_block}:
+\begin{equation}
+    \tilde{v}_{out}(s) = \frac{T_1(s)}{1 + T_1(s)} \frac{\tilde{v}_{ref}(s)}{H(s)} + \underbrace{\frac{G_{vg}(s) - K_{ff,v} G_{vd}(s)}{1 + T_1(s)}}_{G_{vg,\text{cl}}(s)} \tilde{v}_{in}(s) - \underbrace{\frac{Z_{out}(s) - K_{ff,i} G_{vd}(s)}{1 + T_1(s)}}_{Z_{out,\text{cl}}(s)} \tilde{i}_{out}(s)
+    \label{eq:ch3_closed_loop_tf}
+\end{equation}
+where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated loop gain. Examining the numerators of the closed-loop audio susceptibility $G_{vg,\text{cl}}(s)$ and closed-loop output impedance $Z_{out,\text{cl}}(s)$ in~\eqref{eq:ch3_closed_loop_tf} reveals the exact disturbance-rejection criteria \cite{redl1986near}:
+\begin{itemize}
+    \item \textbf{Line Disturbance Cancellation ($G_{vg,\text{cl}}(0) \to 0$):} Setting $K_{ff,v} \approx G_{vg}(0)/G_{vd}(0) = D_0(1-D_0)/V_{in0}$ nulls steady-state line-to-output sensitivity, dramatically improving static line regulation and suppressing input step transients.
+    \item \textbf{Load Disturbance Cancellation ($Z_{out,\text{cl}}(0) \to 0$):} Setting $K_{ff,i} \approx Z_{out}(0)/G_{vd}(0)$ cancels the DC and low-frequency output impedance drop caused by inductor ESR ($r_L$), MOSFET resistance ($r_m$), and diode resistance ($r_D$), accelerating load step recovery without requiring high Type-III integrator gain.
+\end{itemize}
+
+\section{Type-III Compensator Synthesis via K-Factor Method}
+To ensure zero steady-state regulation error and provide sufficient phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor methodology \cite{venable1983kfactor, daimary2023design}. The schematic of the Type-III compensator is depicted in Figure~\ref{fig:ch3_type3_circuit}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.92, transform shape, >=Stealth, font=\footnotesize]
+        % Input Vout and Feedback Divider
+        \draw (0.0, 2.2) node[left] {$V_{out}$} -- (0.8, 2.2);
+        \draw (0.8, 2.2) -- (0.8, 1.5) to[R, l=$R_1$] (3.4, 1.5);
+        \draw (0.8, 2.2) -- (0.8, 2.9) to[R, l=$R_3$] (2.1, 2.9) to[C, l=$C_3$] (3.4, 2.9) -- (3.4, 1.5);
+        \draw (3.4, 1.5) to[R, l=$R_b$] (3.4, 0.0) node[ground]{};
+
+        % Op-Amp LF351
+        \node[op amp, scale=0.9] (ea) at (5.3, 1.3) {};
+        \node[below] at (ea.south) {LF351};
+        \draw (3.4, 1.5) -- (ea.-);
+        \draw (ea.+) -- (4.4, 1.1) to[V, l=$V_{ref}$] (4.4, 0.0) node[ground]{};
+
+        % Feedback Compensation Network
+        \draw (4.1, 1.5) -- (4.1, 2.7) to[C, l=$C_2$] (5.4, 2.7) to[R, l=$R_2$] (6.7, 2.7) -- (6.7, 1.3);
+        \draw (4.1, 2.7) -- (4.1, 3.7) to[C, l=$C_1$] (6.7, 3.7) -- (6.7, 2.7);
+
+        % Output Esign
+        \draw[->] (ea.out) -- (7.6, 1.3) node[right] {$E_{sign}$};
+    \end{circuitikz}
+    \caption{Circuit configuration of the Type-III error amplifier compensator network \cite{daimary2025ashc}.}
+    \label{fig:ch3_type3_circuit}
+\end{figure}
+
+The voltage-divider feedback ratio $H(s)$ and the Type-III compensator transfer function $G_c(s) = -\tilde{e}_{sign}(s)/\tilde{v}_{out}(s)$ are given by \cite{daimary2025ashc}:
+\begin{align}
+    H(s) &= \frac{R_b}{R_b + R_1} \label{eq:ch3_Hs} \\
+    G_c(s) &= \frac{(1 + s R_2 C_2)\big(1 + s(R_1 + R_3)C_3\big)}{s R_1 (C_1 + C_2) \left(1 + s R_2 \dfrac{C_1 C_2}{C_1 + C_2}\right)(1 + s R_3 C_3)} \label{eq:ch3_Gcs}
+\end{align}
+The compensator places an integrator pole at the origin ($\omega_{p0} = 0$), two lead zeros ($\omega_{z1}, \omega_{z2}$) below the crossover frequency to boost phase, and two high-frequency poles ($\omega_{p1}, \omega_{p2}$) to cancel the output capacitor ESR zero and attenuate switching ripple:
+\begin{equation}
+    \omega_{z1} = \frac{1}{R_2 C_2}, \quad \omega_{z2} = \frac{1}{(R_1 + R_3)C_3}, \quad \omega_{p1} = \frac{C_1 + C_2}{R_2 C_1 C_2}, \quad \omega_{p2} = \frac{1}{R_3 C_3}
+    \label{eq:ch3_pz_freqs}
+\end{equation}
+
+\subsection{Step-by-Step Compensator Design Procedure}
+Following the K-factor synthesis rules under worst-case boost operation ($D = 0.6$) \cite{venable1983kfactor, daimary2025ashc}:
+\begin{enumerate}
+    \item \textbf{Select Crossover Frequency ($f_c$):} To avoid RHPZ phase roll-off, $f_c$ is chosen at $f_c \le 0.3\,f_{z,\text{RHP}}$ (yielding $f_c \approx 1.99\,\text{kHz}$ in the base benchmark).
+    \item \textbf{Determine Required Phase Boost ($\phi_{\text{boost}}$) and K-Factor:} Given the uncompensated plant phase $\angle G_{vd}(j2\pi f_c)$ and target phase margin $\text{PM}_{\text{target}} \ge 50^\circ$:
+    \begin{equation}
+        \phi_{\text{boost}} = \text{PM}_{\text{target}} - \angle G_{vd}(j2\pi f_c) - 90^\circ, \qquad K = \tan\left(45^\circ + \frac{\phi_{\text{boost}}}{4}\right)
+        \label{eq:ch3_kfactor}
+    \end{equation}
+    \item \textbf{Compute Pole and Zero Frequencies:} Using the K-factor symmetry around $f_c$:
+    \begin{equation}
+        f_{z1} = f_{z2} = \frac{f_c}{K}, \qquad f_{p1} = f_{p2} = K f_c \quad (\text{with } f_{p2} \le 0.7 f_s)
+        \label{eq:ch3_kfactor_freqs}
+    \end{equation}
+    \item \textbf{Calculate Passive Component Values:} Fixing $R_1 = 10\,\text{k}\Omega$ and $R_b = 2.5\,\text{k}\Omega$ ($H = 0.2$, $V_{ref} = 2.4\,\text{V}$ for $|V_{out}| = 12\,\text{V}$), the remaining passive components are solved directly from~\eqref{eq:ch3_pz_freqs} and the unity loop-gain condition $|T_1(j2\pi f_c)| = 1$:
+    \begin{equation}
+        C_2 = \frac{1}{2\pi f_{z1} R_2}, \quad C_1 = \frac{C_2}{K^2 - 1}, \quad R_3 = \frac{R_1}{K^2 - 1}, \quad C_3 = \frac{1}{2\pi f_{p2} R_3}
+        \label{eq:ch3_comp_values}
+    \end{equation}
+    In the benchmark circuit, this yields $R_2 = 4.34\,\text{k}\Omega$, $R_3 = 42.46\,\Omega$, $C_1 = 0.63\,\text{nF}$, $C_2 = 90\,\text{nF}$, and $C_3 = 52\,\text{nF}$ \cite{daimary2025ashc}.
+\end{enumerate}
+
+\section{Multi-Mode Stability Bounds on Load Gain ($\gamma$) and Workflow}
+Because a buck-boost converter transitions across step-down ($D < 0.5$ when $V_{in} > 12\,\text{V}$), unity-gain ($D = 0.5$ when $V_{in} = 12\,\text{V}$), and step-up ($D > 0.5$ when $V_{in} < 12\,\text{V}$) regimes, the RHPZ frequency shifts continuously with operating duty cycle according to $\omega_{z,\text{RHP}}(D) = \frac{R(1-D)^2}{DL}$.
+
+\subsection{Stability Bound on Adaptive Load Gain ($\gamma$)}
+While increasing $\gamma$ enhances load disturbance cancellation via $K_{ff,i}$, excessive $\gamma$ introduces positive current-feedback gain into the modulator and alters the effective ramp height $V_{peak}(V_{in}, I_{out})$. Across the full operating envelope ($V_{in} \in [10\,\text{V}, 14\,\text{V}]$, $I_{out} \in [0.72\,\text{A}, 1.68\,\text{A}]$), the minimum sawtooth peak height $V_{peak(\min)}$ occurs at maximum input voltage and minimum load current:
+\begin{equation}
+    V_{peak(\min)}(\gamma) = K_{saw}\left(V_{DD} - \alpha V_{in,\max} + \gamma I_{out,\min}\right)
+    \label{eq:ch3_vpeak_min}
+\end{equation}
+Since the modulator gain $F_m = 1/V_{peak}$ reaches its maximum at $V_{peak(\min)}$, closed-loop phase margin stability ($\text{PM} \ge 45^\circ$) requires bounding the worst-case loop gain at crossover:
+\begin{equation}
+    \left| T_{1,\max}(j\omega_c) \right| = \left| \frac{G_c(j\omega_c)\, G_{vd}(j\omega_c)\, H(j\omega_c)}{V_{peak(\min)}(\gamma)} \right| \le 1
+    \label{eq:ch3_loop_bound}
+\end{equation}
+Furthermore, to prevent comparator saturation ($E_{sign} > V_{peak}$) at maximum duty cycle $D_{\max}$ and heavy load $I_{out,\max}$, the upper bound on $\gamma$ must satisfy:
+\begin{equation}
+    0 < \gamma \le \frac{1}{I_{out,\max}} \left( \frac{E_{sign(\max)}}{D_{\max} K_{saw}} - V_{DD} + \alpha V_{in,\min} \right)
+    \label{eq:ch3_gamma_bound}
+\end{equation}
+Within this analytical stability window, $\gamma =$ \valGammaOpt{} is selected via frequency-domain Bode verification across $D < 0.5$, $D = 0.5$, and $D > 0.5$ and time-domain transient optimization.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth,
+        font=\footnotesize,
+        stepbox/.style={draw, rectangle, rounded corners=3pt, minimum width=9.4cm, minimum height=0.82cm, align=center, fill=blue!6, line width=0.8pt},
+        decbox/.style={draw, diamond, aspect=2.8, minimum width=4.2cm, align=center, fill=yellow!12, line width=0.8pt},
+        arrow/.style={->, line width=0.85pt}
+    ]
+        \node[stepbox, fill=teal!12] (s1) at (0, 0) {\textbf{Step 1:} Derive parasitic-inclusive small-signal state-space model ($G_{vd}, G_{vg}, Z_{out}$)};
+        \node[stepbox] (s2) at (0, -1.35) {\textbf{Step 2:} Design Type-III compensator $G_c(s)$ via K-factor for worst-case RHPZ ($D = 0.6$)};
+        \node[stepbox] (s3) at (0, -2.70) {\textbf{Step 3:} Configure Dual ASHC ($V_x = \alpha V_{in} - \gamma |I_{out}|$) and TL494 NPG at $f_s = 200$\,kHz};
+        \node[stepbox] (s4) at (0, -4.05) {\textbf{Step 4:} Evaluate open-loop Bode margins ($f_c$, $\text{PM}$) across $D < 0.5$, $D = 0.5$, $D > 0.5$};
+        \node[decbox] (dec) at (0, -5.65) {Is $\text{PM} \ge 45^\circ$ and\\$V_{peak}$ unsaturated?};
+        \node[stepbox, fill=green!10] (s5) at (0, -7.35) {\textbf{Step 5:} Execute closed-loop MATLAB/Simulink tests (Line, Load, \& Simultaneous Steps) and benchmark against Classical VMC \& Single ASHC};
+
+        \draw[arrow] (s1) -- (s2);
+        \draw[arrow] (s2) -- (s3);
+        \draw[arrow] (s3) -- (s4);
+        \draw[arrow] (s4) -- (dec);
+        \draw[arrow] (dec.south) -- (s5.north) node[midway, right] {\textbf{Yes}};
+        \draw[arrow] (dec.west) -- ++(-2.6, 0) |- (s3.west) node[pos=0.25, left, align=right] {\textbf{No}\\(Tune $\gamma, \beta$)};
+    \end{tikzpicture}
+    \caption{Systematic design and simulation verification flowchart for the proposed Dual ASHC buck-boost converter.}
+    \label{fig:ch3_design_flowchart}
+\end{figure}
+
+Figure~\ref{fig:ch3_design_flowchart} summarizes the complete design and verification workflow, and Table~\ref{tab:ch3_design_params} compiles all converter, compensator, and Dual ASHC parameters utilized in this research.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Complete design specifications and circuit parameters of the proposed Dual ASHC buck-boost converter.}
+    \label{tab:ch3_design_params}
+    \small
+    \begin{tabular}{p{5.4cm} p{3.8cm} p{4.2cm}}
+        \toprule
+        \textbf{Parameter / Component} & \textbf{Base Benchmark \cite{daimary2025ashc}} & \textbf{Simulation Model Value} \\
+        \midrule
+        \multicolumn{3}{l}{\textit{\textbf{Power Stage Specifications}}} \\
+        Input Voltage Range ($V_{in}$) & \valVinRange\ (Nom. \valVinNom) & \valVinRange\ (Nom. \valVinNom) \\
+        Regulated Output Voltage ($V_{out}$) & \valVoutNom & \valVoutNom \\
+        Nominal Load Resistance ($R$) & \valRnom\ ($I_{out} = 1.2\,\text{A}$) & \valRnom\ ($I_{out} = 1.2\,\text{A}$) \\
+        Switching Frequency ($f_s$) & \valFs & \valFs \\
+        Filter Inductance ($L$) & \valLbase & \valLsim \\
+        Output Filter Capacitance ($C$) & \valCbase & \valCsim \\
+        MOSFET / Diode Models & IRF540 / 1N5820 & Ideal/Parasitic Switch Model \\
+        \midrule
+        \multicolumn{3}{l}{\textit{\textbf{Type-III Error Amplifier Compensator}}} \\
+        Input Resistors ($R_1, R_3, R_b$) & $10\,\text{k}\Omega$, $42.46\,\Omega$, $2.5\,\text{k}\Omega$ & Feedback Gain $H = 0.208$ \\
+        Feedback Resistor ($R_2$) & $4.34\,\text{k}\Omega$ & Compensator $G_c(s)$ \\
+        Capacitors ($C_1, C_2, C_3$) & $0.63\,\text{nF}$, $90\,\text{nF}$, $52\,\text{nF}$ & $V_{ref} = 2.5\,\text{V}$ \\
+        \midrule
+        \multicolumn{3}{l}{\textit{\textbf{Dual ASHC \& NPG Subsystem}}} \\
+        Auxiliary Supply ($V_{DD}$) & $16\,\text{V}$ & $15\,\text{V}$ \\
+        Current-Source Resistors ($R_1, R_2$) & $2\,\text{k}\Omega$, $3\,\text{k}\Omega$ & $2\,\text{k}\Omega$, $3\,\text{k}\Omega$ \\
+        Timing Capacitor ($C_{11}$) & $1\,\text{nF}$ ($0.001\,\mu\text{F}$) & \valCtiming \\
+        Discharge \& Output Resistors ($R_3, R_4$) & $100\,\Omega$, $1\,\text{k}\Omega$ & $100\,\Omega$, $1\,\text{k}\Omega$ \\
+        Base Bias Resistors ($R_5, R_6$) & $3.3\,\text{k}\Omega$, $3.3\,\text{k}\Omega$ & $3.3\,\text{k}\Omega$, $3.3\,\text{k}\Omega$ \\
+        Ramp Scaling Factor ($\beta$) & Op-Amp LF347N & $1.83$ \\
+        Load-Channel Adaptive Gain ($\gamma$) & N/A (Single ASHC) & \valGammaOpt \\
+        \bottomrule
+    \end{tabular}
+\end{table}
