@@ -61,7 +61,7 @@ Figure~\ref{fig:ch2_bbc_schematic} shows the complete circuit schematic of a cla
 
 In steady-state CCM operation over one switching period $T_s = 1/f_s$, the inductor current remains strictly positive ($i_L(t) > 0$) and the converter alternates between two linear topological subintervals. For algebraic clarity in the state-space equations that follow, let $v_C(t) > 0$ and $v_o(t) = |v_{out}(t)| > 0$ denote the positive voltage magnitudes across capacitor $C$ and load $R$ (measured from ground to the inverting output node, so that $v_{out}(t) = -v_o(t)$).
 
-\subsection{Subinterval 1: Switch-ON State ($0 < t \le DT_s$)}
+\subsection{Subinterval 1: Switch-ON State (\texorpdfstring{$0 < t \le DT_s$}{0 < t ≤ DTs})}
 During the active ON interval of duration $DT_s$, MOSFET $S_m$ is turned ON while Schottky diode $D_{sw}$ is reverse-biased by the sum of the input and output voltage magnitudes ($V_{in} + |V_{out}|$). As illustrated in Figure~\ref{fig:ch2_sub_on}, the input source energizes inductor $L$ directly, causing $i_L(t)$ to ramp upward linearly, while output capacitor $C$ discharges solely into load resistance $R$ to sustain $v_o(t)$. Applying Kirchhoff's voltage and current laws to the ON-state equivalent circuit yields:
 \begin{align}
     L \frac{di_L(t)}{dt} &= V_{in} - i_L(t)\left(r_{in} + r_m + r_L\right) \label{eq:ch2_on_iL} \\
@@ -71,7 +71,7 @@ where the instantaneous output voltage magnitude across the load is $v_o(t) = \f
 
 \input{figures/ch2/fig_2_3}
 
-\subsection{Subinterval 2: Switch-OFF State ($DT_s < t \le T_s$)}
+\subsection{Subinterval 2: Switch-OFF State (\texorpdfstring{$DT_s < t \le T_s$}{DTs < t ≤ Ts})}
 During the OFF interval of duration $(1-D)T_s$, MOSFET $S_m$ is turned OFF and the inductive kickback forward-biases diode $D_{sw}$, creating a closed energy-transfer path from inductor $L$ through ground to output capacitor $C$ and load $R$ (Figure~\ref{fig:ch2_sub_off}). The inductor current ramps downward linearly as stored magnetic energy is delivered to the output stage. Applying Kirchhoff's laws yields:
 \begin{align}
     L \frac{di_L(t)}{dt} &= -v_C(t)\left(\frac{R}{R + r_C}\right) - i_L(t)\left(r_L + r_D + \frac{R r_C}{R + r_C}\right) - V_{fd} \label{eq:ch2_off_iL} \\
@@ -185,7 +185,7 @@ Figure~\ref{fig:ch2_avg_switch} depicts the equivalent linearized averaged small
 
 \input{figures/ch2/fig_2_8}
 
-\section{Small-Signal Transfer Functions ($G_{vd}(s), G_{vg}(s), Z_{out}(s)$)}
+\section{Small-Signal Transfer Functions (\texorpdfstring{$G_{vd}(s), G_{vg}(s), Z_{out}(s)$}{Gvd(s), Gvg(s), Zout(s)})}
 Taking the Laplace transform of~\eqref{eq:ch2_ss_state}--\eqref{eq:ch2_ss_out} with zero initial conditions and incorporating an explicit small-signal load current perturbation $\tilde{i}_{out}(s)$ yields the complete open-loop small-signal output equation:
 \begin{equation}
     \tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)
@@ -197,7 +197,7 @@ where all three transfer functions share a common second-order characteristic de
     Q &= \frac{\omega_0 L C \,(R + r_C)}{L + C r_{\text{eq}}(R + r_C)} \label{eq:ch2_Q}
 \end{align}
 
-\subsection{Control-to-Output Transfer Function $G_{vd}(s)$}
+\subsection{Control-to-Output Transfer Function \texorpdfstring{$G_{vd}(s)$}{Gvd(s)}}
 Setting $\tilde{v}_{in}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ in~\eqref{eq:ch2_open_loop_eq} gives the control-to-output transfer function:
 \begin{equation}
     G_{vd}(s) = \left.\frac{\tilde{v}_{out}(s)}{\tilde{d}(s)}\right|_{\tilde{v}_{in}=0,\,\tilde{i}_{out}=0} = G_{vd0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 - \dfrac{s}{\omega_{z,\text{RHP}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}
@@ -211,7 +211,7 @@ where the DC control-to-output gain $G_{vd0}$, the Left-Half-Plane (LHP) capacit
 \end{align}
 The minus sign in $(1 - s/\omega_{z,\text{RHP}})$ confirms that the zero lies in the right half of the complex $s$-plane, imparting $+20\,\text{dB/decade}$ magnitude boost alongside $-90^\circ$ phase lag.
 
-\subsection{Line-to-Output Transfer Function (Audio Susceptibility) $G_{vg}(s)$}
+\subsection{Line-to-Output Transfer Function (Audio Susceptibility) \texorpdfstring{$G_{vg}(s)$}{Gvg(s)}}
 Setting $\tilde{d}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ yields the open-loop audio susceptibility transfer function:
 \begin{equation}
     G_{vg}(s) = \left.\frac{\tilde{v}_{out}(s)}{\tilde{v}_{in}(s)}\right|_{\tilde{d}=0,\,\tilde{i}_{out}=0} = G_{vg0} \frac{1 + \dfrac{s}{\omega_{z,\text{ESR}}}}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad G_{vg0} \approx \frac{D}{1-D}
@@ -219,7 +219,7 @@ Setting $\tilde{d}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ yields the open-loop aud
 \end{equation}
 Equation~\eqref{eq:ch2_Gvg} indicates that any input voltage disturbance $\tilde{v}_{in}$ propagates directly to the output through the underdamped LC filter with a resonant peak near $\omega_0$.
 
-\subsection{Open-Loop Output Impedance $Z_{out}(s)$}
+\subsection{Open-Loop Output Impedance \texorpdfstring{$Z_{out}(s)$}{Zout(s)}}
 Setting $\tilde{d}(s) = 0$ and $\tilde{v}_{in}(s) = 0$ yields the open-loop output impedance transfer function:
 \begin{equation}
     Z_{out}(s) = -\left.\frac{\tilde{v}_{out}(s)}{\tilde{i}_{out}(s)}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0} = Z_{out0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 + \dfrac{s L}{r_{\text{eq}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad Z_{out0} \approx \frac{r_{\text{eq}}}{(1-D)^2}

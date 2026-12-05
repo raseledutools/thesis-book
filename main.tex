@@ -23,6 +23,11 @@
        BoldItalicFont=LiberationSerif-BoldItalic]{LiberationSerif}}}
 
 \usepackage{amsmath}
+% Math in a Times-matched font (STIX Two Math) so equations blend with the text
+\usepackage{unicode-math}
+\IfFontExistsTF{STIX Two Math}%
+  {\setmathfont{STIX Two Math}}%
+  {\setmathfont{Latin Modern Math}}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}

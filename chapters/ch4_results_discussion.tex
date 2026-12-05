@@ -149,12 +149,12 @@ As illustrated in Figure~\ref{fig:ch4_four_channel_scope}, the four synchronized
 \section{Line Transient Response Analysis (Audio Susceptibility)}
 To benchmark line disturbance rejection directly against the baseline literature, incremental step-up ($12\,\text{V} \to 14\,\text{V}$) and decremental step-down ($12\,\text{V} \to 10\,\text{V}$) input voltage transients are applied at $t = 20\,\text{ms}$ under nominal load ($R = 10\,\Omega$, $I_{out} = 1.2\,\text{A}$).
 
-\subsection{Incremental Line Step-Up Response ($12\,\text{V} \to 14\,\text{V}$)}
+\subsection{Incremental Line Step-Up Response (\texorpdfstring{$12\,\text{V} \to 14\,\text{V}$}{12 V → 14 V})}
 Figure~\ref{fig:ch4_line_step_up} overlays the output voltage responses of Classical BBC, Single ASHC, and the proposed Dual ASHC during an abrupt $+2\,\text{V}$ line step-up. In the Classical BBC configuration, the fixed sawtooth amplitude forces the bandwidth-limited Type-III error amplifier to slew slowly, resulting in a large peak overshoot of $4.0\,\text{V}$ and a prolonged settling time of $240\,\mu\text{s}$. Single ASHC reduces the peak excursion to $1.8\,\text{V}$ and shortens settling time to $80\,\mu\text{s}$. With the proposed Dual ASHC scheme, the line feedforward channel ($\alpha V_{in}$) retains this immediate duty-cycle contraction while the load-current channel ($\gamma |I_{out}|$) damps post-step inductor current ringing, achieving a peak deviation of \tbd{TBD\,V} and a settling time of \tbd{TBD\,$\mu$s}.
 
 \figplaceholder{fig-4-9-line-step-up.png}{Comparative output voltage transient responses of Classical BBC, Single ASHC, and Proposed Dual ASHC under an incremental line step-up ($12\,\text{V} \to 14\,\text{V}$ at $t = 20\,\text{ms}$, $R = 10\,\Omega$).}{fig:ch4_line_step_up}
 
-\subsection{Decremental Line Step-Down Response ($12\,\text{V} \to 10\,\text{V}$)}
+\subsection{Decremental Line Step-Down Response (\texorpdfstring{$12\,\text{V} \to 10\,\text{V}$}{12 V → 10 V})}
 Figure~\ref{fig:ch4_line_step_down} compares the three controllers during a $-2\,\text{V}$ line step-down from nominal mode ($D = 0.5$) into worst-case boost mode ($D > 0.5$). Because the RHPZ shifts to its lowest frequency at $V_{in} = 10\,\text{V}$, Classical BBC suffers a deep voltage undershoot and takes $260\,\mu\text{s}$ to recover. Dual ASHC immediately elevates the sawtooth peak height upon sensing the drop in $V_{in}$, widening the PWM pulse width within one switching period and limiting the peak undershoot to \tbd{TBD\,V} with a settling time of \tbd{TBD\,$\mu$s}.
 
 \figplaceholder{fig-4-10-line-step-down.png}{Comparative output voltage transient responses of Classical BBC, Single ASHC, and Proposed Dual ASHC under a decremental line step-down ($12\,\text{V} \to 10\,\text{V}$ at $t = 20\,\text{ms}$, $R = 10\,\Omega$).}{fig:ch4_line_step_down}
@@ -162,7 +162,7 @@ Figure~\ref{fig:ch4_line_step_down} compares the three controllers during a $-2\
 \section{Load Transient Response and Simultaneous Disturbance Performance}
 The core contribution of the proposed Dual ASHC architecture is its ability to suppress output voltage excursions during sudden load current steps—an operating regime where Single ASHC provides no feedforward compensation.
 
-\subsection{Load Step-Up and Step-Down Responses ($\pm 40\%$ Load Variation)}
+\subsection{Load Step-Up and Step-Down Responses (\texorpdfstring{$\pm 40\%$}{± 40\%} Load Variation)}
 Figure~\ref{fig:ch4_load_step} compares the closed-loop output voltage trajectories when the load current steps abruptly by $+40\%$ ($I_{out}: 1.2\,\text{A} \to 1.68\,\text{A}$, $R: 10\,\Omega \to 7\,\Omega$) and $-40\%$ ($I_{out}: 1.2\,\text{A} \to 0.72\,\text{A}$, $R: 10\,\Omega \to 16.5\,\Omega$) at constant nominal input voltage ($V_{in} = 12\,\text{V}$).
 
 \figplaceholder{fig-4-11-load-step-response.png}{Comparative output voltage transient responses of Classical BBC, Single ASHC, and Proposed Dual ASHC under $\pm 40\%$ load current steps at nominal input voltage ($V_{in} = 12\,\text{V}$).}{fig:ch4_load_step}
