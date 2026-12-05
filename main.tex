@@ -11,13 +11,16 @@
 \usepackage{fontspec}
 \usepackage[english, bidi=basic, provide=*]{babel}
 \babelprovide[import, onchar=ids fonts]{english}
-% Times New Roman if installed; otherwise the bundled Liberation Serif
-% (metric-compatible with Times New Roman, same line breaks/page layout).
-\IfFontExistsTF{Times New Roman}%
-  {\babelfont{rm}{Times New Roman}}%
-  {\babelfont{rm}[Path=./fonts/, Extension=.ttf, UprightFont=LiberationSerif-Regular,
-     BoldFont=LiberationSerif-Bold, ItalicFont=LiberationSerif-Italic,
-     BoldItalicFont=LiberationSerif-BoldItalic]{LiberationSerif}}
+% Order: Times New Roman files bundled in fonts/ (private repo) -> Times New Roman
+% installed on the machine -> bundled Liberation Serif (metric-compatible fallback).
+\IfFileExists{fonts/times.ttf}%
+  {\babelfont{rm}[Path=./fonts/, Extension=.ttf, UprightFont=times,
+     BoldFont=timesbd, ItalicFont=timesi, BoldItalicFont=timesbi]{TimesNewRoman}}%
+  {\IfFontExistsTF{Times New Roman}%
+    {\babelfont{rm}{Times New Roman}}%
+    {\babelfont{rm}[Path=./fonts/, Extension=.ttf, UprightFont=LiberationSerif-Regular,
+       BoldFont=LiberationSerif-Bold, ItalicFont=LiberationSerif-Italic,
+       BoldItalicFont=LiberationSerif-BoldItalic]{LiberationSerif}}}
 
 \usepackage{amsmath}
 \usepackage{booktabs}
