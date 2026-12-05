@@ -4,13 +4,20 @@
 \usepackage{setspace}
 % Word "1.5 lines" (reference thesis) is about 1.43 x LaTeX baseline
 \setstretch{1.43}
+% Reference thesis: no first-line indent, 14pt gap between paragraphs
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{14pt}
 
 \usepackage{fontspec}
 \usepackage[english, bidi=basic, provide=*]{babel}
 \babelprovide[import, onchar=ids fonts]{english}
+% Times New Roman if installed; otherwise the bundled Liberation Serif
+% (metric-compatible with Times New Roman, same line breaks/page layout).
 \IfFontExistsTF{Times New Roman}%
   {\babelfont{rm}{Times New Roman}}%
-  {\babelfont{rm}{TeX Gyre Termes}}
+  {\babelfont{rm}[Path=./fonts/, Extension=.ttf, UprightFont=LiberationSerif-Regular,
+     BoldFont=LiberationSerif-Bold, ItalicFont=LiberationSerif-Italic,
+     BoldItalicFont=LiberationSerif-BoldItalic]{LiberationSerif}}
 
 \usepackage{amsmath}
 \usepackage{booktabs}
@@ -72,17 +79,20 @@
 
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\centering}
-  {\fontsize{20}{24}\selectfont\chaptertitlename\ \thechapter}{8pt}{\fontsize{20}{24}\selectfont}
-\titlespacing*{\chapter}{0pt}{-15pt}{25pt}
+  {\fontsize{20}{24}\selectfont\chaptertitlename\ \thechapter}{-6pt}{\fontsize{20}{24}\selectfont}
+\titlespacing*{\chapter}{0pt}{-34pt}{22pt}
 \titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{10pt}
 
 \setlength{\headheight}{15pt}
+\setlength{\headsep}{\dimexpr\headsep-14.4pt\relax}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[R]{\thepage}
+\fancyhead[R]{\raisebox{-5pt}{\thepage}}
 \renewcommand{\headrulewidth}{0pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\raisebox{-5pt}{\thepage}}\renewcommand{\headrulewidth}{0pt}}
 
 \newcommand{\tbd}[1]{\textcolor{red}{\textbf{[#1]}}}
 
