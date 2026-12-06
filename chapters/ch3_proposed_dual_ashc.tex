@@ -231,3 +231,8 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
         \bottomrule
     \end{tabular}
 \end{table}
+
+\section{Conclusion}
+This chapter presented the proposed Dual ASHC architecture for the inverting buck-boost converter. A dual-channel analog conditioning network was introduced to combine the input-voltage and load-current signals, and a variable sawtooth generator synchronized by a TL494-based Narrow Pulse Generator was designed so that the PWM ramp height follows the composite law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$. Small-signal linearization of this law showed that the input-voltage and load-current feedforward paths act directly on the duty cycle and therefore bypass the slow error-amplifier loop.
+
+A Type-III compensator was synthesized using the K-factor method, and an analytical upper bound on the load-channel gain $\gamma$ was derived from the phase-margin and op-amp saturation limits across the buck, nominal, and boost modes. These design equations, together with the parameters compiled in Table~\ref{tab:ch3_params}, form the basis of the MATLAB/Simulink models whose performance is evaluated in Chapter~IV.
