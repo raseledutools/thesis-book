@@ -15,12 +15,13 @@
 % installed on the machine -> bundled Liberation Serif (metric-compatible fallback).
 \IfFileExists{fonts/times.ttf}%
   {\babelfont{rm}[Path=./fonts/, Extension=.ttf, UprightFont=times,
-     BoldFont=timesbd, ItalicFont=timesi, BoldItalicFont=timesbi]{TimesNewRoman}}%
+     BoldFont=timesbd, ItalicFont=timesi, BoldItalicFont=timesbi,
+     RawFeature={-kern}]{TimesNewRoman}}%
   {\IfFontExistsTF{Times New Roman}%
     {\babelfont{rm}{Times New Roman}}%
     {\babelfont{rm}[Path=./fonts/, Extension=.ttf, UprightFont=LiberationSerif-Regular,
        BoldFont=LiberationSerif-Bold, ItalicFont=LiberationSerif-Italic,
-       BoldItalicFont=LiberationSerif-BoldItalic]{LiberationSerif}}}
+       BoldItalicFont=LiberationSerif-BoldItalic, RawFeature={-kern}]{LiberationSerif}}}
 
 \usepackage{amsmath}
 % Math in a Times-matched font (STIX Two Math) so equations blend with the text
@@ -56,7 +57,8 @@
 
 % --- Front-matter headings: 20pt bold, centred (as in the reference thesis) ---
 % DUET format: heading 16pt bold centred CAPITAL, then 3 blank lines of 12pt before the text
-\newcommand{\fmheadingnotoc}[1]{\begin{center}{\fontsize{16}{19}\selectfont\bfseries #1}\end{center}\vspace{27pt}}
+\newcommand{\fmhsize}{16}\newcommand{\fmhskip}{19}
+\newcommand{\fmheadingnotoc}[1]{\begin{center}{\fontsize{\fmhsize}{\fmhskip}\selectfont\bfseries #1}\end{center}\vspace{27pt}}
 \newcommand{\fmheading}[2]{\phantomsection\addcontentsline{toc}{chapter}{#2}\fmheadingnotoc{#1}}
 
 % --- TOC / LOF / LOT: dotted leaders, ALL-CAPS titles (override babel captions) ---
@@ -127,8 +129,8 @@
 }
 
 % Tunable cover-page gaps (format: 3in / 2in; shrunk only if needed to fit one A4 page)
-\newlength{\coverGapA}\setlength{\coverGapA}{2.4in}
-\newlength{\coverGapB}\setlength{\coverGapB}{1.6in}
+\newlength{\coverGapA}\setlength{\coverGapA}{3in}
+\newlength{\coverGapB}\setlength{\coverGapB}{2in}
 \newlength{\innerGapA}\setlength{\innerGapA}{3in}
 \newlength{\innerGapB}\setlength{\innerGapB}{2.5in}
 \newlength{\seriesGap}\setlength{\seriesGap}{5in}

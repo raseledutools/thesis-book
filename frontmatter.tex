@@ -6,63 +6,77 @@
 \newcommand{\thesistitle}{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}
 \newcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.2\relax}\selectfont\bfseries #2\par}}
 
-% ---- 1. TOP PAGE (cover, with DUET monogram) ----
+% ---- helpers: regular / bold centred lines, no space-shrink so words never collide ----
+\newcommand{\fr}[2]{{\fontsize{#1}{\dimexpr #1pt*1.25\relax}\selectfont\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
+\renewcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.25\relax}\selectfont\bfseries\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
+\newcommand{\person}[2]{\fb{#1}{#2}}
+
+% ---- 1. TOP PAGE (cover, page i) -- as in the DUET example ----
 \begin{titlepage}
     \centering\singlespacing\setlength{\parskip}{0pt}
-    \fb{24}{\thesistitle}
+    \fb{22}{\thesistitle}
     \vspace{\coverGapA}
-    \fb{16}{RASEL MIA}\fb{12}{Student \# 212113}
-    \vspace{6pt}
-    \fb{16}{MD. MAIDUL ISLAM}\fb{12}{Student \# 212067}
+    \fb{14}{Rasel Mia}\fr{12}{Student \# 212113}
+    \vspace{4pt}
+    \fb{14}{Md. Maidul Islam}\fr{12}{Student \# 212067}
     \vspace{\coverGapB}
     \includegraphics[width=2.6cm]{figures/duet_logo.png}\par
     \vspace{24pt}
-    \fb{16}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \fb{16}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
+    \fr{12}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \fr{11}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
     \vspace{16pt}
-    \fb{16}{DECEMBER, 2026}
+    \fr{12}{December, 2026}
 \end{titlepage}
 
-% ---- 2. NEXT PAGE (inner cover) ----
+% ---- 2. NEXT PAGE (page ii) ----
 \begin{titlepage}
     \centering\singlespacing\setlength{\parskip}{0pt}
-    \fb{24}{\thesistitle}
+    \fb{22}{\thesistitle}
     \vspace{\innerGapA}
-    \fb{16}{RASEL MIA}\fb{12}{Student \# 212113}
-    \vspace{6pt}
-    \fb{16}{MD. MAIDUL ISLAM}\fb{12}{Student \# 212067}
+    \fb{14}{Rasel Mia}\fr{12}{Student \# 212113}
+    \vspace{4pt}
+    \fb{14}{Md. Maidul Islam}\fr{12}{Student \# 212067}
     \vspace{\innerGapB}
-    \fb{16}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \fb{16}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
+    \fr{12}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \fr{10}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
+    \vspace{16pt}
+    \fr{12}{December, 2026}
 \end{titlepage}
 
-% ---- 3. TITLE PAGE ----
+% ---- 3. TITLE PAGE (page iii) ----
 \begin{titlepage}
     \centering\singlespacing\setlength{\parskip}{0pt}
-    \fb{24}{\thesistitle}
+    \fb{22}{\thesistitle}
     \bl{3}
-    \fb{14}{A THESIS BY}
-    \bl{3}
-    \fb{12}{Rasel Mia}
-    \fb{10}{Student No: 212113}\fb{10}{Registration No: 2055}\fb{10}{Session: 2021--22}
+    \fr{14}{A THESIS}
     \bl{1}
-    \fb{12}{In Co-operation with}
+    \fr{12}{Submitted in partial fulfillment of the requirements for the award of the degree}
+    \fr{12}{of}
+    \bl{1}
+    \fr{12}{BACHELOR OF SCIENCE}
+    \fr{12}{IN}
+    \fr{12}{ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \bl{1}
+    \fr{14}{BY}
+    \bl{1}
+    \fb{14}{Rasel Mia}
+    \fr{12}{Student No: 212113}\fr{12}{Registration No: 2055}\fr{12}{Session: 2021--22}
+    \bl{1}
+    \fr{12}{In Co-operation with}
+    \bl{1}
     \fb{12}{Md. Maidul Islam}
-    \fb{10}{Student No: 212067}\fb{10}{Registration No: 2040}\fb{10}{Session: 2021--22}
-    \bl{3}
-    \fb{10}{Supervised by}
-    \vspace{10pt}\rule{5.5cm}{0.4pt}\par
-    \fb{12}{Dr. Md. Raju Ahmed}
-    \fb{12}{Professor}
-    \bl{3}
-    \fb{14}{Submitted to the}
-    \fb{14}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \fb{14}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
-    \fb{14}{In Partial fulfillment of the requirements for the award of the degree}
-    \fb{14}{of}
-    \fb{14}{BACHELOR OF SCIENCE IN ELECTRICAL \& ELECTRONIC ENGINEERING}
+    \fr{12}{Student No: 212067}\fr{12}{Registration No: 2040}\fr{12}{Session: 2021--22}
+    \bl{2}
+    \fr{12}{Under Supervision of}
     \bl{1}
-    \fb{14}{DECEMBER, 2026}
+    \rule{5.5cm}{0.4pt}\par
+    \fb{12}{Dr. Md. Raju Ahmed}
+    \fr{12}{Professor}
+    \vfill
+    \fr{12}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \fr{11}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
+    \bl{1}
+    \fr{12}{December, 2026}
 \end{titlepage}
 
 % ---- 4. PROJECT REPORT SERIES PAGE ----
@@ -72,9 +86,9 @@
     \bl{3}
     \fb{12}{The series is published by}
     \bl{2}
-    \fb{12}{Bachelor of Science in Engineering Project Report\\
-    Department of Electrical \& Electronic Engineering\\
-    Dhaka University of Engineering \& Technology, Gazipur.}
+    \fb{12}{Bachelor of Science in Engineering Project Report}
+    \fb{12}{Department of Electrical \& Electronic Engineering}
+    \fb{12}{Dhaka University of Engineering \& Technology, Gazipur.}
     \vspace{\seriesGap}
     \fb{12}{The conclusions and viewpoints presented in this study are those of the authors and do not necessarily coincide with those of the department.}
     \vspace{0.5in}
@@ -90,7 +104,7 @@
 \pagenumbering{roman}
 \setcounter{page}{1}
 
-\fmheading{ACKNOWLEDGEMENT}{Acknowledgement}
+{\renewcommand{\fmhsize}{14}\renewcommand{\fmhskip}{17}\fmheading{ACKNOWLEDGEMENT}{Acknowledgement}}
 
 All praises are due to the Almighty Allah for His infinite blessings, mercy, and guidance, which have enabled us to pursue and successfully complete this research work.
 
