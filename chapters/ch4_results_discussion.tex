@@ -1,6 +1,5 @@
 
-\chapter{Results and Discussions}
-
+\chapter{RESULTS AND DISCUSSIONS}
 \section{Simulation Setup and Performance Evaluation Criteria}
 To validate the theoretical design and dynamic performance of the proposed Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme, comprehensive switching-level simulations are carried out in MATLAB/Simulink using Simscape Electrical physical modeling blocks. All converter configurations are evaluated under identical power-stage operating conditions at a constant switching frequency of $f_s = 200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$). Each time-domain simulation runs over a total duration of $40\,\text{ms}$, allowing the converter to reach steady-state regulation at $V_{out} = -12\,\text{V}$ before controlled line or load step perturbations are injected at $t_{\text{step}} = 20\,\text{ms}$.
 
@@ -103,7 +102,7 @@ To confirm multi-mode stability under the proposed Dual ASHC modulation law, Fig
 
 \figplaceholder{fig-4-6-bode-multimode-dual-ashc.png}{Compensated open-loop Bode magnitude and phase plots of the proposed Dual ASHC buck-boost converter across Buck ($D < 0.5$), Nominal ($D = 0.5$), and Boost ($D > 0.5$) operating modes.}{fig:ch4_bode_multimode}
 
-Table~\ref{tab:ch4_stability_margins} summarizes the extracted crossover frequencies, gain margins, and phase margins across all three operating modes. By selecting the adaptive load-channel gain $\gamma = \tbd{TBD}$ within the analytical stability bound derived in Chapter~3, the phase margin remains strictly above $45^\circ$ even in worst-case boost operation.
+Table~\ref{tab:ch4_stability_margins} summarizes the extracted crossover frequencies, gain margins, and phase margins across all three operating modes. By selecting the adaptive load-channel gain $\gamma = \tbd{TBD}$ within the analytical stability bound derived in Chapter~III, the phase margin remains strictly above $45^\circ$ even in worst-case boost operation.
 
 \begin{table}[htbp]
     \centering
@@ -234,5 +233,5 @@ Synthesizing the simulation evidence across Figures~\ref{fig:ch4_four_channel_sc
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
     \item \textbf{Decoupling Transient Speed from RHPZ Bandwidth Limits:} Conventional linear feedback loops are fundamentally bounded by $\omega_c \le 0.3\,\omega_{z,\text{RHP}}$. Dual ASHC bypasses this bottleneck by injecting cycle-by-cycle duty-cycle corrections directly through the PWM ramp amplitude, achieving an overall peak deviation reduction of \tbd{TBD\%} and settling time improvement of \tbd{TBD\%} without pushing the Type-III crossover frequency into instability.
     \item \textbf{Complete Disturbance Coverage on a Single-Switch Topology:} Unlike tri-state converters that require extra active switches and floating gate drivers, Dual ASHC achieves unified rejection of both input voltage and load current disturbances using a low-cost analog conditioning circuit on a classical single-switch inverting buck-boost stage.
-    \item \textbf{Tuning Trade-Off on Adaptive Load Gain ($\gamma$):} Increasing $\gamma$ strengthens output impedance cancellation ($Z_{out,\text{cl}} \to 0$) and improves steady-state load regulation; however, excessive $\gamma$ couples high-frequency switching ripple from the current sensor into the PWM comparator and erodes phase margin in boost mode ($D > 0.5$). Maintaining $\gamma = \tbd{TBD}$ strictly within the analytical stability bound derived in Chapter~3 guarantees jitter-free switching and robust margins across all operating regimes.
+    \item \textbf{Tuning Trade-Off on Adaptive Load Gain ($\gamma$):} Increasing $\gamma$ strengthens output impedance cancellation ($Z_{out,\text{cl}} \to 0$) and improves steady-state load regulation; however, excessive $\gamma$ couples high-frequency switching ripple from the current sensor into the PWM comparator and erodes phase margin in boost mode ($D > 0.5$). Maintaining $\gamma = \tbd{TBD}$ strictly within the analytical stability bound derived in Chapter~III guarantees jitter-free switching and robust margins across all operating regimes.
 \end{enumerate}

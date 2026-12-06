@@ -1,92 +1,86 @@
 % =========================================================================
-% 1. COVER PAGE (Unnumbered - With DUET Logo)
+% DUET "Project/Thesis Format (UG)" -- front matter
+% Blank line of 12pt font = \bl{1}
 % =========================================================================
+\newcommand{\bl}[1]{\vspace{\dimexpr 14.4pt*#1\relax}}
+\newcommand{\thesistitle}{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}
+\newcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.2\relax}\selectfont\bfseries #2\par}}
+
+% ---- 1. TOP PAGE (cover, with DUET monogram) ----
 \begin{titlepage}
-    \centering
-    \vspace*{0.4cm}
-    {\Large \textbf{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}\par}
-
-    \vspace{1.4cm}
-    {\large \textbf{Rasel Mia}\par}
-    {\normalsize Student ID: 212113\par}
-    \vspace{0.5cm}
-    {\large \textbf{Md. Maidul Islam}\par}
-    {\normalsize Student ID: 212067\par}
-
-    \vspace{1.6cm}
-    \includegraphics[width=3.4cm]{figures/duet_logo.png}
-
-    \vfill
-    {\large \textbf{Department of Electrical and Electronic Engineering}\par}
-    {\large \textbf{Dhaka University of Engineering \& Technology, Gazipur}\par}
-    \vspace{0.5cm}
-    {\large \textbf{December, 2026}\par}
+    \centering\singlespacing\setlength{\parskip}{0pt}
+    \fb{24}{\thesistitle}
+    \vspace{\coverGapA}
+    \fb{16}{RASEL MIA}\fb{12}{Student \# 212113}
+    \vspace{6pt}
+    \fb{16}{MD. MAIDUL ISLAM}\fb{12}{Student \# 212067}
+    \vspace{\coverGapB}
+    \includegraphics[width=2.6cm]{figures/duet_logo.png}\par
+    \vspace{24pt}
+    \fb{16}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \fb{16}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
+    \vspace{16pt}
+    \fb{16}{DECEMBER, 2026}
 \end{titlepage}
 
-% =========================================================================
-% 2. INNER COVER PAGE (Unnumbered - Matches Seniors' Format Without Logo)
-% =========================================================================
+% ---- 2. NEXT PAGE (inner cover) ----
 \begin{titlepage}
-    \centering
-    \vspace*{0.8cm}
-    {\Large \textbf{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}\par}
-
-    \vspace{2.4cm}
-    {\large \textbf{Rasel Mia}\par}
-    {\normalsize Student ID: 212113\par}
-    \vspace{0.6cm}
-    {\large \textbf{Md. Maidul Islam}\par}
-    {\normalsize Student ID: 212067\par}
-
-    \vfill
-    {\large \textbf{Department of Electrical and Electronic Engineering}\par}
-    {\large \textbf{Dhaka University of Engineering \& Technology, Gazipur}\par}
-    \vspace{0.5cm}
-    {\large \textbf{December, 2026}\par}
+    \centering\singlespacing\setlength{\parskip}{0pt}
+    \fb{24}{\thesistitle}
+    \vspace{\innerGapA}
+    \fb{16}{RASEL MIA}\fb{12}{Student \# 212113}
+    \vspace{6pt}
+    \fb{16}{MD. MAIDUL ISLAM}\fb{12}{Student \# 212067}
+    \vspace{\innerGapB}
+    \fb{16}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \fb{16}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
 \end{titlepage}
 
-% =========================================================================
-% 3. TITLE PAGE (Unnumbered)
-% =========================================================================
+% ---- 3. TITLE PAGE ----
 \begin{titlepage}
-    \centering
-    \vspace*{0.2cm}
-    {\Large \textbf{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}\par}
+    \centering\singlespacing\setlength{\parskip}{0pt}
+    \fb{24}{\thesistitle}
+    \bl{3}
+    \fb{14}{A THESIS BY}
+    \bl{3}
+    \fb{12}{Rasel Mia}
+    \fb{10}{Student No: 212113}\fb{10}{Registration No: 2055}\fb{10}{Session: 2021--22}
+    \bl{1}
+    \fb{12}{In Co-operation with}
+    \fb{12}{Md. Maidul Islam}
+    \fb{10}{Student No: 212067}\fb{10}{Registration No: 2040}\fb{10}{Session: 2021--22}
+    \bl{3}
+    \fb{10}{Supervised by}
+    \vspace{10pt}\rule{5.5cm}{0.4pt}\par
+    \fb{12}{Dr. Md. Raju Ahmed}
+    \fb{12}{Professor}
+    \bl{3}
+    \fb{14}{Submitted to the}
+    \fb{14}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
+    \fb{14}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
+    \fb{14}{In Partial fulfillment of the requirements for the award of the degree}
+    \fb{14}{of}
+    \fb{14}{BACHELOR OF SCIENCE IN ELECTRICAL \& ELECTRONIC ENGINEERING}
+    \bl{1}
+    \fb{14}{DECEMBER, 2026}
+\end{titlepage}
 
-    \vspace{1.0cm}
-    {\large \textbf{A THESIS}\par}
-    \vspace{0.3cm}
-    {\normalsize Submitted in partial fulfillment of the requirements for the award of the degree of\par}
-    \vspace{0.4cm}
-    {\large \textbf{BACHELOR OF SCIENCE}\par}
-    {\normalsize \textbf{IN}\par}
-    {\large \textbf{ELECTRICAL AND ELECTRONIC ENGINEERING}\par}
-
-    \vspace{0.9cm}
-    {\normalsize \textbf{By}\par}
-    \vspace{0.4cm}
-    {\singlespacing
-    \begin{tabular}{p{5.8cm} p{5.8cm}}
-        \centering \textbf{Rasel Mia} & \centering \textbf{Md. Maidul Islam} \tabularnewline
-        \centering ID: 212113 & \centering ID: 212067 \tabularnewline
-        \centering Reg.: 2055 & \centering Reg.: 2040 \tabularnewline
-        \centering Session: 2021--22 & \centering Session: 2021--22 \tabularnewline
-    \end{tabular}
-    }
-
-    \vspace{1.1cm}
-    {\normalsize \textbf{Under the Supervision of}\par}
-    \vspace{0.3cm}
-    {\large \textbf{Dr. Md. Raju Ahmed}\par}
-    {\normalsize Professor\par}
-    {\normalsize Department of Electrical and Electronic Engineering\par}
-    {\normalsize Dhaka University of Engineering \& Technology, Gazipur\par}
-
-    \vfill
-    {\large \textbf{Department of Electrical and Electronic Engineering}\par}
-    {\large \textbf{Dhaka University of Engineering \& Technology, Gazipur}\par}
-    \vspace{0.4cm}
-    {\large \textbf{December, 2026}\par}
+% ---- 4. PROJECT REPORT SERIES PAGE ----
+\begin{titlepage}
+    \singlespacing\setlength{\parskip}{0pt}\raggedright
+    \begin{center}\fb{12}{Project Report Series-2026}\end{center}
+    \bl{3}
+    \fb{12}{The series is published by}
+    \bl{2}
+    \fb{12}{Bachelor of Science in Engineering Project Report\\
+    Department of Electrical \& Electronic Engineering\\
+    Dhaka University of Engineering \& Technology, Gazipur.}
+    \vspace{\seriesGap}
+    \fb{12}{The conclusions and viewpoints presented in this study are those of the authors and do not necessarily coincide with those of the department.}
+    \vspace{0.5in}
+    \fb{12}{Dr. Md. Raju Ahmed}
+    \fb{12}{Supervisor, DUET}
+    \fb{12}{December, 2026}
 \end{titlepage}
 
 % =========================================================================
@@ -96,11 +90,7 @@
 \pagenumbering{roman}
 \setcounter{page}{1}
 
-% =========================================================================
-% 6. ACKNOWLEDGEMENT
-% =========================================================================
 \fmheading{ACKNOWLEDGEMENT}{Acknowledgement}
-\vspace{0.6cm}
 
 All praises are due to the Almighty Allah for His infinite blessings, mercy, and guidance, which have enabled us to pursue and successfully complete this research work.
 
@@ -114,23 +104,22 @@ Finally, we express our deepest gratitude to our parents, family members, and fr
 
 \clearpage
 
-% =========================================================================
-% 6. DEDICATION
-% =========================================================================
-\phantomsection\addcontentsline{toc}{chapter}{Dedication}
-\vspace*{\fill}
-\begin{center}
-    {\Large \textit{\textbf{Dedicated to the Almighty Allah and Our Beloved Parents}}}
-\end{center}
-\vspace*{\fill}
-
 \clearpage
 
-% =========================================================================
-% 7. ABSTRACT
-% =========================================================================
+% Dedication page is not part of the DUET format -- disabled (kept for reference)
+% % =========================================================================
+% % 6. DEDICATION
+% % =========================================================================
+% \phantomsection\addcontentsline{toc}{chapter}{Dedication}
+% \vspace*{\fill}
+% \begin{center}
+%     {\Large \textit{\textbf{Dedicated to the Almighty Allah and Our Beloved Parents}}}
+% \end{center}
+% \vspace*{\fill}
+% 
+% \clearpage
+
 \fmheading{ABSTRACT}{Abstract}
-\vspace{0.2cm}
 {\setstretch{1.2}
 Continuous Conduction Mode (CCM) DC-DC buck-boost converters are widely utilized in renewable energy systems, battery-powered electric vehicles, and portable electronic instruments due to their ability to perform both step-down and step-up voltage regulation with a single active switch. However, CCM buck-boost converters exhibit inherent non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function. Because the RHPZ introduces a $+20\,\text{dB/decade}$ gain slope accompanied by a $-90^\circ$ phase lag, conventional linear Voltage-Mode Control (VMC) using Type-III compensators must restrict the loop crossover frequency well below the worst-case RHPZ frequency, resulting in large transient voltage excursions and sluggish settling times. Although existing Single Adaptive Sawtooth Height Control (Single ASHC) circuits accelerate line-transient recovery by modulating the pulse-width modulation (PWM) carrier ramp height inversely with the input voltage ($V_{in}$), sudden load current disturbances ($\Delta I_{out}$) remain completely uncompensated and rely entirely on the slow error-amplifier feedback loop.
 
@@ -141,11 +130,21 @@ The complete closed-loop system is implemented and benchmarked in MATLAB/Simulin
 
 \clearpage
 
-% =========================================================================
-% 7. LIST OF ABBREVIATIONS
-% =========================================================================
-\fmheading{LIST OF ABBREVIATIONS}{List of Abbreviations}
-\vspace{0.1cm}
+\clearpage
+
+% ---- CONTENTS, LIST OF FIGURES, LIST OF TABLES (automatic) ----
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{Contents}
+\tableofcontents
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+
+\fmheading{ACRONYMS AND ABBREVIATIONS}{Acronyms and Abbreviations}
 
 {\setstretch{1.15}\small
 \begin{longtable}{p{3.2cm} p{10.2cm}}
@@ -195,11 +194,9 @@ The complete closed-loop system is implemented and benchmarked in MATLAB/Simulin
 
 \clearpage
 
-% =========================================================================
-% 8. LIST OF SYMBOLS
-% =========================================================================
+\clearpage
+
 \fmheading{LIST OF SYMBOLS}{List of Symbols}
-\vspace{0.1cm}
 
 {\setstretch{1.12}\small
 \begin{longtable}{p{3.2cm} p{10.2cm}}
@@ -240,22 +237,3 @@ The complete closed-loop system is implemented and benchmarked in MATLAB/Simulin
 
 \clearpage
 
-% =========================================================================
-% 10. TABLE OF CONTENTS (automatic; dotted leaders, as in the reference thesis)
-% =========================================================================
-\phantomsection\addcontentsline{toc}{chapter}{Table of Contents}
-\tableofcontents
-\clearpage
-
-% =========================================================================
-% 11. LIST OF FIGURES (automatic)
-% =========================================================================
-\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
-\listoffigures
-\clearpage
-
-% =========================================================================
-% 12. LIST OF TABLES (automatic)
-% =========================================================================
-\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
-\listoftables
