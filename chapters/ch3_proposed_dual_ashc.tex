@@ -86,7 +86,7 @@ To trigger the reset switch $Q_2$ synchronously at $200\,\text{kHz}$, a TL494 PW
 \end{equation}
 Choosing $C_T = 1\,\text{nF}$ and tuning $R_T \approx 5.5\,\text{k}\Omega$ ($1\,\text{k}\Omega$ fixed resistor in series with a $4.7\,\text{k}\Omega$ trimmer) establishes $f_{NPG} = 200\,\text{kHz}$.
 
-\figplaceholder{fig-3-4-tl494-npg-circuit.png}{Circuit schematic of the Narrow Pulse Generator (NPG) implemented using a TL494 controller operating at $f_{NPG} = 200\,\text{kHz}$.}{fig:ch3_npg}
+\input{figures/ch3/fig_3_4}
 
 The raw capacitor ramp $v_{C11}(t)$ is amplified by a non-inverting gain stage $\beta = 1.83$ (realized via a high-slew-rate op-amp such as LF347N powered from sufficient dual rails, e.g., $\pm 20\,\text{V}$, to prevent output clipping) to produce the scaled PWM carrier $V_{saw1}(t) = \beta\, v_{C11}(t)$. For a maximum scaled peak amplitude $V_{peak(\max)} \approx 18\,\text{V}$ and reset fall time $t_{reset} \approx 0.6\,\mu\text{s}$, the scaling op-amp slew rate ($SR$) must satisfy:
 \begin{equation}

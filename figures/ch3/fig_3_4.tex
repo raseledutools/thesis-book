@@ -1,0 +1,119 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+% figures/ch3/fig_3_4.tex
+% Narrow Pulse Generator (NPG) using TL494 PWM Controller IC (f_NPG = 200 kHz)
+% Strictly aligned with Base Paper Fig. 3.11(a) and Thesis Section 3.3.2
+\begin{circuitikz}[american, >=latex, font=\footnotesize,
+                   scale=0.90, transform shape]
+  \ctikzset{bipoles/length=0.95cm}
+
+  % =========================================================================
+  % 1. TL494 16-PIN IC PACKAGE (CENTER)
+  % =========================================================================
+  \draw[thick, fill=blue!4, rounded corners=2pt] (0, 0) rectangle (3.6, 8.2);
+  \node[font=\normalsize\bfseries, blue!75!black] at (1.8, 0.55) {TL494};
+
+  % --- Left-side Pins ---
+  \foreach \y/\num/\lbl in {
+    7.4/4/DTC,
+    6.4/1/1IN+,
+    5.5/3/FB,
+    4.6/16/2IN+,
+    3.5/6/RT,
+    2.6/5/CT,
+    1.7/7/GND,
+    0.8/2/1IN-
+  }{
+    \coordinate (L\num) at (0, \y);
+    \node[right=3pt, font=\scriptsize\bfseries] at (0, \y) {\lbl};
+    \node[above left=0pt and 2pt, font=\scriptsize] at (0, \y) {\num};
+  }
+
+  % --- Right-side Pins ---
+  \foreach \y/\num/\lbl in {
+    7.4/12/VCC,
+    6.3/8/C1,
+    5.4/11/C2,
+    4.4/9/E1,
+    3.5/10/E2,
+    2.5/14/REF,
+    1.6/13/OC,
+    0.8/15/2IN-
+  }{
+    \coordinate (R\num) at (3.6, \y);
+    \node[left=3pt, font=\scriptsize\bfseries] at (3.6, \y) {\lbl};
+    \node[above right=0pt and 2pt, font=\scriptsize] at (3.6, \y) {\num};
+  }
+
+  % =========================================================================
+  % 2. LEFT-SIDE CONNECTIONS (DTC BIAS, GROUNDED INPUTS, RT & CT TIMING)
+  % =========================================================================
+  % Pin 4 (DTC): 0.2 V DC bias source (larger circle so '+' and '-' stay crisp)
+  \draw (L4) -- (-3.6, 7.4)
+        to[V, v_={$0.2\text{ V}$}, bipoles/length=1.35cm] (-3.6, 5.2) node[ground] {};
+
+  % Pins 1 (1IN+), 3 (FB), 16 (2IN+) tied together to GND
+  \draw (L1) -- (-1.8, 6.4) -- (-1.8, 4.3) node[ground] {};
+  \draw (L3) to[short, -*] (-1.8, 5.5);
+  \draw (L16) to[short, -*] (-1.8, 4.6);
+
+  % Pin 6 (RT): 1 kOhm fixed resistor in series with 4.7 kOhm trimmer to GND
+  \draw (L6) -- (-3.8, 3.5)
+        to[R, l_={$1\text{ k}\Omega$}] (-3.8, 2.0)
+        to[vR, l_={$4.7\text{ k}\Omega$}] (-3.8, 0.3) node[ground] {};
+
+  % Pin 5 (CT): 1 nF timing capacitor to GND
+  \draw (L5) -- (-2.2, 2.6)
+        to[C, l_={$1\text{ nF}$}] (-2.2, 0.3) node[ground] {};
+
+  % Pin 7 (GND): Direct to GND
+  \draw (L7) -- (-1.0, 1.7) -- (-1.0, 0.3) node[ground] {};
+
+  % =========================================================================
+  % 3. RIGHT-SIDE CONNECTIONS (VCC, OUTPUT PULL-UP, EMITTERS, REF/OC LOOP)
+  % =========================================================================
+  % Pin 12 (VCC): Auxiliary supply rail Vcc
+  \draw (R12) -- (5.2, 7.4) -- (5.2, 8.2);
+  \draw (4.7, 8.2) -- (5.7, 8.2);
+  \node[above=2pt, font=\footnotesize\bfseries] at (5.2, 8.2) {$V_{cc}$};
+
+  % Pins 8 (C1) & 11 (C2): Pulled up to Vcc via 1 kOhm (label cleanly on right, clear of icon)
+  \draw (5.2, 7.4) to[R, l={$1\text{ k}\Omega$}, *-*] (5.2, 6.3);
+  \draw (R8) -- (5.2, 6.3) -- (5.2, 5.4);
+  \draw (R11) to[short, -*] (5.2, 5.4);
+  \draw (5.2, 5.4) to[short, -o] (6.4, 5.4)
+        node[right=3pt, align=left, font=\footnotesize\bfseries, teal!75!black]
+        {$V_{pulse}$ (NPG Output)\\[1pt]
+         \normalfont\scriptsize\color{black!75}(To $R_6$ in Fig.~3.3)};
+
+  % Mini Narrow Pulse Waveform Icon lifted up & right for zero overlap
+  \begin{scope}[shift={(6.75, 6.85)}, scale=0.45, transform shape=false]
+    \draw[thick, teal!75!black]
+      (0,0) -- (0.3,0) -- (0.3,1.0) -- (0.55,1.0) -- (0.55,0)
+      -- (1.4,0) -- (1.4,1.0) -- (1.65,1.0) -- (1.65,0)
+      -- (2.5,0) -- (2.5,1.0) -- (2.75,1.0) -- (2.75,0) -- (3.1,0);
+    \draw[<->, thin, black!75] (0.42, -0.35) -- (1.52, -0.35)
+          node[midway, below=1pt, font=\scriptsize] {$T_{sw}=5\,\mu\text{s}$};
+    \node[above=1pt, font=\scriptsize, black!80] at (1.55, 1.02)
+          {$f_{NPG}=200\text{ kHz}$};
+  \end{scope}
+
+  % Pins 9 (E1) & 10 (E2): Tied together to GND
+  \draw (R9) -- (4.8, 4.4) -- (4.8, 3.2) node[ground] {};
+  \draw (R10) to[short, -*] (4.8, 3.5);
+
+  % Pins 14 (REF) & 13 (OC): Tied together -> 47 kOhm -> Pin 15 (2IN-)
+  \draw (R14) -- (5.2, 2.5) -- (5.2, 1.6);
+  \draw (R13) to[short, -*] (5.2, 1.6);
+  \draw (5.2, 1.6) to[R, l={$47\text{ k}\Omega$}] (5.2, 0.8) coordinate (r47bot);
+  \draw (R15) to[short, -*] (r47bot);
+
+  % Bottom feedback bus: Pin 15 (2IN-) -> around bottom of IC -> Pin 2 (1IN-)
+  \draw (r47bot) -- (5.2, -0.65) -- (-0.45, -0.65) |- (L2);
+
+\end{circuitikz}
+  }%
+  \caption{Circuit schematic of the Narrow Pulse Generator (NPG) implemented using a TL494 controller operating at $f_{NPG} = 200\,\text{kHz}$.}
+  \label{fig:ch3_npg}
+\end{figure}
