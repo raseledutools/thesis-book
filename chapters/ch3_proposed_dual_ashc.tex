@@ -56,7 +56,7 @@ In the MATLAB/Simulink implementation, $\alpha = 1$ (\texttt{Gain3}) is selected
 \section{Variable Sawtooth Height Generator and NPG Design}
 The core variable-amplitude sawtooth generator, shown in Figure~\ref{fig:ch3_ashc_circuit}, employs a high-speed operational amplifier $U_1$ (LT1213) and a PNP transistor $Q_1$ (2N2907) to form a precision voltage-controlled current source, while an NPN transistor $Q_2$ (2N2222) operates as a synchronous reset switch driven by a Narrow Pulse Generator (NPG).
 
-\figplaceholder{fig-3-3-variable-sawtooth-generator.png}{Circuit schematic of the proposed Dual ASHC variable sawtooth height generator driven by the dual-conditioned control signal $V_x$.}{fig:ch3_ashc_circuit}
+\input{figures/ch3/fig_3_3}
 
 \subsection{Charging Dynamics and Component Sizing}
 Negative feedback through resistor $R_1$ forces the inverting terminal of $U_1$ (and hence the emitter potential of $Q_1$) to track $V_x$. Assuming high open-loop op-amp gain and negligible base current, the collector charging current $I_{charge}$ delivered to timing capacitor $C_{11}$ is governed by emitter resistor $R_2$:
