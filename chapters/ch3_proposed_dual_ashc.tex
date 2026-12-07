@@ -173,6 +173,10 @@ Under worst-case boost operation ($V_{in,\min} = 10\,\text{V}$, $|V_{out}| = 12\
     \end{equation}
 \end{enumerate}
 
+Figure~\ref{fig:ch3_arch} shows the complete closed-loop architecture that integrates all the stages described above.
+
+\input{figures/ch3/fig_3_8}
+
 \section{Multi-Mode Stability Bounds on Load Gain (\texorpdfstring{$\gamma$}{γ}) and Design Workflow}
 Across the $10\,\text{V}\text{--}14\,\text{V}$ input range, the buck-boost converter transitions through buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) modes. While increasing $\gamma$ strengthens load disturbance cancellation via $K_{ff,i}$, an excessively large $\gamma$ amplifies current-sense switching ripple and can erode phase margin in boost mode.
 

@@ -1,6 +1,9 @@
 % figures/ch3/fig_3_8.tex
 % Complete Closed-Loop System Architecture of Proposed Dual ASHC Converter
 % Integrates Inverting Buck-Boost Power Stage with Figs. 3.2, 3.3, 3.4, and 3.7
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
 \begin{circuitikz}[american, >=latex, font=\footnotesize,
                    bipoles/length=0.95cm, scale=0.82, transform shape]
 
@@ -129,3 +132,7 @@
         at (12.80, 2.20) {Load Current Sensing ($\gamma|I_{out}|$)};
 
 \end{circuitikz}
+  }%
+  \caption{Complete closed-loop system architecture of the proposed Dual ASHC inverting buck-boost converter, integrating the power stage with the dual-channel conditioning (Fig.~\ref{fig:ch3_conditioning}), variable sawtooth generator, TL494 narrow pulse generator, and Type-III compensator (Fig.~\ref{fig:ch3_type3}).}
+  \label{fig:ch3_arch}
+\end{figure}
