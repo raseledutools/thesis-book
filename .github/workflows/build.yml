@@ -17,10 +17,51 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile LaTeX (lualatex via latexmk)
+        id: latex
+        continue-on-error: true
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
           latexmk_use_lualatex: true
+
+      # On failure: collect the LaTeX errors into error.txt, upload it as an artifact
+      # and commit it to the repo (with [skip ci] so it does not retrigger the build)
+      - name: Collect errors into error.txt
+        if: steps.latex.outcome == 'failure'
+        run: |
+          {
+            echo "Build #${{ github.run_number }} commit ${{ github.sha }}"
+            echo "=== ERROR LINES (with context) ==="
+            grep -n -A8 -E '^(!|.*:[0-9]+: )|Fatal|Emergency stop|Undefined control|not found' main.log | head -300 || true
+            echo
+            echo "=== LAST 120 LINES OF main.log ==="
+            tail -n 120 main.log || true
+          } > error.txt
+
+      - name: Upload error.txt artifact
+        if: steps.latex.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: error-txt
+          path: |
+            error.txt
+            main.log
+
+      - name: Commit error.txt to repo
+        if: steps.latex.outcome == 'failure' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p build-logs
+          cp error.txt build-logs/error.txt
+          git add -f build-logs/error.txt
+          git commit -m "ci: add build error log [skip ci]" || true
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
+
+      - name: Fail job if LaTeX failed
+        if: steps.latex.outcome == 'failure'
+        run: exit 1
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
