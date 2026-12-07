@@ -1,0 +1,136 @@
+Build #23 commit 6c49f4576a010ad9c2490722b98aa41294c0fa8b
+=== ERROR LINES (with context) ===
+2929:./chapters/ch4_results_discussion.tex:149: Undefined control sequence.
+2930-l.149 ...ingle ASHC, and the proposed Dual ASHC.\n
+2931-                                                  \n\figplaceholder{fig-4-9-...
+2932-
+2933-Here is how much of LuaTeX's memory you used:
+2934- 67250 strings out of 475604
+2935- 244279,3417909 words of node,token memory allocated
+2936- 36003 words of node memory still in use:
+2937-   90 hlist, 8 vlist, 14 rule, 2 mark, 100 disc, 12 local_par, 43 dir, 39 math, 
+--
+2946:./chapters/ch4_results_discussion.tex:149:  ==> Fatal error occurred, no output 
+2947-PDF file produced!
+
+=== LAST 120 LINES OF main.log ===
+
+
+LaTeX Warning: Reference `tab:ch4_stability_margins' on page 42 undefined on in
+put line 105.
+
+
+Underfull \hbox (badness 1199) in paragraph at lines 114--114
+[]|\TU/TimesNewRoman(0)/b/n/10.95 Gain Mar-gin
+ []
+
+
+Underfull \hbox (badness 4156) in paragraph at lines 116--116
+[]|\TU/TimesNewRoman(0)/m/n/10.95 Nom-i-nal ($\TU/STIXTwoMath(1)/m/n/10.95 
+𝐷 =
+ []
+
+
+Underfull \hbox (badness 4156) in paragraph at lines 117--117
+[]|\TU/TimesNewRoman(0)/m/n/10.95 Nom-i-nal ($\TU/STIXTwoMath(1)/m/n/10.95 
+𝐷 =
+ []
+
+
+Underfull \hbox (badness 4156) in paragraph at lines 120--120
+[]|\TU/TimesNewRoman(0)/m/n/10.95 Nom-i-nal ($\TU/STIXTwoMath(1)/m/n/10.95 
+𝐷 =
+ []
+
+
+Overfull \hbox (13.0529pt too wide) in paragraph at lines 112--124
+ [][] 
+ []
+
+
+LaTeX Warning: Reference `fig:ch4_sawtooth_zoom' on page 42 undefined on input 
+line 127.
+
+
+LaTeX Warning: Reference `fig:ch3_transfer_char' on page 42 undefined on input 
+line 127.
+
+
+LaTeX Warning: Reference `fig:ch4_sawtooth_zoom' on page 42 undefined on input 
+line 127.
+
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 15.14995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.14995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.14995pt}.
+
+[42]
+
+LaTeX Warning: Reference `fig:ch3_transfer_char' on page 43 undefined on input 
+line 129.
+
+
+LaTeX Warning: Reference `fig:ch3_transfer_char' on page 43 undefined on input 
+line 129.
+
+
+LaTeX Warning: Reference `fig:ch4_sawtooth_zoom' on page 43 undefined on input 
+line 131.
+
+
+LaTeX Warning: Reference `eq:ch3_vpeak_dual' on page 43 undefined on input line
+ 131.
+
+
+LaTeX Warning: Reference `fig:ch4_sawtooth_zoom' on page 43 undefined on input 
+line 131.
+
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 15.29057pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.29057pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.29057pt}.
+
+[43]
+
+LaTeX Warning: Reference `fig:ch4_four_channel_scope' on page 44 undefined on i
+nput line 136.
+
+
+LaTeX Warning: Reference `fig:ch4_four_channel_scope' on page 44 undefined on i
+nput line 140.
+
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 15.14995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.14995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.14995pt}.
+
+[44]
+
+LaTeX Warning: Reference `fig:ch4_line_step' on page 45 undefined on input line
+ 149.
+
+./chapters/ch4_results_discussion.tex:149: Undefined control sequence.
+l.149 ...ingle ASHC, and the proposed Dual ASHC.\n
+                                                  \n\figplaceholder{fig-4-9-...
+
+Here is how much of LuaTeX's memory you used:
+ 67250 strings out of 475604
+ 244279,3417909 words of node,token memory allocated
+ 36003 words of node memory still in use:
+   90 hlist, 8 vlist, 14 rule, 2 mark, 100 disc, 12 local_par, 43 dir, 39 math, 
+333 glue, 37 kern, 53 penalty, 9 margin_kern, 1361 glyph, 7655 attribute, 103 gl
+ue_spec, 2553 attribute_list, 1 temp, 3 if_stack, 4 write, 2 pdf_dest, 14 pdf_co
+lorstack nodes
+   avail lists: 1:12,2:46955,3:8986,4:565,5:902,6:131,7:7576,8:142,9:2019,10:16,
+11:477
+ 88691 multiletter control sequences out of 65536+600000
+ 95 fonts using 61264675 bytes
+ 102i,21n,101p,1255b,2685s stack positions out of 10000i,1000n,20000p,200000b,200000s
+./chapters/ch4_results_discussion.tex:149:  ==> Fatal error occurred, no output 
+PDF file produced!
