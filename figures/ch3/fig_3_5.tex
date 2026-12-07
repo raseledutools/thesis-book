@@ -1,0 +1,173 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+% figures/ch3/fig_3_5.tex
+% 3-Subpanel Analytical Characteristics of Proposed Dual ASHC Ramp Generator
+% Synthesizes Base Paper Fig. 3.10(a), 3.10(b), and 3.11(b) — Zero Overlap
+\begin{tikzpicture}[>=latex, font=\footnotesize]
+
+  % =========================================================================
+  % PANEL (a): DUAL ASHC TRANSFER CHARACTERISTICS (LEFT, FULL HEIGHT)
+  % Eq. (3.7): V_peak = K_saw * (V_DD - alpha*V_in + gamma*|I_out|)
+  % K_saw = 2.68 V/V (t_charge = 4.4 us), V_DD = 15 V, alpha = 1.0, gamma = 0.5 V/A
+  % =========================================================================
+  \begin{axis}[
+    name=ax1,
+    width=7.3cm,
+    height=8.4cm,
+    xlabel={Input Supply Voltage $V_{in}$ (V)},
+    ylabel={Sawtooth Peak Amplitude $V_{peak}$ (V)},
+    title={\textbf{(a) Dual ASHC Transfer Characteristics}},
+    title style={font=\footnotesize, yshift=-2pt},
+    xmin=8.5, xmax=15.0,
+    ymin=0, ymax=20.5,
+    xtick={9,10,11,12,13,14,15},
+    ytick={0,4,8,12,16,20},
+    grid=both,
+    grid style={black!12, thin},
+    legend style={
+      at={(0.97, 0.84)},
+      anchor=north east,
+      font=\scriptsize,
+      fill=white,
+      fill opacity=0.95,
+      draw=black!30
+    },
+    label style={font=\footnotesize\bfseries},
+    tick label style={font=\scriptsize},
+  ]
+    % Subtle shaded linear operating range (10 V - 14 V)
+    \fill[blue!5] (axis cs:10, 0) rectangle (axis cs:14, 20.5);
+    \draw[densely dotted, black!45] (axis cs:10, 0) -- (axis cs:10, 20.5);
+    \draw[densely dotted, black!45] (axis cs:14, 0) -- (axis cs:14, 20.5);
+
+    % Heavy Load: I_out = 1.68 A (+40%)
+    \addplot[thick, red!80!black, dashed] coordinates {
+      (8.5, 18.0) (9.12, 18.0) (10.0, 15.65) (14.0, 4.93) (15.0, 2.25)
+    };
+    \addlegendentry{$I_{out} = 1.68\text{ A}$ ($+40\%$)}
+
+    % Nominal Load: I_out = 1.20 A
+    \addplot[very thick, blue!80!black, solid] coordinates {
+      (8.5, 18.0) (8.88, 18.0) (10.0, 15.01) (14.0, 4.29) (15.0, 1.61)
+    };
+    \addlegendentry{$I_{out} = 1.20\text{ A}$ (Nom.)}
+
+    % Light Load: I_out = 0.72 A (-40%)
+    \addplot[thick, teal!75!black, densely dotted] coordinates {
+      (8.5, 18.0) (8.64, 18.0) (10.0, 14.36) (14.0, 3.64) (15.0, 1.00)
+    };
+    \addlegendentry{$I_{out} = 0.72\text{ A}$ ($-40\%$)}
+
+    % Rail / Slew-Rate Ceiling (Eq. 3.6)
+    \addplot[black!60, dashdotted, domain=8.5:15.0, samples=2] {18};
+    \node[above left, font=\scriptsize, black!80] at (axis cs:14.85, 18.1)
+      {$V_{peak(\max)} = 18\text{ V}$ (Eq.~3.6)};
+
+    % Nominal operating point marker
+    \addplot[only marks, mark=*, mark size=2pt, blue!80!black] coordinates {(12.0, 9.65)};
+    \node[above right, font=\scriptsize, blue!80!black] at (axis cs:12.08, 9.65)
+      {Nom.\ ($9.65\text{ V}$)};
+
+    % Critical Input Range annotation (10 V - 14 V)
+    \draw[<->, thick, red!75!black] (axis cs:10, 1.35) -- (axis cs:14, 1.35);
+    \node[above=1pt, font=\scriptsize\bfseries, red!75!black] at (axis cs:12, 1.45)
+      {Linear Range ($10\text{--}14\text{ V}$)};
+  \end{axis}
+
+  % =========================================================================
+  % PANEL (b): TL494 NPG OUTPUT V_pulse (TOP-RIGHT, SYNCHRONIZED)
+  % =========================================================================
+  \begin{axis}[
+    name=ax2,
+    at={(ax1.north east)},
+    anchor=north west,
+    xshift=1.45cm,
+    width=7.3cm,
+    height=3.65cm,
+    ylabel={$V_{pulse}$ (V)},
+    title={\textbf{(b) TL494 NPG Output ($f_{NPG} = 200\text{ kHz}$)}},
+    title style={font=\footnotesize, yshift=-2pt},
+    xmin=0, xmax=25,
+    ymin=-0.5, ymax=8.6,
+    xtick={0,5,10,15,20,25},
+    xticklabels={},
+    ytick={0,5},
+    yticklabels={$0$, $V_{cc}$},
+    grid=both,
+    grid style={black!12, thin},
+    label style={font=\footnotesize\bfseries},
+    tick label style={font=\scriptsize},
+  ]
+    % 5 synchronized narrow reset pulses (width = 0.6 us, period = 5.0 us)
+    \addplot[thick, teal!75!black, solid] coordinates {
+      (0,0) (4.4,0) (4.4,5.0) (5.0,5.0) (5.0,0)
+      (9.4,0) (9.4,5.0) (10.0,5.0) (10.0,0)
+      (14.4,0) (14.4,5.0) (15.0,5.0) (15.0,0)
+      (19.4,0) (19.4,5.0) (20.0,5.0) (20.0,0)
+      (24.4,0) (24.4,5.0) (25.0,5.0)
+    };
+
+    % 0.6 us pulse width callout
+    \draw[densely dotted, black!75] (axis cs:4.4, 5.0) -- (axis cs:4.4, 6.2);
+    \draw[densely dotted, black!75] (axis cs:5.0, 5.0) -- (axis cs:5.0, 6.2);
+    \node[above=1pt, font=\scriptsize, black!85] at (axis cs:4.7, 6.2) {$0.6\,\mu\text{s}$};
+
+    % 5.0 us switching period callout
+    \draw[<->, thick, red!75!black] (axis cs:10.0, 5.8) -- (axis cs:15.0, 5.8);
+    \node[above=1pt, font=\scriptsize\bfseries, red!75!black] at (axis cs:12.5, 5.9)
+      {$T_s = 5.0\,\mu\text{s}$};
+  \end{axis}
+
+  % =========================================================================
+  % PANEL (c): SCALED ASHC SAWTOOTH OUTPUT V_saw1 (BOTTOM-RIGHT, SYNCHRONIZED)
+  % =========================================================================
+  \begin{axis}[
+    name=ax3,
+    at={(ax1.south east)},
+    anchor=south west,
+    xshift=1.45cm,
+    width=7.3cm,
+    height=3.95cm,
+    xlabel={Time $t$ ($\mu\text{s}$)},
+    ylabel={$V_{saw1}$ (V)},
+    title={\textbf{(c) Scaled Sawtooth Output ($V_{in}=12\text{ V}, I_{out}=1.2\text{ A}$)}},
+    title style={font=\footnotesize, yshift=-2pt},
+    xmin=0, xmax=25,
+    ymin=-2.0, ymax=12.5,
+    xtick={0,5,10,15,20,25},
+    ytick={0,3,6,9,12},
+    grid=both,
+    grid style={black!12, thin},
+    label style={font=\footnotesize\bfseries},
+    tick label style={font=\scriptsize},
+  ]
+    % Zero baseline reference
+    \draw[black!35, thin] (axis cs:0, 0) -- (axis cs:25, 0);
+
+    % Synchronized scaled sawtooth (pedestal = beta*v_CE(sat) ~ 1.0 V, peak = 9.65 V)
+    \addplot[thick, blue!80!black, solid] coordinates {
+      (0, 1.0) (4.4, 9.65) (5.0, 1.0)
+      (9.4, 9.65) (10.0, 1.0)
+      (14.4, 9.65) (15.0, 1.0)
+      (19.4, 9.65) (20.0, 1.0)
+      (24.4, 9.65) (25.0, 1.0)
+    };
+
+    % Peak voltage callout cleanly above 1st peak
+    \node[above=1pt, font=\scriptsize, blue!80!black] at (axis cs:4.4, 9.75)
+      {$V_{peak}=9.65\text{ V}$};
+
+    % Clean pedestal indicator: thin tick at t=10 us (y=0 to 1.0) + clean label to its right
+    \draw[densely dotted, red!75!black] (axis cs:0, 1.0) -- (axis cs:25, 1.0);
+    \draw[thick, red!75!black] (axis cs:10.0, 0.0) -- (axis cs:10.0, 1.0);
+    \node[right, font=\scriptsize, red!75!black] at (axis cs:10.35, -1.05)
+      {$\beta v_{CE(\text{sat})}$ pedestal drop of $Q_2$};
+    \draw[->, thin, red!75!black] (axis cs:10.25, -1.05) -- (axis cs:10.02, -0.15);
+  \end{axis}
+
+\end{tikzpicture}
+  }%
+  \caption{Analytical characteristics of the proposed Dual ASHC sawtooth generator: (a) peak amplitude $V_{peak}$ versus input voltage $V_{in}$ for $I_{out} = 0.72\,\text{A}$, $1.2\,\text{A}$, and $1.68\,\text{A}$, plotted from~\eqref{eq:ch3_vpeak_dual}; (b) synchronized TL494 NPG reset pulses at $f_{NPG} = 200\,\text{kHz}$; (c) resulting scaled sawtooth carrier $V_{saw1}$ at $V_{in} = 12\,\text{V}$, $I_{out} = 1.2\,\text{A}$.}
+  \label{fig:ch3_transfer_char}
+\end{figure}
