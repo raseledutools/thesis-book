@@ -44,7 +44,7 @@ The proposed Dual ASHC subsystem begins with a precision dual-channel analog con
 
 Because the classical inverting buck-boost converter produces a negative output voltage ($V_{out} = -12\,\text{V}$), the load current flows from ground through the load resistance toward the negative output bus. Therefore, the output load current is sensed across a low-value shunt resistor $R_{sh}$ (or current sensor) and conditioned through a polarity-rectifying differential sense amplifier of gain $A_{cs}$ (represented by an absolute-value magnitude stage $|I_{out}|$ in simulation), ensuring a strictly positive unipolar voltage $\gamma |I_{out}|$, where $\gamma = R_{sh} A_{cs}$.
 
-\figplaceholder{fig-3-2-dual-conditioning-circuit.png}{Circuit schematic of the dual-channel analog signal conditioning and difference amplifier stage synthesizing $V_x = \alpha V_{in} - \gamma |I_{out}|$.}{fig:ch3_conditioning}
+\input{figures/ch3/fig_3_2}
 
 Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U_{sub}$, the resulting conditioning voltage applied to the variable sawtooth generator is expressed as:
 \begin{equation}
