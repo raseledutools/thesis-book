@@ -1,0 +1,150 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+% figures/ch3/fig_3_1.tex
+% Qualitative Dual ASHC timing waveforms: (a) Vin step-up, (b) Iout step-up
+\begin{tikzpicture}[>=latex, font=\footnotesize, line cap=round, line join=round]
+
+  % =========================================================================
+  % PANEL (a): LINE VOLTAGE STEP-UP (Vin up -> Vx up -> Vpeak down -> D down)
+  % =========================================================================
+  \begin{scope}
+    \draw[densely dotted, black!45, line width=0.7pt] (2.1, -0.1) -- (2.1, 5.35);
+
+    % 1. Input voltage Vin
+    \draw[thick, black] (0, 4.65) -- (2.1, 4.65) -- (2.1, 5.15) -- (6.3, 5.15);
+    \node[left, black] at (-0.08, 4.90) {$V_{in}$};
+    \node[above, font=\scriptsize, black!80] at (4.2, 5.16) {Step-Up ($V_{in}\uparrow$, $I_{out}=\text{const.}$)};
+
+    % 2. Regulated output voltage |Vout| (reduced overshoot)
+    \draw[densely dotted, black!35] (0, 3.85) -- (6.3, 3.85);
+    \draw[thick, red!75!black] (0, 3.85) -- (2.1, 3.85)
+      .. controls (2.25, 3.85) and (2.35, 4.07) .. (2.55, 4.07)
+      .. controls (2.80, 4.07) and (3.10, 3.85) .. (3.50, 3.85) -- (6.3, 3.85);
+    \node[left, red!75!black] at (-0.08, 3.82) {$|V_{out}|$};
+    \draw[->, thin, red!75!black] (2.55, 3.57) -- (2.55, 3.83);
+    \draw[->, thin, red!75!black] (2.55, 4.37) -- (2.55, 4.09);
+    \node[right, font=\scriptsize, red!75!black] at (2.62, 4.30) {Reduced Overshoot};
+
+    % 3. Sawtooth carrier Vsaw (Ts = 0.7 cm): Vpeak = 1.60 -> 0.78
+    \foreach \i in {0,1,2} {
+      \pgfmathsetmacro{\xstart}{\i*0.7}
+      \pgfmathsetmacro{\xend}{(\i+1)*0.7}
+      \draw[thick, black] (\xstart, 0) -- (\xend, 1.60) -- (\xend, 0);
+    }
+    \foreach \i in {3,4,5,6,7,8} {
+      \pgfmathsetmacro{\xstart}{\i*0.7}
+      \pgfmathsetmacro{\xend}{(\i+1)*0.7}
+      \draw[thick, black] (\xstart, 0) -- (\xend, 0.78) -- (\xend, 0);
+    }
+    \node[left, black] at (-0.08, 0.28) {$V_{saw}$};
+    \draw[->, thick, teal!75!black] (2.10, 1.60) -- (2.55, 0.90);
+    \node[right, font=\scriptsize, teal!75!black, align=left, fill=white, inner sep=1pt] at (2.55, 1.42)
+      {Instantaneous $V_{peak}\downarrow$\\[-1pt]via $\alpha V_{in}$};
+
+    % 4. Error signal Esign (slow loop, settles after the immediate feedforward action)
+    \draw[thick, blue!75!black] (0, 0.80) -- (2.1, 0.80) -- (2.10, 0.800) -- (2.15, 0.799) -- (2.20, 0.797) -- (2.25, 0.794) -- (2.30, 0.789) -- (2.35, 0.783) -- (2.40, 0.775) -- (2.45, 0.767) -- (2.50, 0.757) -- (2.55, 0.746) -- (2.60, 0.735) -- (2.65, 0.723) -- (2.70, 0.710) -- (2.75, 0.697) -- (2.80, 0.684) -- (2.85, 0.670) -- (2.90, 0.656) -- (2.95, 0.643) -- (3.00, 0.630) -- (3.05, 0.617) -- (3.10, 0.605) -- (3.15, 0.594) -- (3.20, 0.583) -- (3.25, 0.573) -- (3.30, 0.565) -- (3.35, 0.557) -- (3.40, 0.551) -- (3.45, 0.546) -- (3.50, 0.543) -- (3.55, 0.541) -- (3.60, 0.540) -- (6.3, 0.54);
+    \node[left, blue!75!black] at (-0.08, 0.80) {$E_{sign}$};
+
+    % 5. PWM gate drive (HIGH when Vsaw >= Esign)
+    \node[left, black] at (-0.08, 2.58) {PWM};
+    \draw[thick, black]
+      (0, 2.3) -- (0.35, 2.3) -- (0.35, 2.85) -- (0.7, 2.85) -- (0.7, 2.3) -- (1.05, 2.3) -- (1.05, 2.85) -- (1.4, 2.85) -- (1.4, 2.3) -- (1.75, 2.3) -- (1.75, 2.85) -- (2.1, 2.85) -- (2.1, 2.3) -- (2.73, 2.3) -- (2.73, 2.85) -- (2.8, 2.85) -- (2.8, 2.3) -- (3.306, 2.3) -- (3.306, 2.85) -- (3.5, 2.85) -- (3.5, 2.3) -- (3.985, 2.3) -- (3.985, 2.85) -- (4.2, 2.85) -- (4.2, 2.3) -- (4.685, 2.3) -- (4.685, 2.85) -- (4.9, 2.85) -- (4.9, 2.3) -- (5.385, 2.3) -- (5.385, 2.85) -- (5.6, 2.85) -- (5.6, 2.3) -- (6.085, 2.3) -- (6.085, 2.85) -- (6.3, 2.85) -- (6.3, 2.3);
+
+    % Vertical dashed alignment lines (intersection -> PWM rising edge, Vpeak -> reset edge)
+    \draw[densely dashed, black!45, thin] (0.35, 0.80) -- (0.35, 2.30);
+    \draw[densely dashed, black!35, thin] (0.7, 1.6) -- (0.7, 2.30);
+    \draw[densely dashed, black!45, thin] (1.05, 0.80) -- (1.05, 2.30);
+    \draw[densely dashed, black!35, thin] (1.4, 1.6) -- (1.4, 2.30);
+    \draw[densely dashed, black!45, thin] (1.75, 0.80) -- (1.75, 2.30);
+    \draw[densely dashed, black!35, thin] (2.1, 1.6) -- (2.1, 2.30);
+    \draw[densely dashed, black!45, thin] (2.73, 0.70) -- (2.73, 2.30);
+    \draw[densely dashed, black!35, thin] (2.8, 0.78) -- (2.8, 2.30);
+    \draw[densely dashed, black!45, thin] (3.306, 0.56) -- (3.306, 2.30);
+    \draw[densely dashed, black!35, thin] (3.5, 0.78) -- (3.5, 2.30);
+    \draw[densely dashed, black!45, thin] (3.985, 0.54) -- (3.985, 2.30);
+    \draw[densely dashed, black!35, thin] (4.2, 0.78) -- (4.2, 2.30);
+    \draw[densely dashed, black!45, thin] (4.685, 0.54) -- (4.685, 2.30);
+    \draw[densely dashed, black!35, thin] (4.9, 0.78) -- (4.9, 2.30);
+    \draw[densely dashed, black!45, thin] (5.385, 0.54) -- (5.385, 2.30);
+    \draw[densely dashed, black!35, thin] (5.6, 0.78) -- (5.6, 2.30);
+    \draw[densely dashed, black!45, thin] (6.085, 0.54) -- (6.085, 2.30);
+    \draw[densely dashed, black!35, thin] (6.3, 0.78) -- (6.3, 2.30);
+    \node[above, font=\scriptsize, black!75] at (3.55, 2.90) {Immediate $D\downarrow$ (Narrower Pulses)};
+
+    \node[font=\small\bfseries] at (3.15, -0.55) {(a) During $V_{in}$ step-up};
+  \end{scope}
+
+  % =========================================================================
+  % PANEL (b): LOAD CURRENT STEP-UP (Iout up -> Vx down -> Vpeak up -> D up)
+  % =========================================================================
+  \begin{scope}[xshift=7.7cm]
+    \draw[densely dotted, black!45, line width=0.7pt] (2.1, -0.1) -- (2.1, 5.35);
+
+    \draw[thick, black] (0, 4.65) -- (2.1, 4.65) -- (2.1, 5.15) -- (6.3, 5.15);
+    \node[left, black] at (-0.08, 4.90) {$I_{out}$};
+    \node[above, font=\scriptsize, black!80] at (4.2, 5.16) {Step-Up ($I_{out}\uparrow$, $V_{in}=\text{const.}$)};
+
+    \draw[densely dotted, black!35] (0, 3.85) -- (6.3, 3.85);
+    \draw[thick, red!75!black] (0, 3.85) -- (2.1, 3.85)
+      .. controls (2.25, 3.85) and (2.35, 3.63) .. (2.55, 3.63)
+      .. controls (2.80, 3.63) and (3.10, 3.85) .. (3.50, 3.85) -- (6.3, 3.85);
+    \node[left, red!75!black] at (-0.08, 3.82) {$|V_{out}|$};
+    \draw[->, thin, red!75!black] (2.55, 4.13) -- (2.55, 3.87);
+    \draw[->, thin, red!75!black] (2.55, 3.33) -- (2.55, 3.61);
+    \node[right, font=\scriptsize, red!75!black] at (2.62, 3.45) {Reduced Undershoot};
+
+    \foreach \i in {0,1,2} {
+      \pgfmathsetmacro{\xstart}{\i*0.7}
+      \pgfmathsetmacro{\xend}{(\i+1)*0.7}
+      \draw[thick, black] (\xstart, 0) -- (\xend, 1.24) -- (\xend, 0);
+    }
+    \foreach \i in {3,4,5,6,7,8} {
+      \pgfmathsetmacro{\xstart}{\i*0.7}
+      \pgfmathsetmacro{\xend}{(\i+1)*0.7}
+      \draw[thick, black] (\xstart, 0) -- (\xend, 1.85) -- (\xend, 0);
+    }
+    \node[left, black] at (-0.08, 0.28) {$V_{saw}$};
+    \draw[->, thick, teal!75!black] (1.95, 1.85) -- (2.75, 1.85);
+    \node[left, font=\scriptsize, teal!75!black, align=right] at (1.95, 1.85)
+      {Instantaneous $V_{peak}\uparrow$\\[-1pt]via $\gamma|I_{out}|$};
+
+    \draw[thick, blue!75!black]
+      (0, 0.62) -- (2.1, 0.62)
+      .. controls (2.5, 0.62) and (2.8, 0.59) .. (3.3, 0.61) -- (6.3, 0.62);
+    \node[left, blue!75!black] at (-0.08, 0.64) {$E_{sign}$};
+
+    \node[left, black] at (-0.08, 2.58) {PWM};
+    \draw[thick, black] (0, 2.30)
+      -- (0.35, 2.30) -- (0.35, 2.85) -- (0.70, 2.85) -- (0.70, 2.30)
+      -- (1.05, 2.30) -- (1.05, 2.85) -- (1.40, 2.85) -- (1.40, 2.30)
+      -- (1.75, 2.30) -- (1.75, 2.85) -- (2.10, 2.85) -- (2.10, 2.30)
+      -- (2.335, 2.30) -- (2.335, 2.85) -- (2.80, 2.85) -- (2.80, 2.30)
+      -- (3.035, 2.30) -- (3.035, 2.85) -- (3.50, 2.85) -- (3.50, 2.30)
+      -- (3.735, 2.30) -- (3.735, 2.85) -- (4.20, 2.85) -- (4.20, 2.30)
+      -- (4.435, 2.30) -- (4.435, 2.85) -- (4.90, 2.85) -- (4.90, 2.30)
+      -- (5.135, 2.30) -- (5.135, 2.85) -- (5.60, 2.85) -- (5.60, 2.30)
+      -- (5.835, 2.30) -- (5.835, 2.85) -- (6.30, 2.85) -- (6.30, 2.30);
+
+    \foreach \x in {0.35, 1.05, 1.75} {
+      \draw[densely dashed, black!45, thin] (\x, 0.62) -- (\x, 2.30);
+    }
+    \foreach \x in {0.70, 1.40, 2.10} {
+      \draw[densely dashed, black!35, thin] (\x, 1.24) -- (\x, 2.30);
+    }
+    \foreach \x in {2.335, 3.035, 3.735, 4.435, 5.135, 5.835} {
+      \draw[densely dashed, teal!65!black, thin] (\x, 0.62) -- (\x, 2.30);
+    }
+    \foreach \x in {2.80, 3.50, 4.20, 4.90, 5.60, 6.30} {
+      \draw[densely dashed, black!35, thin] (\x, 1.85) -- (\x, 2.30);
+    }
+    \node[above, font=\scriptsize, teal!75!black] at (4.55, 2.90) {Immediate $D\uparrow$ (Wider Pulses)};
+
+    \node[font=\small\bfseries] at (3.15, -0.55) {(b) During $I_{out}$ step-up};
+  \end{scope}
+
+\end{tikzpicture}
+  }%
+  \caption{Qualitative transient timing waveforms of the proposed Dual ASHC scheme illustrating (a) immediate sawtooth amplitude reduction during an input voltage step-up ($V_{in}\uparrow$) and (b) immediate sawtooth amplitude elevation during a load current step-up ($I_{out}\uparrow$).}
+  \label{fig:ch3_timing}
+\end{figure}
