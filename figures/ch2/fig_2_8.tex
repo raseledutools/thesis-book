@@ -1,49 +1,80 @@
+% figures/ch2/fig_2_8.tex
 \begin{figure}[!htbp]
   \centering
-  \resizebox{\textwidth}{!}{%
-  \begin{circuitikz}[american, font=\footnotesize, line width=0.8pt]
-    % Left Side: Averaged Input + Control Voltage Sources + r_eq + L
-    \draw (0,0) node[ground] {}
-          to[cV, l=$D\tilde{v}_{in}(t)$, invert] (0,2.0)
-          to[cV, l=$e_d\,\tilde{d}(t)$, invert] (0,4.0)
-          to[R, l=$r_{\text{eq}}$] (2.6,4.0)
-          to[L, l=$L$, i>^=$\tilde{i}_L(t)$] (5.3,4.0)
-          to[cV, l_=$D'\tilde{v}_o(t)$] (5.3,0) -- (0,0);
+  \definecolor{coupleblue}{RGB}{15, 35, 165}
+  \definecolor{boxborder}{RGB}{185, 185, 185}
+  \definecolor{boxbg}{RGB}{248, 249, 250}
+  \adjustbox{max width=\textwidth}{%
+\begin{circuitikz}[
+    line width=1.05pt,
+    >=stealth,
+    every node/.style={font=\normalsize}
+]
 
-    % Dotted separation indicating ideal D':1 coupling
-    \draw[dashed, blue!55!black, line width=0.7pt] (6.5,-0.35) -- (6.5,4.45);
-    \node[above, font=\scriptsize\bfseries, blue!60!black] at (6.5,4.45) {Averaged $D':1$ Coupling};
+% =========================================================================
+% LEFT LOOP: input / inductor small-signal loop
+% =========================================================================
+\draw (0,0) node[ground]{} -- (0,0.4);
 
-    % Right Side: Controlled Current Sources + Output Filter + Load + Perturbation i_out
-    \draw (7.7,0) node[ground] {}
-          to[cI, l_=$D'\tilde{i}_L(t)$] (7.7,4.0) -- (10.2,4.0) coordinate (n1);
+\draw (0,0.4) to[cV, l=$D\,\tilde{v}_{\mathrm{in}}(t)$, invert] (0,2.5);
+\draw (0,2.5) to[cV, l=$e_d\,\tilde{d}(t)$, invert] (0,4.6);
 
-    % RHPZ current source -I_L * d_tilde (flows downward, reducing output charging current when d increases)
-    \draw (10.2,4.0) to[cI, l_=$I_L\tilde{d}(t)$, *-*] (10.2,0) -- (7.7,0);
+\draw (0,4.6) to[R, l=$r_{\mathrm{eq}}$] (1.8,4.6) -- (2.5,4.6)
+      to[L, l=$L$] (4.3,4.6);
+\draw[->, line width=1pt] (2.0,4.6) -- (2.35,4.6);
+\node[above=4pt] at (2.18,4.6) {$\tilde{i}_L(t)$};
 
-    % Output Capacitor + ESR
-    \draw (n1) -- (12.4,4.0) coordinate (n2)
-          to[R, l_=$r_C$, *-] (12.4,2.1)
-          to[C, l_=$C$] (12.4,0) -- (10.2,0);
+\draw (4.3,4.6) to[cV, l_=$D'\,\tilde{v}_o(t)$, invert] (4.3,0.4) -- (0,0.4);
 
-    % Load Resistor R
-    \draw (n2) -- (14.2,4.0) coordinate (n3)
-          to[R, l_=$R$, *-] (14.2,0) -- (12.4,0);
+% =========================================================================
+% COUPLING DIVIDER
+% =========================================================================
+\draw[dashed, color=coupleblue, line width=0.95pt] (5.3,-0.15) -- (5.3,5.35);
+\node[color=coupleblue, font=\bfseries\small, align=center]
+      at (5.3,6.0) {Ideal averaged coupling\\[-1pt] (turns ratio $D' : 1$)};
 
-    % Small-signal load current perturbation i_out(t) (label on left to keep right clear for v_o)
-    \draw (n3) -- (16.1,4.0)
-          to[I, l_=\smash{$\tilde{i}_{out}(t)$}] (16.1,0) -- (14.2,0);
+% =========================================================================
+% RIGHT NETWORK: output small-signal network
+% =========================================================================
+\draw (6.3,0) node[ground]{} -- (6.3,0.4);
 
-    % Output voltage label
-    \node[right=0.25cm, font=\footnotesize] at (16.1,3.65) {$+$};
-    \node[right=0.25cm, font=\footnotesize] at (16.1,0.35) {$-$};
-    \node[right=0.28cm, font=\footnotesize\bfseries] at (16.1,2.0) {$\tilde{v}_o(t)$};
+\draw (6.3,0.4) to[cI, l_=$D'\,\tilde{i}_L(t)$] (6.3,4.6);
 
-    % Footnote legend inside figure for e_d and r_eq
-    \node[draw=gray!50, rounded corners=2pt, fill=gray!6, font=\scriptsize, align=center, inner sep=4pt]
-      at (8.1,-1.15)
-      {$e_d = V_{in} + V_o + V_{fd} + I_L(r_2 - r_1)$, \quad $r_{\text{eq}} = D r_1 + D' r_2$, \quad $D' = 1 - D$};
-  \end{circuitikz}%
+\draw (9.0,4.6) to[cI, l=$I_L\,\tilde{d}(t)$] (9.0,0.4);
+\fill (9.0,4.6) circle (1.7pt);
+\fill (9.0,0.4) circle (1.7pt);
+
+\draw (11.3,4.6) to[R, l_=$r_C$] (11.3,2.5) to[C, l_=$C$] (11.3,0.4);
+\fill (11.3,4.6) circle (1.7pt);
+\fill (11.3,0.4) circle (1.7pt);
+
+\draw (12.7,4.6) to[R, l_=$R$] (12.7,0.4);
+\node[right=4pt] at (12.7,2.5) {$\tilde{i}_{\mathrm{out}}(t)$};
+\fill (12.7,4.6) circle (1.7pt);
+\fill (12.7,0.4) circle (1.7pt);
+
+% output port (moved right to give the i_out label room)
+\draw (15.2,4.6) to[I, l=$\tilde{v}_o(t)$] (15.2,0.4);
+\node at (15.9,4.15) {$+$};
+\node at (15.9,0.85) {$-$};
+
+\draw (6.3,4.6) -- (15.2,4.6);
+\draw (6.3,0.4) -- (15.2,0.4);
+
+% =========================================================================
+% PARAMETER DEFINITIONS
+% =========================================================================
+\node[
+    draw=boxborder, fill=boxbg, rounded corners=3pt,
+    inner xsep=14pt, inner ysep=8pt, font=\small, align=center
+] at (7.6,-1.9) {
+    \textbf{Where:}\quad
+    $e_d = V_{\mathrm{in}} + V_o + V_{\mathrm{fd}} + I_L\,(r_2 - r_1)$,
+    \qquad $r_{\mathrm{eq}} = D\,r_1 + D'\,r_2$,
+    \qquad $D' = 1 - D$
+};
+
+\end{circuitikz}%
   }
   \caption{Linearized averaged small-signal equivalent circuit model of the parasitic-inclusive inverting DC--DC buck-boost converter.}
   \label{fig:ch2_avg_switch}

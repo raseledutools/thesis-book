@@ -1,42 +1,98 @@
+% figures/ch2/fig_2_9.tex
 \begin{figure}[!htbp]
   \centering
-  \resizebox{0.94\textwidth}{!}{%
-  \begin{tikzpicture}[
-    blk/.style={draw, rectangle, rounded corners=2.5pt, align=center, font=\footnotesize, minimum height=1.15cm, minimum width=3.5cm, line width=0.8pt},
-    sum/.style={draw, circle, inner sep=2.5pt, line width=0.8pt, fill=white, font=\footnotesize\bfseries},
-    arr/.style={-{Stealth[length=2.2mm]}, line width=0.8pt}
-  ]
-    % Three Transfer Function Blocks
-    \node[blk, fill=blue!8, draw=blue!60!black] (gvd) at (4.2, 2.3)
-      {\textbf{Control-to-Output}\\$G_{vd}(s) = \left.\dfrac{\tilde{v}_{out}}{\tilde{d}}\right|_{\tilde{v}_{in}=0,\,\tilde{i}_{out}=0}$};
+  \adjustbox{max width=\textwidth}{%
+\begin{tikzpicture}[
+  >=latex,
+  font=\footnotesize,
+  scale=0.90,
+  transform shape
+]
+  % --- single-colour palette (navy) ---
+  \colorlet{thc}{blue!55!black}     % main line / text colour
+  \colorlet{thl}{thc!6}             % light fill
+  \colorlet{thm}{thc!14}            % medium fill
 
-    \node[blk, fill=teal!10, draw=teal!65!black] (gvg) at (4.2, 0.0)
-      {\textbf{Audio Susceptibility}\\$G_{vg}(s) = \left.\dfrac{\tilde{v}_{out}}{\tilde{v}_{in}}\right|_{\tilde{d}=0,\,\tilde{i}_{out}=0}$};
+  \tikzset{
+    plantblk/.style={
+      draw=thc, very thick, rounded corners=3pt, fill=thl,
+      text width=3.65cm, minimum height=1.35cm,
+      align=center, inner sep=5pt
+    },
+    sigpill/.style={
+      draw=thc, thick, rounded corners=3pt, fill=white,
+      align=center, inner sep=4.5pt
+    },
+    sum/.style={
+      draw=thc, very thick, circle, fill=white,
+      minimum size=0.72cm, inner sep=0pt, font=\normalsize, text=thc
+    },
+    arrow/.style={->, very thick, draw=thc},
+    sgn/.style={font=\footnotesize\bfseries, text=thc}
+  }
 
-    \node[blk, fill=orange!10, draw=orange!70!black] (zout) at (4.2, -2.3)
-      {\textbf{Output Impedance}\\$Z_{out}(s) = -\left.\dfrac{\tilde{v}_{out}}{\tilde{i}_{out}}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0}$};
+  % Plant enclosure + header
+  \draw[dashed, thick, rounded corners=6pt, thc, fill=thc!3]
+        (1.60, -3.65) rectangle (10.65, 3.75);
+  \node[anchor=north west, fill=thc, text=white, rounded corners=2.5pt,
+        font=\scriptsize\bfseries, inner sep=3.5pt]
+        at (1.80, 3.60) {Open-Loop Plant (SSA Model)};
 
-    % Summing Junction
-    \node[sum] (sum) at (9.0, 0.0) {$\Sigma$};
+  % Summing junction
+  \node[sum] (Sum) at (7.85, 0) {$\Sigma$};
 
-    % Input Arrows
-    \draw[arr] (0.2, 2.3) node[left, font=\footnotesize\bfseries, blue!65!black] {$\tilde{d}(s)$} -- (gvd.west);
-    \draw[arr] (0.2, 0.0) node[left, font=\footnotesize\bfseries, teal!65!black] {$\tilde{v}_{in}(s)$} -- (gvg.west);
-    \draw[arr] (0.2, -2.3) node[left, font=\footnotesize\bfseries, orange!75!black] {$\tilde{i}_{out}(s)$} -- (zout.west);
+  % Control-to-output
+  \node[plantblk] (Gvd) at (4.10, 0) {
+    \textbf{Control-to-Output}\\[1.5pt]
+    {\normalsize $G_{vd}(s)$}\\[1.5pt]
+    \scriptsize\color{black!65}Non-minimum phase (RHPZ)
+  };
+  \node[sigpill] (Din) at (-0.45, 0) {
+    \textbf{Duty-Cycle}\\\textbf{Perturbation}\\[-1pt]$\tilde{d}(s)$
+  };
+  \draw[arrow] (Din.east) -- (Gvd.west);
+  \draw[arrow] (Gvd.east) -- (Sum.west);
+  \node[sgn] at ([shift={(-0.30,0.30)}]Sum.west) {$+$};
 
-    % Connecting Blocks to Summing Junction
-    \draw[arr] (gvd.east) -| (sum.north) node[pos=0.90, left, font=\scriptsize\bfseries] {$+$};
-    \draw[arr] (gvg.east) -- (sum.west) node[pos=0.88, above, font=\scriptsize\bfseries] {$+$};
-    \draw[arr] (zout.east) -| (sum.south) node[pos=0.90, left, font=\scriptsize\bfseries] {$-$};
+  % Audio susceptibility
+  \node[plantblk] (Gvg) at (7.85, 2.38) {
+    \textbf{Audio Susceptibility}\\[1.5pt]
+    {\normalsize $G_{vg}(s)$}\\[1.5pt]
+    \scriptsize\color{black!65}Line-to-output coupling
+  };
+  \node[sigpill] (Vin) at (7.85, 4.55) {
+    \textbf{Input Voltage Disturbance}\; $\tilde{v}_{in}(s)$
+  };
+  \draw[arrow] (Vin.south) -- (Gvg.north);
+  \draw[arrow] (Gvg.south) -- (Sum.north);
+  \node[sgn] at ([shift={(0.30,0.30)}]Sum.north) {$+$};
 
-    % Output Arrow
-    \draw[arr] (sum.east) -- (11.5, 0.0) node[right, font=\footnotesize\bfseries] {$\tilde{v}_{out}(s)$};
+  % Output impedance
+  \node[plantblk] (Zout) at (7.85, -2.38) {
+    \textbf{Output Impedance}\\[1.5pt]
+    {\normalsize $Z_{out}(s)$}\\[1.5pt]
+    \scriptsize\color{black!65}Load-to-output coupling
+  };
+  \node[sigpill] (Iout) at (7.85, -4.55) {
+    \textbf{Load Current Disturbance}\; $\tilde{i}_{out}(s)$
+  };
+  \draw[arrow] (Iout.north) -- (Zout.south);
+  \draw[arrow] (Zout.north) -- (Sum.south);
+  \node[sgn] at ([shift={(0.30,-0.30)}]Sum.south) {$-$};
 
-    % Equation summary tag
-    \node[draw=gray!50, rounded corners=2pt, fill=gray!6, font=\scriptsize, inner sep=4pt]
-      at (5.8, -3.55)
-      {$\tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)$};
-  \end{tikzpicture}%
+  % Output
+  \node[sigpill, fill=thm] (Vout) at (12.55, 0) {
+    \textbf{Output Voltage}\\\textbf{Perturbation}\\[-1pt]$\tilde{v}_{out}(s)$
+  };
+  \draw[arrow] (Sum.east) -- (Vout.west);
+
+  % Governing equation
+  \node[draw=thc, thick, fill=thl, rounded corners=3pt, inner sep=5pt,
+        font=\footnotesize, align=center] at (6.10, -5.95) {
+    \textbf{Superposition output:}\\[2pt]
+    $\tilde{v}_{out}(s) = G_{vd}\tilde{d} + G_{vg}\tilde{v}_{in} - Z_{out}\tilde{i}_{out}$
+  };
+\end{tikzpicture}%
   }
   \caption{Small-signal open-loop block diagram of the inverting buck-boost converter illustrating the control ($G_{vd}$), line ($G_{vg}$), and load ($Z_{out}$) transfer paths.}
   \label{fig:ch2_ol_block}

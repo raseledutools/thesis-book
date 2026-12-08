@@ -1,0 +1,126 @@
+% figures/ch3/fig_3_9.tex
+\begin{figure}[!htbp]
+  \centering
+  \adjustbox{max width=\textwidth}{%
+\begin{tikzpicture}[
+  >=latex,
+  font=\footnotesize,
+  node distance=0.48cm and 1.05cm,
+  scale=0.90,
+  transform shape
+]
+
+  % --- Compact Node Styles ---
+  \tikzset{
+    startend/.style={
+      draw, thick, rounded corners=10pt,
+      text width=5.6cm, minimum height=0.68cm,
+      align=center, inner sep=4pt, font=\scriptsize\bfseries
+    },
+    stepbox/.style={
+      draw, thick, rounded corners=3pt,
+      text width=6.4cm, minimum height=0.72cm,
+      align=center, inner sep=4pt, font=\scriptsize\bfseries
+    },
+    decision/.style={
+      draw, thick, diamond, aspect=2.6,
+      fill=orange!8, draw=orange!80!black,
+      align=center, font=\scriptsize\bfseries, inner sep=2pt
+    },
+    tunebox/.style={
+      draw, thick, rounded corners=3pt,
+      fill=red!5, draw=red!75!black, text=red!80!black,
+      text width=2.0cm, minimum height=0.68cm,
+      align=center, font=\scriptsize\bfseries, inner sep=3pt
+    },
+    arrow/.style={->, thick, black!85}
+  }
+
+  % =========================================================================
+  % MAIN VERTICAL SPINE (HEADINGS ONLY)
+  % =========================================================================
+  \node[startend, fill=blue!10, draw=blue!75!black] (Start) {
+    Start: System Specifications
+  };
+
+  \node[stepbox, fill=blue!4, draw=blue!70!black, text=blue!85!black, below=of Start] (Step1) {
+    Step 1: Power Stage Sizing \& SSA Modeling
+  };
+
+  \node[stepbox, fill=teal!5, draw=teal!75!black, text=teal!85!black, below=of Step1] (Step2) {
+    Step 2: Dual ASHC \& TL494 NPG Design
+  };
+
+  \node[stepbox, fill=purple!5, draw=purple!70!black, text=purple!85!black, below=of Step2] (Step3) {
+    Step 3: Type-III Compensator Synthesis
+  };
+
+  \node[stepbox, fill=orange!5, draw=orange!80!black, text=orange!85!black, below=of Step3] (Step4) {
+    Step 4: Stability Bounds \& Bode Analysis
+  };
+
+  \node[decision, below=0.52cm of Step4] (Dec1) {
+    $PM \ge 45^\circ$ \&\\
+    $V_{peak} \le 18\text{ V}$?
+  };
+
+  \node[stepbox, fill=teal!6, draw=teal!80!black, text=teal!85!black, below=0.55cm of Dec1] (Step5) {
+    Step 5: MATLAB/Simulink Benchmarking
+  };
+
+  \node[decision, below=0.52cm of Step5] (Dec2) {
+    Transient Targets\\
+    Met?
+  };
+
+  \node[startend, fill=teal!12, draw=teal!85!black, below=0.55cm of Dec2] (End) {
+    Finalized Dual ASHC Design
+  };
+
+  % =========================================================================
+  % COMPACT SIDE FEEDBACK BLOCKS
+  % =========================================================================
+  \node[tunebox, left=1.05cm of Step4] (Tune1) {
+    Re-tune $G_c(s)$\\
+    or $\gamma$
+  };
+
+  \node[tunebox, right=1.05cm of Step5] (Tune2) {
+    Fine-tune $\gamma$
+  };
+
+  % =========================================================================
+  % CONNECTING ARROWS
+  % =========================================================================
+  \draw[arrow] (Start) -- (Step1);
+  \draw[arrow] (Step1) -- (Step2);
+  \draw[arrow] (Step2) -- (Step3);
+  \draw[arrow] (Step3) -- (Step4);
+  \draw[arrow] (Step4) -- (Dec1);
+
+  % Decision 1 -> Yes -> Step 5
+  \draw[arrow] (Dec1) -- (Step5)
+        node[midway, right=4pt, font=\scriptsize\bfseries, teal!80!black] {Yes};
+
+  % Decision 1 -> No -> Left Tune1 -> Step 3
+  \draw[arrow, red!75!black] (Dec1.west) -| (Tune1.south)
+        node[pos=0.28, above=2pt, font=\scriptsize\bfseries, red!80!black] {No};
+  \draw[arrow, red!75!black] (Tune1.north) |- (Step3.west);
+
+  % Step 5 -> Decision 2
+  \draw[arrow] (Step5) -- (Dec2);
+
+  % Decision 2 -> Yes -> End
+  \draw[arrow] (Dec2) -- (End)
+        node[midway, right=4pt, font=\scriptsize\bfseries, teal!80!black] {Yes};
+
+  % Decision 2 -> No -> Right Tune2 -> Step 4
+  \draw[arrow, red!75!black] (Dec2.east) -| (Tune2.south)
+        node[pos=0.28, above=2pt, font=\scriptsize\bfseries, red!80!black] {No};
+  \draw[arrow, red!75!black] (Tune2.north) |- (Step4.east);
+
+\end{tikzpicture}%
+  }
+  \caption{Systematic five-step design, stability verification, and MATLAB/Simulink benchmarking flowchart for the proposed Dual ASHC buck-boost converter.}
+\label{fig:ch3_flowchart}
+\end{figure}

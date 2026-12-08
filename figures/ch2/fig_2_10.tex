@@ -1,68 +1,167 @@
-\begin{figure}[!htbp]
+% figures/ch2/fig_2_10.tex
+\begin{sidewaysfigure}[!htbp]
   \centering
-  \begin{tikzpicture}
-    \begin{groupplot}[
-      group style={
-        group size=1 by 2,
-        vertical sep=0.68cm,
-        x descriptions at=edge bottom
-      },
-      width=0.92\textwidth,
-      height=4.55cm,
-      xmode=log,
-      xmin=10, xmax=100000,
-      grid=both,
-      major grid style={gray!35},
-      minor grid style={dotted, gray!22},
-      tick label style={font=\scriptsize},
-      label style={font=\footnotesize},
-      legend style={font=\scriptsize, draw=black!40, fill=white, fill opacity=0.92}
-    ]
-      % Top Panel: Magnitude |G_vd(jw)| in dB
-      \nextgroupplot[
-        ylabel={Magnitude $|G_{vd}(j\omega)|$ (dB)},
-        ymin=-36, ymax=44,
-        ytick={-30, -15, 0, 15, 30},
-        legend pos=south west
-      ]
-      \addplot[blue!75!black, line width=1.25pt] table[x=f_Hz, y=base_mag_dB] {figures/ch2/data/fig2_10_gvd_bode.dat};
-      \addlegendentry{Base ($100\,\mu\text{H}, 246\,\mu\text{F}$)}
+\begin{tikzpicture}
+  \begin{groupplot}[
+    group style={
+      group size=3 by 2,
+      horizontal sep=1.75cm,
+      vertical sep=0.35cm,
+      x descriptions at=edge bottom
+    },
+    width=5.45cm,
+    height=3.65cm,
+    xmode=log,
+    xmin=1e2, xmax=1e5,
+    xtick={1e2, 1e3, 1e4, 1e5},
+    grid=both,
+    major grid style={black!14, line width=0.38pt},
+    minor grid style={black!5, line width=0.22pt},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize\bfseries},
+        axis line style={thick, black!80}
+  ]
 
-      \addplot[red!75!black, dashed, line width=1.25pt] table[x=f_Hz, y=sim_mag_dB] {figures/ch2/data/fig2_10_gvd_bode.dat};
-      \addlegendentry{Sim. ($150\,\mu\text{H}, 470\,\mu\text{F}$)}
+  % ---- row 1: magnitude ----
 
-      % Characteristic Frequency Markers (Base)
-      \draw[dotted, blue!65!black, line width=0.8pt] (axis cs:526,-36) -- (axis cs:526,44);
-      \draw[dotted, orange!80!black, line width=0.85pt] (axis cs:7650,-36) -- (axis cs:7650,44);
-      \draw[dotted, teal!70!black, line width=0.8pt] (axis cs:43130,-36) -- (axis cs:43130,44);
-      \draw[gray!60, line width=0.6pt] (axis cs:10,0) -- (axis cs:100000,0);
+  % (a) |G_vd|
+  \nextgroupplot[
+    ylabel={Mag.\ (dB)},
+    ymin=-35, ymax=45,
+    ytick={-30, -10, 10, 30}
+  ]
+    % base benchmark (100 uH, 246 uF)
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (100,33.9) (140,34.1) (180,34.4) (220,34.8) (260,35.2) (300,35.7)
+      (340,36.2) (380,36.7) (430,37.1) (480,37.1) (540,36.3) (620,34.3)
+      (720,31.3) (850,27.7) (1000,24.3) (1500,16.4) (2500,7.3) (4000,-0.4)
+      (7000,-8.5) (10000,-13.0) (20000,-19.8) (40000,-24.4) (70000,-26.4) (100000,-27.1)
+    };
+    % simulation model (150 uH, 470 uF)
+    \addplot[smooth, very thick, red!75!black] coordinates {
+      (100,34.2) (140,34.8) (180,35.5) (220,36.2) (260,36.5) (300,36.1)
+      (340,34.8) (380,33.0) (430,30.7) (480,28.4) (540,26.0) (620,23.2)
+      (720,20.2) (850,17.1) (1000,14.1) (1500,6.9) (2500,-1.5) (4000,-8.5)
+      (7000,-15.5) (10000,-19.0) (20000,-24.1) (40000,-26.6) (70000,-27.4) (100000,-27.7)
+    };
+  % (b) |G_vg|
+  \nextgroupplot[
+    ylabel={Mag.\ (dB)},
+    ymin=-95, ymax=15,
+    ytick={0, -30, -60, -90}
+  ]
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (100,0.2) (140,0.5) (180,0.8) (220,1.1) (260,1.6) (300,2.1)
+      (340,2.6) (380,3.0) (430,3.4) (480,3.4) (540,2.7) (620,0.6)
+      (720,-2.4) (850,-5.9) (1000,-9.4) (1500,-17.4) (2500,-26.8) (4000,-35.1)
+      (7000,-44.8) (10000,-50.9) (20000,-62.3) (40000,-72.5) (70000,-79.4) (100000,-83.1)
+    };
+    \addplot[smooth, very thick, red!75!black] coordinates {
+      (100,0.6) (140,1.2) (180,1.9) (220,2.6) (260,2.9) (300,2.5)
+      (340,1.2) (380,-0.6) (430,-3.0) (480,-5.3) (540,-7.7) (620,-10.5)
+      (720,-13.5) (850,-16.7) (1000,-19.7) (1500,-27.1) (2500,-36.1) (4000,-44.2)
+      (7000,-53.7) (10000,-59.5) (20000,-69.8) (40000,-78.2) (70000,-83.8) (100000,-87.2)
+    };
 
-      \node[font=\tiny\bfseries, blue!65!black, anchor=west] at (axis cs:600,36) {$f_0$};
-      \node[font=\tiny\bfseries, orange!80!black, anchor=west] at (axis cs:8400,28) {$f_{z,\text{RHP}}$};
-      \node[font=\tiny\bfseries, teal!70!black, anchor=east] at (axis cs:39000,28) {$f_{z,\text{ESR}}$};
-      \node[font=\tiny, black!75, anchor=west] at (axis cs:1400,15) {$-40\,\text{dB/dec}$};
-      \node[font=\tiny, orange!80!black, anchor=west] at (axis cs:9200,-10) {$-20\,\text{dB/dec}$ (RHPZ)};
+  % (c) |Z_out|
+  \nextgroupplot[
+    ylabel={Mag.\ ($\mathrm{dB}\Omega$)},
+    ymin=-40, ymax=12,
+    ytick={10, 0, -10, -20, -30, -40}
+  ]
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (100,-1.5) (140,-0.9) (180,-0.1) (220,0.8) (260,1.7) (300,2.8)
+      (340,3.9) (380,4.9) (430,6.0) (480,6.6) (540,6.6) (620,5.5)
+      (720,3.5) (850,1.2) (1000,-1.0) (1500,-5.7) (2500,-10.7) (4000,-15.0)
+      (7000,-19.9) (10000,-22.9) (20000,-28.3) (40000,-32.5) (70000,-34.4) (100000,-35.1)
+    };
+    \addplot[smooth, very thick, red!75!black] coordinates {
+      (100,-0.6) (140,0.7) (180,2.2) (220,3.7) (260,4.9) (300,5.2)
+      (340,4.7) (380,3.7) (430,2.1) (480,0.6) (540,-0.9) (620,-2.7)
+      (720,-4.5) (850,-6.3) (1000,-8.0) (1500,-11.9) (2500,-16.6) (4000,-20.6)
+      (7000,-25.3) (10000,-28.0) (20000,-32.3) (40000,-34.6) (70000,-35.4) (100000,-35.6)
+    };
 
-      % Bottom Panel: Phase angle G_vd(jw) in deg
-      \nextgroupplot[
-        xlabel={Frequency $f$ (Hz)},
-        ylabel={Phase $\angle G_{vd}(j\omega)$ ($^\circ$)},
-        ymin=-255, ymax=15,
-        ytick={0, -45, -90, -135, -180, -225}
-      ]
-      \addplot[blue!75!black, line width=1.25pt] table[x=f_Hz, y=base_phase_deg] {figures/ch2/data/fig2_10_gvd_bode.dat};
-      \addplot[red!75!black, dashed, line width=1.25pt] table[x=f_Hz, y=sim_phase_deg] {figures/ch2/data/fig2_10_gvd_bode.dat};
+  % ---- row 2: phase ----
 
-      % -180 deg Stability Limit & Characteristic Frequency Lines
-      \draw[red!70!black, dash dot, line width=0.8pt] (axis cs:10,-180) -- (axis cs:100000,-180);
-      \draw[dotted, blue!65!black, line width=0.8pt] (axis cs:526,-255) -- (axis cs:526,15);
-      \draw[dotted, orange!80!black, line width=0.85pt] (axis cs:7650,-255) -- (axis cs:7650,15);
-      \draw[dotted, teal!70!black, line width=0.8pt] (axis cs:43130,-255) -- (axis cs:43130,15);
+  % (a) phase of G_vd
+  \nextgroupplot[
+    xlabel={Frequency $f$ (Hz)},
+    ylabel={Phase (deg)},
+    ymin=-245, ymax=15,
+    ytick={0, -90, -180, -240}
+  ]
+    \draw[dotted, thick, black!55] (axis cs:1e2, -180) -- (axis cs:1e5, -180);
 
-      \node[font=\tiny\bfseries, red!70!black, anchor=south west] at (axis cs:15,-176) {$-180^\circ$ Phase Limit};
-      \node[font=\tiny, orange!80!black, anchor=south west] at (axis cs:8400,-249) {Extra RHPZ lag ($<-180^\circ$)};
-    \end{groupplot}
-  \end{tikzpicture}
-  \caption{Open-loop Bode magnitude and phase plots of $G_{vd}(s)$ at nominal operating conditions ($D = 0.5$, $V_{in} = 12\,\text{V}$, $R = 10\,\Omega$, $r_C = 15\,\text{m}\Omega$) highlighting the LC double pole ($f_0$), RHPZ ($f_{z,\text{RHP}}$) phase lag, and capacitor ESR zero ($f_{z,\text{ESR}}$).}
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (100,-8.6) (140,-12.4) (180,-16.6) (220,-21.3) (260,-26.7) (300,-33.0)
+      (340,-40.5) (380,-49.6) (430,-63.1) (480,-78.6) (540,-97.5) (620,-118.6)
+      (720,-136.1) (850,-149.5) (1000,-158.6) (1500,-173.1) (2500,-185.8) (4000,-196.8)
+      (7000,-210.2) (10000,-217.4) (20000,-223.1) (40000,-215.8) (70000,-205.1) (100000,-198.7)
+    };
+    \addplot[smooth, very thick, red!75!black] coordinates {
+      (100,-16.5) (140,-25.0) (180,-35.7) (220,-49.7) (260,-67.5) (300,-87.4)
+      (340,-106.0) (380,-120.8) (430,-134.1) (480,-143.2) (540,-150.9) (620,-157.9)
+      (720,-163.8) (850,-169.1) (1000,-173.6) (1500,-183.0) (2500,-194.2) (4000,-204.6)
+      (7000,-214.7) (10000,-217.7) (20000,-213.5) (40000,-201.8) (70000,-193.5) (100000,-189.7)
+    };
+
+  % (b) phase of G_vg
+  \nextgroupplot[
+    xlabel={Frequency $f$ (Hz)},
+    ylabel={Phase (deg)},
+    ymin=-200, ymax=15,
+    ytick={0, -60, -120, -180},
+    legend cell align=left,
+    legend image post style={xscale=0.5},
+    legend style={
+      at={(0.97,0.96)}, anchor=north east,
+      font=\tiny,
+      fill=white,
+      draw=black!40,
+      rounded corners=2pt,
+      inner sep=2pt
+    }
+  ]
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (100,-7.9) (140,-11.4) (180,-15.3) (220,-19.6) (260,-24.7) (300,-30.8)
+      (340,-38.0) (380,-46.7) (430,-59.8) (480,-75.0) (540,-93.4) (620,-113.9)
+      (720,-130.8) (850,-143.2) (1000,-151.2) (1500,-162.0) (2500,-167.7) (4000,-169.2)
+      (7000,-167.7) (10000,-164.8) (20000,-154.0) (40000,-136.6) (70000,-121.3) (100000,-113.1)
+    };
+    \addplot[smooth, very thick, red!75!black] coordinates {
+      (100,-15.3) (140,-23.4) (180,-33.7) (220,-47.3) (260,-64.6) (300,-84.1)
+      (340,-102.2) (380,-116.5) (430,-129.3) (480,-137.8) (540,-144.8) (620,-150.9)
+      (720,-155.7) (850,-159.7) (1000,-162.5) (1500,-166.6) (2500,-168.1) (4000,-166.5)
+      (7000,-160.8) (10000,-154.7) (20000,-137.8) (40000,-119.1) (70000,-107.7) (100000,-102.6)
+    };
+    \addlegendentry{Base ($100\,\mu\mathrm{H}$, $246\,\mu\mathrm{F}$)}
+    \addlegendentry{Sim.\ ($150\,\mu\mathrm{H}$, $470\,\mu\mathrm{F}$)}
+
+  % (c) phase of Z_out
+  \nextgroupplot[
+    xlabel={Frequency $f$ (Hz)},
+    ylabel={Phase (deg)},
+    ymin=-100, ymax=35,
+    ytick={30, 0, -45, -90}
+  ]
+    \draw[dotted, semithick, black!40] (axis cs:1e2, 0) -- (axis cs:1e5, 0);
+
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (100,9.9) (140,12.8) (180,14.7) (220,15.6) (260,15.1) (300,13.1)
+      (340,9.5) (380,3.9) (430,-5.8) (480,-18.0) (540,-33.5) (620,-50.6)
+      (720,-64.2) (850,-73.3) (1000,-78.5) (1500,-83.8) (2500,-84.8) (4000,-83.7)
+      (7000,-80.2) (10000,-76.6) (20000,-64.9) (40000,-47.1) (70000,-31.6) (100000,-23.3)
+    };
+    \addplot[smooth, very thick, red!75!black] coordinates {
+      (100,10.3) (140,10.6) (180,7.2) (220,-0.7) (260,-13.2) (300,-28.8)
+      (340,-43.6) (380,-55.2) (430,-65.1) (480,-71.3) (540,-75.9) (620,-79.5)
+      (720,-81.9) (850,-83.4) (1000,-84.2) (1500,-84.5) (2500,-82.8) (4000,-79.4)
+      (7000,-72.5) (10000,-65.9) (20000,-48.4) (40000,-29.4) (70000,-17.8) (100000,-12.7)
+    };
+
+  \end{groupplot}
+\end{tikzpicture}
+  \caption{Open-loop Bode magnitude and phase plots at nominal operating conditions ($D = 0.5$, $V_{in} = 12\,\text{V}$, $R = 10\,\Omega$): left to right, control-to-output $G_{vd}(s)$, audio susceptibility $G_{vg}(s)$, and output impedance $Z_{out}(s)$. Dashed blue: base benchmark ($L = 100\,\mu\text{H}$, $C = 246\,\mu\text{F}$); solid red: simulation model ($L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$). The RHPZ adds phase lag beyond $-180^\circ$ in the left phase plot.}
   \label{fig:ch2_gvd_bode}
-\end{figure}
+\end{sidewaysfigure}

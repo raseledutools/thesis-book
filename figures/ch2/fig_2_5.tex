@@ -1,101 +1,201 @@
+% figures/ch2/fig_2_5.tex
 \begin{figure}[!htbp]
   \centering
-  \begin{tikzpicture}
-    \begin{groupplot}[
-      group style={
-        group size=1 by 4,
-        vertical sep=0.45cm,
-        x descriptions at=edge bottom
-      },
-      width=0.92\textwidth,
-      height=3.0cm,
-      xmin=0, xmax=2.0,
-      xtick={0, 0.5, 1.0, 1.5, 2.0},
-      xticklabels={$0$, $DT_s$, $T_s$, $(1+D)T_s$, $2T_s$},
-      grid=major,
-      grid style={dashed, gray!30},
-      tick label style={font=\scriptsize},
-      label style={font=\footnotesize},
-      axis lines=left,
-      clip=false
-    ]
-      % 1. Inductor Voltage v_L(t)
-      \nextgroupplot[
-        ymin=-16, ymax=19,
-        ytick={-12, 0, 12},
-        yticklabels={$-|V_{out}|$, $0$, $+V_{in}$},
-        ylabel={$v_L(t)$}
-      ]
-      \addplot[draw=none, fill=blue!12] coordinates {(0,0) (0,12) (0.5,12) (0.5,0)} \closedcycle;
-      \addplot[draw=none, fill=orange!15] coordinates {(0.5,0) (0.5,-12) (1.0,-12) (1.0,0)} \closedcycle;
-      \addplot[blue!75!black, line width=1.1pt, const plot] coordinates {
-        (0,12) (0.5,-12) (1.0,12) (1.5,-12) (2.0,-12)
-      };
-      \draw[dashed, gray!70] (axis cs:0,0) -- (axis cs:2.0,0);
-      \draw[dashed, gray!60] (axis cs:0.5,-16) -- (axis cs:0.5,19);
-      \draw[dashed, gray!60] (axis cs:1.0,-16) -- (axis cs:1.0,19);
-      \draw[dashed, gray!60] (axis cs:1.5,-16) -- (axis cs:1.5,19);
-      \node[font=\scriptsize, blue!70!black] at (axis cs:0.25,6.0) {$A^+ = V_{in}DT_s$};
-      \node[font=\scriptsize, orange!70!black] at (axis cs:0.75,-6.0) {$A^- = |V_{out}|D'T_s$};
-      \node[font=\scriptsize\bfseries, blue!70!black] at (axis cs:1.25,16.2) {$S_m$ ON};
-      \node[font=\scriptsize\bfseries, teal!70!black] at (axis cs:1.75,16.2) {$S_m$ OFF};
+  \definecolor{vblue}{RGB}{15, 35, 195}
+  \definecolor{vbluefill}{RGB}{218, 224, 252}
+  \definecolor{vorangefill}{RGB}{254, 236, 214}
+  \definecolor{vorange}{RGB}{185, 95, 10}
+  \definecolor{iteal}{RGB}{0, 85, 80}
+  \definecolor{itealfill}{RGB}{224, 238, 236}
+  \definecolor{dred}{RGB}{175, 15, 15}
+  \definecolor{cpurple}{RGB}{95, 25, 110}
+  \definecolor{cpurplefill}{RGB}{226, 226, 252}
+  \definecolor{gridgray}{RGB}{185, 185, 185}
+  \adjustbox{max width=\textwidth}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    every node/.style={font=\small},
+    axis/.style={->, line width=0.75pt, color=black!85},
+    dashedgrid/.style={dashed, color=gridgray, line width=0.6pt}
+]
 
-      % 2. Inductor Current i_L(t) (spread ripple visually for crisp tick separation)
-      \nextgroupplot[
-        ymin=0, ymax=3.8,
-        ytick={0, 1.7, 2.4, 3.1},
-        yticklabels={$0$, $I_{L,\min}$, $I_L$, $I_{L,\max}$},
-        ylabel={$i_L(t)$}
-      ]
-      \addplot[teal!70!black, line width=1.15pt] coordinates {
-        (0,1.7) (0.5,3.1) (1.0,1.7) (1.5,3.1) (2.0,1.7)
-      };
-      \draw[dashed, gray!75] (axis cs:0,2.4) -- (axis cs:2.0,2.4);
-      \draw[dashed, gray!60] (axis cs:0.5,0) -- (axis cs:0.5,3.8);
-      \draw[dashed, gray!60] (axis cs:1.0,0) -- (axis cs:1.0,3.8);
-      \draw[dashed, gray!60] (axis cs:1.5,0) -- (axis cs:1.5,3.8);
-      \draw[<->, red!75!black, line width=0.75pt] (axis cs:0.54,1.7) -- (axis cs:0.54,3.1)
-        node[midway, right, font=\scriptsize, red!75!black] {$\Delta i_L$};
-      \node[font=\scriptsize, teal!70!black] at (axis cs:1.25,0.75) {CCM: $i_L(t) > 0\;\forall\,t$};
+% X-coordinates for time instants:
+% 0 -> 0
+% DT_s -> 3.0
+% T_s -> 6.0
+% (1+D)T_s -> 9.0
+% 2T_s -> 12.0
+% Axis end -> 12.6
 
-      % 3. Diode Current i_D(t)
-      \nextgroupplot[
-        ymin=0, ymax=3.6,
-        ytick={0, 2.4},
-        yticklabels={$0$, $I_L$},
-        ylabel={$i_D(t)$}
-      ]
-      \addplot[draw=none, fill=teal!12] coordinates {(0.5,0) (0.5,3.1) (1.0,1.7) (1.0,0)} \closedcycle;
-      \addplot[draw=none, fill=teal!12] coordinates {(1.5,0) (1.5,3.1) (2.0,1.7) (2.0,0)} \closedcycle;
-      \addplot[red!75!black, line width=1.1pt] coordinates {
-        (0,0) (0.5,0) (0.5,3.1) (1.0,1.7) (1.0,0) (1.5,0) (1.5,3.1) (2.0,1.7) (2.0,0)
-      };
-      \draw[dashed, gray!60] (axis cs:0.5,0) -- (axis cs:0.5,3.6);
-      \draw[dashed, gray!60] (axis cs:1.0,0) -- (axis cs:1.0,3.6);
-      \draw[dashed, gray!60] (axis cs:1.5,0) -- (axis cs:1.5,3.6);
-      \node[font=\scriptsize, red!75!black] at (axis cs:0.75,1.05) {$D_{sw}$ conducts};
+% =========================================================================
+% PANEL 1: v_L(t)
+% =========================================================================
+\begin{scope}[yshift=9.6cm]
+    % Y-axis label
+    \node[rotate=90, font=\normalsize] at (-1.55, 0.85) {$v_L(t)$};
+    
+    % Y-ticks labels
+    \node[left=4pt, font=\footnotesize] at (0, 1.45) {$+V_{in}$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.85) {$0$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.25) {$-|V_{out}|$};
 
-      % 4. Output Capacitor Current i_C(t)
-      \nextgroupplot[
-        ymin=-1.8, ymax=2.2,
-        ytick={-1.2, 0, 1.2},
-        yticklabels={$-I_{out}$, $0$, $+I_{out}$},
-        ylabel={$i_C(t)$},
-        xlabel={Time $t$ (Switching Period $T_s = 5\,\mu\text{s}$ at $f_s = 200\,\text{kHz}$)}
-      ]
-      \addplot[draw=none, fill=blue!10] coordinates {(0,0) (0,-1.2) (0.5,-1.2) (0.5,0)} \closedcycle;
-      \addplot[draw=none, fill=teal!12] coordinates {(0.5,0) (0.5,1.7) (1.0,0.7) (1.0,0)} \closedcycle;
-      \addplot[violet!75!black, line width=1.1pt] coordinates {
-        (0,-1.2) (0.5,-1.2) (0.5,1.7) (1.0,0.7) (1.0,-1.2) (1.5,-1.2) (1.5,1.7) (2.0,0.7)
-      };
-      \draw[dashed, gray!75] (axis cs:0,0) -- (axis cs:2.0,0);
-      \draw[dashed, gray!60] (axis cs:0.5,-1.8) -- (axis cs:0.5,2.2);
-      \draw[dashed, gray!60] (axis cs:1.0,-1.8) -- (axis cs:1.0,2.2);
-      \draw[dashed, gray!60] (axis cs:1.5,-1.8) -- (axis cs:1.5,2.2);
-      \node[font=\scriptsize, violet!75!black] at (axis cs:0.25,-0.6) {$Q^-$};
-      \node[font=\scriptsize, teal!75!black] at (axis cs:0.75,0.55) {$Q^+$};
-    \end{groupplot}
-  \end{tikzpicture}
+    % Shaded areas
+    \fill[vbluefill] (0, 0.85) rectangle (3.0, 1.45);
+    \fill[vorangefill] (3.0, 0.85) rectangle (6.0, 0.25);
+
+    % Area formulas
+    \node[color=vblue, font=\footnotesize] at (1.5, 1.15) {$A^+ = V_{in} D T_s$};
+    \node[color=vorange, font=\footnotesize] at (4.5, 0.55) {$A^- = |V_{out}| D' T_s$};
+
+    % Switch state headers
+    \node[color=vblue, font=\bfseries\footnotesize] at (7.5, 1.72) {$S_m$ ON};
+    \node[color=iteal, font=\bfseries\footnotesize] at (10.5, 1.72) {$S_m$ OFF};
+
+    % Horizontal zero line
+    \draw[dashedgrid] (0, 0.85) -- (12.0, 0.85);
+
+    % Vertical dashed lines through panel
+    \foreach \x in {3.0, 6.0, 9.0, 12.0} {
+        \draw[dashedgrid] (\x, 0.05) -- (\x, 1.65);
+    }
+
+    % Axes
+    \draw[axis] (0, 0.05) -- (0, 1.75);
+    \draw[axis] (0, 0.05) -- (12.4, 0.05);
+
+    % Waveform
+    \draw[color=vblue, line width=1.3pt]
+        (0, 1.45) -- (3.0, 1.45) -- (3.0, 0.25) -- (6.0, 0.25)
+        -- (6.0, 1.45) -- (9.0, 1.45) -- (9.0, 0.25) -- (12.0, 0.25);
+\end{scope}
+
+% =========================================================================
+% PANEL 2: i_L(t)
+% =========================================================================
+\begin{scope}[yshift=6.4cm]
+    % Y-axis label
+    \node[rotate=90, font=\normalsize] at (-1.55, 0.90) {$i_L(t)$};
+    
+    % Y-ticks labels (spaced carefully so they never overlap)
+    \node[left=4pt, font=\footnotesize] at (0, 1.55) {$I_{L,\max}$};
+    \node[left=4pt, font=\footnotesize] at (0, 1.25) {$I_L$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.95) {$I_{L,\min}$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.05) {$0$};
+
+    % Horizontal reference lines
+    \draw[dashedgrid] (0, 1.55) -- (12.0, 1.55);
+    \draw[dashedgrid] (0, 1.25) -- (12.0, 1.25);
+    \draw[dashedgrid] (0, 0.95) -- (12.0, 0.95);
+
+    % Vertical dashed lines
+    \foreach \x in {3.0, 6.0, 9.0, 12.0} {
+        \draw[dashedgrid] (\x, 0.05) -- (\x, 1.75);
+    }
+
+    % Axes
+    \draw[axis] (0, 0.05) -- (0, 1.85);
+    \draw[axis] (0, 0.05) -- (12.4, 0.05);
+
+    % Waveform
+    \draw[color=iteal, line width=1.3pt]
+        (0, 0.95) -- (3.0, 1.55) -- (6.0, 0.95) -- (9.0, 1.55) -- (12.0, 0.95);
+
+    % Delta i_L indicator
+    \draw[<->, color=dred, line width=0.9pt] (3.25, 0.95) -- (3.25, 1.55);
+    \node[right=3pt, color=dred, font=\footnotesize] at (3.25, 1.25) {$\Delta i_L$};
+
+    % CCM label
+    \node[color=iteal, font=\footnotesize] at (7.5, 0.42) {CCM: $i_L(t) > 0\ \forall t$};
+\end{scope}
+
+% =========================================================================
+% PANEL 3: i_D(t)
+% =========================================================================
+\begin{scope}[yshift=3.2cm]
+    % Y-axis label
+    \node[rotate=90, font=\normalsize] at (-1.55, 0.90) {$i_D(t)$};
+    
+    % Y-ticks labels
+    \node[left=4pt, font=\footnotesize] at (0, 1.25) {$I_L$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.05) {$0$};
+
+    % Horizontal reference line
+    \draw[dashedgrid] (0, 1.25) -- (12.0, 1.25);
+
+    % Shaded conduction areas
+    \fill[itealfill] (3.0, 0.05) -- (3.0, 1.55) -- (6.0, 0.95) -- (6.0, 0.05) -- cycle;
+    \fill[itealfill] (9.0, 0.05) -- (9.0, 1.55) -- (12.0, 0.95) -- (12.0, 0.05) -- cycle;
+
+    % Conduction label
+    \node[color=dred, font=\footnotesize] at (4.5, 0.55) {$D_{sw}$ conducts};
+
+    % Vertical dashed lines
+    \foreach \x in {3.0, 6.0, 9.0, 12.0} {
+        \draw[dashedgrid] (\x, 0.05) -- (\x, 1.75);
+    }
+
+    % Axes
+    \draw[axis] (0, 0.05) -- (0, 1.85);
+    \draw[axis] (0, 0.05) -- (12.4, 0.05);
+
+    % Waveform
+    \draw[color=dred, line width=1.3pt]
+        (0, 0.05) -- (3.0, 0.05) -- (3.0, 1.55) -- (6.0, 0.95) -- (6.0, 0.05)
+        -- (9.0, 0.05) -- (9.0, 1.55) -- (12.0, 0.95) -- (12.0, 0.05);
+\end{scope}
+
+% =========================================================================
+% PANEL 4: i_C(t)
+% =========================================================================
+\begin{scope}[yshift=0cm]
+    % Y-axis label
+    \node[rotate=90, font=\normalsize] at (-1.55, 0.90) {$i_C(t)$};
+    
+    % Y-ticks labels
+    \node[left=4pt, font=\footnotesize] at (0, 1.35) {$+I_{out}$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.85) {$0$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.35) {$-I_{out}$};
+
+    % Shaded charge areas (Q- and Q+)
+    \fill[cpurplefill] (0, 0.35) rectangle (3.0, 0.85);
+    \fill[itealfill] (3.0, 0.85) -- (3.0, 1.65) -- (6.0, 1.15) -- (6.0, 0.85) -- cycle;
+
+    % Charge labels
+    \node[color=cpurple, font=\footnotesize] at (1.5, 0.60) {$Q^-$};
+    \node[color=iteal, font=\footnotesize] at (4.5, 1.10) {$Q^+$};
+
+    % Horizontal reference lines
+    \draw[dashedgrid] (0, 1.35) -- (12.0, 1.35);
+    \draw[dashedgrid] (0, 0.85) -- (12.0, 0.85);
+    \draw[dashedgrid] (0, 0.35) -- (12.0, 0.35);
+
+    % Vertical dashed lines
+    \foreach \x in {3.0, 6.0, 9.0, 12.0} {
+        \draw[dashedgrid] (\x, 0.05) -- (\x, 1.75);
+    }
+
+    % Axes
+    \draw[axis] (0, 0.05) -- (0, 1.85);
+    \draw[axis] (0, 0.05) -- (12.4, 0.05);
+
+    % Waveform
+    \draw[color=cpurple, line width=1.3pt]
+        (0, 0.35) -- (3.0, 0.35) -- (3.0, 1.65) -- (6.0, 1.15) -- (6.0, 0.35)
+        -- (9.0, 0.35) -- (9.0, 1.65) -- (12.0, 1.15) -- (12.0, 0.35);
+
+    % X-axis time labels
+    \node[below=5pt, font=\footnotesize] at (0, 0.05) {$0$};
+    \node[below=5pt, font=\footnotesize] at (3.0, 0.05) {$DT_s$};
+    \node[below=5pt, font=\footnotesize] at (6.0, 0.05) {$T_s$};
+    \node[below=5pt, font=\footnotesize] at (9.0, 0.05) {$(1+D)T_s$};
+    \node[below=5pt, font=\footnotesize] at (12.0, 0.05) {$2T_s$};
+
+    % Bottom Time Title
+    \node[font=\small] at (6.0, -0.75) {Time $t$ (Switching Period $T_s = 5\ \mu\text{s}$ at $f_s = 200\ \text{kHz}$)};
+\end{scope}
+
+\end{tikzpicture}%
+  }
   \caption{Steady-state CCM waveforms of inductor voltage ($v_L$), inductor current ($i_L$), diode current ($i_D$), and output capacitor current ($i_C$) over two switching periods at nominal operating point ($D = 0.5$).}
   \label{fig:ch2_ccm_waveforms}
 \end{figure}
