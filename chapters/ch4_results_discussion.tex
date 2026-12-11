@@ -70,7 +70,7 @@ Figure~\ref{fig:ch4_classical_simulink} shows the baseline Simulink model of the
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-1-classical-bbc-simulink.png}
+    \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figures/ch4/fig-4-1-simulink-classical-bbc.png}
     \caption{MATLAB/Simulink model of the classical inverting DC-DC buck-boost converter with Type-III voltage-mode control and fixed-amplitude sawtooth carrier.}
     \label{fig:ch4_classical_simulink}
 \end{figure}
@@ -80,7 +80,7 @@ Figure~\ref{fig:ch4_single_ashc_simulink} presents the Simulink implementation o
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-2-single-ashc-simulink.jpg}
+    \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figures/ch4/fig-4-2-simulink-single-ashc.png}
     \caption{MATLAB/Simulink model of the existing Single ASHC buck-boost converter incorporating input-voltage-dependent sawtooth height modulation.}
     \label{fig:ch4_single_ashc_simulink}
 \end{figure}
@@ -90,7 +90,7 @@ Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MAT
 
 \begin{sidewaysfigure}[htbp]
     \centering
-    \includegraphics[width=\textheight,height=0.85\textwidth,keepaspectratio]{figures/ch4/fig-4-3-dual-ashc-simulink.pdf}
+    \includegraphics[width=\textheight,height=0.85\textwidth,keepaspectratio]{figures/ch4/fig-4-3-simulink-dual-ashc.png}
     \caption{Complete closed-loop MATLAB/Simulink model of the proposed Dual ASHC-controlled DC-DC buck-boost converter with simultaneous $V_{in}$ and $I_{out}$ sensing channels.}
     \label{fig:ch4_dual_ashc_simulink}
 \end{sidewaysfigure}
@@ -100,7 +100,7 @@ Figure~\ref{fig:ch4_ashc_subsystem} details the internal Simscape Electrical cir
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-4-ashc-npg-subsystem.jpg}
+    \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-4-narrow-puls-generator.png}
     \caption{Simscape Electrical subsystem schematic of the Variable Sawtooth Height Generator and $200\,\text{kHz}$ Narrow Pulse Generator (NPG).}
     \label{fig:ch4_ashc_subsystem}
 \end{figure}
@@ -110,7 +110,12 @@ Before conducting time-domain transient tests, the closed-loop small-signal stab
 
 Figure~\ref{fig:ch4_bode_uncomp_vs_comp} compares the open-loop Bode magnitude and phase responses of the uncompensated buck-boost power stage $G_{vd}(s)$ against the Type-III compensated loop gain $T_1(s)$ at the nominal operating point ($V_{in} = 12\,\text{V}$, $V_{out} = -12\,\text{V}$, $D = 0.5$). The uncompensated plant exhibits a sharp resonant peak at the LC corner frequency followed by a $-180^\circ$ phase drop and an additional $-90^\circ$ phase lag due to the RHPZ. Incorporating the Type-III compensator introduces an integrator pole at the origin for high DC gain and two lead zeros around the resonant frequency to lift the phase well above $-180^\circ$ at the crossover frequency.
 
-\figplaceholder{fig-4-5-bode-uncomp-vs-comp.png}{Bode magnitude and phase plots comparing the uncompensated control-to-output transfer function $G_{vd}(s)$ and the Type-III compensated open-loop gain $T_1(s)$ at nominal operating conditions ($D = 0.5$).}{fig:ch4_bode_uncomp_vs_comp}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-5-bode-uncomp-vs-comp.png}
+    \caption{Bode magnitude and phase plots comparing the uncompensated control-to-output transfer function $G_{vd}(s)$ and the Type-III compensated open-loop gain $T_1(s)$ at nominal operating conditions ($D = 0.5$).}
+    \label{fig:ch4_bode_uncomp_vs_comp}
+\end{figure}
 
 To confirm multi-mode stability under the proposed Dual ASHC modulation law, Figure~\ref{fig:ch4_bode_multimode} plots the compensated open-loop Bode responses across three representative operating regimes:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.3em]
