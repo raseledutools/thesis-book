@@ -71,7 +71,7 @@ Figure~\ref{fig:ch4_classical_simulink} shows the baseline Simulink model of the
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figures/ch4/fig-4-1-simulink-classical-bbc.png}
-    \caption{MATLAB/Simulink model of the classical inverting DC-DC buck-boost converter with Type-III voltage-mode control and fixed-amplitude sawtooth carrier.}
+    \caption{MATLAB/Simulink model of the classical Type-III buck-boost converter.}
     \label{fig:ch4_classical_simulink}
 \end{figure}
 
@@ -81,7 +81,7 @@ Figure~\ref{fig:ch4_single_ashc_simulink} presents the Simulink implementation o
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figures/ch4/fig-4-2-simulink-single-ashc.png}
-    \caption{MATLAB/Simulink model of the existing Single ASHC buck-boost converter incorporating input-voltage-dependent sawtooth height modulation.}
+    \caption{MATLAB/Simulink model of the existing Single ASHC buck-boost converter.}
     \label{fig:ch4_single_ashc_simulink}
 \end{figure}
 
@@ -91,7 +91,7 @@ Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MAT
 \begin{sidewaysfigure}[htbp]
     \centering
     \includegraphics[width=\textheight,height=0.85\textwidth,keepaspectratio]{figures/ch4/fig-4-3-simulink-dual-ashc.png}
-    \caption{Complete closed-loop MATLAB/Simulink model of the proposed Dual ASHC-controlled DC-DC buck-boost converter with simultaneous $V_{in}$ and $I_{out}$ sensing channels.}
+    \caption{Closed-loop MATLAB/Simulink model of the proposed Dual ASHC converter.}
     \label{fig:ch4_dual_ashc_simulink}
 \end{sidewaysfigure}
 
@@ -101,7 +101,7 @@ Figure~\ref{fig:ch4_ashc_subsystem} details the internal Simscape Electrical cir
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-4-narrow-puls-generator.png}
-    \caption{Simscape Electrical subsystem schematic of the Variable Sawtooth Height Generator and $200\,\text{kHz}$ Narrow Pulse Generator (NPG).}
+    \caption{Simscape subsystem of the variable sawtooth generator and $200\,\text{kHz}$ NPG.}
     \label{fig:ch4_ashc_subsystem}
 \end{figure}
 
@@ -113,7 +113,7 @@ Figure~\ref{fig:ch4_bode_uncomp_vs_comp} compares the open-loop Bode magnitude a
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-5-bode-uncomp-vs-comp.png}
-    \caption{Bode magnitude and phase plots comparing the uncompensated control-to-output transfer function $G_{vd}(s)$ and the Type-III compensated open-loop gain $T_1(s)$ at nominal operating conditions ($D = 0.5$).}
+    \caption{Uncompensated ($G_{vd}$) versus Type-III compensated ($T_1$) Bode plots at nominal load.}
     \label{fig:ch4_bode_uncomp_vs_comp}
 \end{figure}
 
@@ -127,7 +127,7 @@ To confirm multi-mode stability under the proposed Dual ASHC modulation law, Fig
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-6-bode-multimode-dual-ashc.png}
-    \caption{Compensated open-loop Bode magnitude and phase plots of the proposed Dual ASHC buck-boost converter across Buck ($D = 0.49$), Nominal ($D = 0.52$), and Boost ($D = 0.57$) operating modes, evaluated at the simulated carrier peaks $V_p = 3.08$, $8.49$, and $13.90\,\text{V}$.}
+    \caption{Multi-mode compensated open-loop Bode plots of Dual ASHC across Buck, Nominal, and Boost.}
     \label{fig:ch4_bode_multimode}
 \end{figure}
 
@@ -159,7 +159,7 @@ Prior to analyzing closed-loop output voltage transients, the cycle-by-cycle ope
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-7-vpeak-simulated-npg-zoom.png}
-    \caption{Adaptive sawtooth verification of the proposed Dual ASHC: (a) simulated $V_{peak}$ versus $V_{in}$ for $I_{out} = 0.72\,\text{A}$, $1.2\,\text{A}$, and $1.68\,\text{A}$, overlaid on the analytical lines of Figure~\ref{fig:ch3_transfer_char}; (b) zoomed NPG reset pulses ($V_{pulse}$) and adaptive sawtooth carrier ($V_{saw1}$) around $t = 20\,\text{ms}$, confirming instantaneous peak height reduction upon a $10\,\text{V} \to 14\,\text{V}$ input step.}
+    \caption{Simulated Dual ASHC $V_{peak}$ characteristic and zoomed $200\,\text{kHz}$ NPG/sawtooth transition.}
     \label{fig:ch4_sawtooth_zoom}
 \end{figure}
 
@@ -173,7 +173,7 @@ Before examining the dynamic response, the steady-state switching behavior of th
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-8-steadystate-3modes.png}
-    \caption{Simulated zoomed steady-state waveforms of inductor current ($i_L$), $200\,\text{kHz}$ PWM gate signal ($V_{PWM}$), and regulated output voltage ($V_{out} = -12\text{ V}$) for the proposed Dual ASHC converter across three operating modes at $R = 10\,\Omega$: (a) Buck mode ($V_{in} = 14\text{ V}$), (b) Nominal mode ($V_{in} = 12\text{ V}$), and (c) Boost mode ($V_{in} = 10\text{ V}$).}
+    \caption{Zoomed steady-state CCM waveforms ($i_L$, $V_{PWM}$, $V_{out}$) across three operating modes.}
     \label{fig:steadystate_3modes}
 \end{figure}
 
@@ -184,7 +184,7 @@ To observe the coordinated interaction among the input supply, PWM gate drive, a
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-9-four-channel-scope.png}
-    \caption{Four-channel closed-loop simulation waveforms over $40\,\text{ms}$ showing (from top to bottom): input voltage step ($10 \to 14\,\text{V}$ at $20\,\text{ms}$), $200\,\text{kHz}$ PWM gate drive pulses, adaptive sawtooth carrier envelope, and regulated output voltage $V_{out} = -12\,\text{V}$. An initial start-up undershoot (about $-17\,\text{V}$) occurs before regulation is reached; at the $t = 20\,\text{ms}$ line step the initial dip is $0.11\,\text{V}$ and the full-window maximum deviation is $0.24\,\text{V}$.}
+    \caption{Four-channel closed-loop simulation response of Dual ASHC under a $10 \to 14\,\text{V}$ step.}
     \label{fig:ch4_four_channel_scope}
 \end{figure}
 
@@ -193,7 +193,7 @@ As illustrated in Figure~\ref{fig:ch4_four_channel_scope}, the four synchronized
     \item \textbf{Channel 1 (Input Voltage $V_{in}$):} Remains steady at $10\,\text{V}$ (boost mode, $D > 0.5$) during the initial $20\,\text{ms}$ interval and transitions abruptly to $14\,\text{V}$ (buck mode, $D < 0.5$) at $t = 20\,\text{ms}$.
     \item \textbf{Channel 2 (PWM Gate Signal):} Maintains a constant $200\,\text{kHz}$ switching frequency throughout startup, steady state, and the transient transition, confirming that Dual ASHC operates strictly at fixed frequency.
     \item \textbf{Channel 3 (Adaptive Sawtooth Carrier $V_{saw1}$):} Exhibits an immediate drop in peak amplitude at $t = 20\,\text{ms}$ directly proportional to the step increase in $V_{in}$, narrowing the duty cycle within the same switching cycle.
-    \item \textbf{Channel 4 (Regulated Output Voltage $V_{out}$):} Converges smoothly to the target $-12\,\text{V}$ reference and suppresses the line-step excursion rapidly without sustained low-frequency oscillations.
+    \item \textbf{Channel 4 (Regulated Output Voltage $V_{out}$):} Converges smoothly to the target $-12\,\text{V}$ reference after an initial start-up undershoot of about $-17\,\text{V}$, and suppresses the line-step excursion rapidly without sustained low-frequency oscillations.
 \end{itemize}
 
 \section{Line Transient Response Analysis (Audio Susceptibility)}
@@ -202,7 +202,7 @@ To benchmark line disturbance rejection directly against the baseline literature
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-10-line-step-response.png}
-    \caption{Comparative output voltage transient responses of Classical BBC, Single ASHC, and Proposed Dual ASHC at $t = 20\,\text{ms}$ and $R = 10\,\Omega$ for an incremental line step-up ($10\,\text{V} \to 14\,\text{V}$).}
+    \caption{Comparative line step-up ($10 \to 14\,\text{V}$) transient response at $R = 10\,\Omega$.}
     \label{fig:ch4_line_step}
 \end{figure}
 
@@ -218,7 +218,7 @@ Figure~\ref{fig:ch4_load_step} compares the closed-loop output voltage trajector
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-11-load-step-response.png}
-    \caption{Comparative output voltage transient responses of Classical BBC, Single ASHC, and Proposed Dual ASHC at nominal input voltage ($V_{in} = 12\,\text{V}$) for a load step-up ($20\,\Omega \to 10\,\Omega$, $0.6\,\text{A} \to 1.2\,\text{A}$).}
+    \caption{Comparative load step-up ($20 \to 10\,\Omega$) transient response at $V_{in} = 12\,\text{V}$.}
     \label{fig:ch4_load_step}
 \end{figure}
 
@@ -230,7 +230,7 @@ To quantify static regulation performance, steady-state output voltages are meas
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-12-line-load-regulation.png}
-    \caption{Line and load regulation comparison bar charts of Classical BBC, Single ASHC, and Proposed Dual ASHC: (a) line regulation across $V_{in} \in [10\,\text{V}, 14\,\text{V}]$ and (b) load regulation across $I_{out} \in [0.6\,\text{A}, 1.2\,\text{A}]$.}
+    \caption{Comparative steady-state line and load regulation bar charts of the three controllers.}
     \label{fig:ch4_regulation_curves}
 \end{figure}
 
