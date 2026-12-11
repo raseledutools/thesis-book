@@ -51,7 +51,7 @@ Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U
     V_x = \frac{R_f}{R_s}\left(\alpha V_{in} - \gamma |I_{out}|\right) = \alpha V_{in} - \gamma |I_{out}|
     \label{eq:ch3_vx}
 \end{equation}
-In the MATLAB/Simulink implementation, $\alpha = 0.70$ (\texttt{Gain3}) is selected for direct line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
+In the MATLAB/Simulink implementation, $\alpha = 1.0$ (\texttt{Gain3}, i.e., direct unity-gain line sensing, so that $V_x \le V_{in,\max} = 14\,\text{V} < V_{DD}$) is used for line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
 
 \section{Variable Sawtooth Height Generator and NPG Design}
 The core variable-amplitude sawtooth generator, shown in Figure~\ref{fig:ch3_ashc_circuit}, employs a high-speed operational amplifier $U_1$ (LT1213) and a PNP transistor $Q_1$ (2N2907) to form a precision voltage-controlled current source, while an NPN transistor $Q_2$ (2N2222) operates as a synchronous reset switch driven by a Narrow Pulse Generator (NPG).
@@ -142,7 +142,7 @@ where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Eq
 \end{itemize}
 
 \section{Type-III Compensator Synthesis via K-Factor Method}
-To guarantee zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method (Figure~\ref{fig:ch3_type3}).
+To guarantee zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[8] (Figure~\ref{fig:ch3_type3}).
 
 \input{figures/ch3/fig_3_7}
 
@@ -171,6 +171,7 @@ Under worst-case boost operation ($V_{in,\min} = 10\,\text{V}$, $|V_{out}| = 12\
         G_c(s) = \frac{2500\,(s + 18{,}840)^2}{s\,(s + 50{,}265)^2} = \frac{2500 s^2 + 9.42 \times 10^7 s + 8.874 \times 10^{11}}{s^3 + 1.0053 \times 10^5 s^2 + 2.526 \times 10^9 s}
         \label{eq:ch3_sim_tf}
     \end{equation}
+    Note that in the Simulink \texttt{Transfer Fcn} block the constant numerator term was entered as $8.8725 \times 10^{10}$, one order of magnitude below the design value $8.874 \times 10^{11}$ of Eq.~\eqref{eq:ch3_sim_tf}. This weakens the integral action of the simulated compensator and is the reason why the regulation figures of Chapter~IV are finite-horizon values.
 \end{enumerate}
 
 Figure~\ref{fig:ch3_arch} shows the complete closed-loop architecture that integrates all the stages described above.
