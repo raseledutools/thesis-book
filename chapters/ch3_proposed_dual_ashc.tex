@@ -195,7 +195,7 @@ Furthermore, to prevent operational amplifier rail saturation ($V_{peak(\max)} \
     0 < \gamma \le \frac{1}{I_{out,\max}} \left( \frac{V_{\text{rail},\max}}{K_{saw}} - V_{DD} + \alpha V_{in,\min} \right)
     \label{eq:ch3_gamma_bound}
 \end{equation}
-Within this analytical stability window, $\gamma = \tbd{TBD}$ is selected through multi-mode Bode verification and time-domain transient optimization.
+Within this analytical stability window, $\gamma = 0.10$ is selected through multi-mode Bode verification and time-domain transient optimization.
 
 \input{figures/ch3/fig_3_9}
 
@@ -231,7 +231,7 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
         Discharge \& Output Resistors ($R_3, R_4$) & $100\,\Omega$, $1\,\text{k}\Omega$ & $100\,\Omega$, $1\,\text{k}\Omega$ \\
         Base Bias Resistors ($R_5, R_6$) & $3.3\,\text{k}\Omega$, $3.3\,\text{k}\Omega$ & $3.3\,\text{k}\Omega$, $3.3\,\text{k}\Omega$ \\
         Ramp Scaling Factor ($\beta$) & Op-Amp LF347N & $1.83$ \\
-        Load-Channel Adaptive Gain ($\gamma$) & N/A (Single ASHC) & \tbd{TBD} \\
+        Load-Channel Adaptive Gain ($\gamma$) & N/A (Single ASHC) & $0.10$ \\
         \bottomrule
     \end{tabular}
 \end{table}
