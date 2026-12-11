@@ -69,12 +69,22 @@ To systematically isolate the performance contribution of each control enhanceme
 \subsection{Classical Inverting Buck-Boost Converter Model}
 Figure~\ref{fig:ch4_classical_simulink} shows the baseline Simulink model of the classical inverting buck-boost converter regulated by a linear Type-III compensator. The output voltage $V_{out}$ is inverted and scaled by the feedback divider gain ($H = 0.2083$), compared against the reference voltage ($V_{ref} = 2.5\,\text{V}$), and processed by the continuous-time Type-III transfer function $G_c(s)$. The resulting control signal $E_{sign}$ is compared against a constant-amplitude $200\,\text{kHz}$ sawtooth carrier to generate the MOSFET gate drive signal.
 
-\figplaceholder{fig-4-1-simulink-classical.png}{MATLAB/Simulink model of the classical inverting DC-DC buck-boost converter with Type-III voltage-mode control and fixed-amplitude sawtooth carrier.}{fig:ch4_classical_simulink}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-1-classical-bbc-simulink.png}
+    \caption{MATLAB/Simulink model of the classical inverting DC-DC buck-boost converter with Type-III voltage-mode control and fixed-amplitude sawtooth carrier.}
+    \label{fig:ch4_classical_simulink}
+\end{figure}
 
 \subsection{Single ASHC Buck-Boost Converter Model}
 Figure~\ref{fig:ch4_single_ashc_simulink} presents the Simulink implementation of the existing Single ASHC benchmark. In this configuration, the fixed ramp generator is replaced by a variable sawtooth height generator whose charging current is controlled solely by the instantaneous input voltage $V_{in}$, while the load-sensing channel remains disconnected ($\gamma = 0$).
 
-\figplaceholder{fig-4-2-simulink-single-ashc.png}{MATLAB/Simulink model of the existing Single ASHC buck-boost converter incorporating input-voltage-dependent sawtooth height modulation.}{fig:ch4_single_ashc_simulink}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figures/ch4/fig-4-2-single-ashc-simulink.jpg}
+    \caption{MATLAB/Simulink model of the existing Single ASHC buck-boost converter incorporating input-voltage-dependent sawtooth height modulation.}
+    \label{fig:ch4_single_ashc_simulink}
+\end{figure}
 
 \subsection{Proposed Dual ASHC Buck-Boost Converter Model}
 Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MATLAB/Simulink implementation of the proposed Dual ASHC buck-boost converter. An output current sensor measures $|I_{out}|$ in real time and scales it via the adaptive load gain block $\gamma$ (\texttt{Gain4}). The conditioned difference signal $V_x = \alpha V_{in} - \gamma |I_{out}|$ drives the variable sawtooth generator, enabling simultaneous feedforward compensation for both line and load transients.

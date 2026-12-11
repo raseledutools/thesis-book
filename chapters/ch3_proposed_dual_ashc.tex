@@ -100,7 +100,10 @@ Figure~\ref{fig:ch3_transfer_char} plots the resulting analytical transfer chara
 \section{Dual-Channel Modulation Law and Small-Signal Model}
 Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling factor $\beta$ (neglecting the small constant $v_{CE(\text{sat})}$ pedestal for AC perturbation analysis) yields the closed-form dual-variable sawtooth peak amplitude function:
 \begin{equation}
-    V_{peak}(V_{in}, I_{out}) = \frac{\beta\, t_{charge}}{R_2 C_{11}} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right) = K_{saw} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right)
+\begin{split}
+    V_{peak}(V_{in}, I_{out}) &= \frac{\beta\, t_{charge}}{R_2 C_{11}} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right) \\
+    &= K_{saw} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right)
+\end{split}
     \label{eq:ch3_vpeak_dual}
 \end{equation}
 where $K_{saw} = \frac{\beta\, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity coefficient. For $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, and $\beta = 1.83$, using the nominal full-period approximation $t_{charge} \approx T_s = 5\,\mu\text{s}$ ($5 R_4 C_{11}$) yields $K_{saw} = 3.05\,\text{V/V}$ (whereas accounting explicitly for the $0.6\,\mu\text{s}$ reset pulse gives $t_{charge} = 4.4\,\mu\text{s}$ and $K_{saw} = 2.68\,\text{V/V}$).
@@ -132,12 +135,15 @@ Accounting for the inverting error-amplifier polarity ($\tilde{e}_{sign} = -G_c(
 
 Substituting~\eqref{eq:ch3_d_tilde} into the open-loop converter output equation $\tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)$ yields the closed-loop transfer matrix depicted in Figure~\ref{fig:ch3_ss_block}:
 \begin{equation}
-    \tilde{v}_{out}(s) = \frac{T_1(s)}{1 + T_1(s)} \frac{\tilde{v}_{ref}(s)}{H(s)} + \underbrace{\frac{G_{vg}(s) - K_{ff,v} G_{vd}(s)}{1 + T_1(s)}}_{G_{vg,\text{cl}}(s)} \tilde{v}_{in}(s) - \underbrace{\frac{Z_{out}(s) - K_{ff,i} G_{vd}(s)}{1 + T_1(s)}}_{Z_{out,\text{cl}}(s)} \tilde{i}_{out}(s)
+\begin{split}
+    \tilde{v}_{out}(s) = {}& \frac{T_1(s)}{1 + T_1(s)} \frac{\tilde{v}_{ref}(s)}{H(s)} + \underbrace{\frac{G_{vg}(s) - K_{ff,v} G_{vd}(s)}{1 + T_1(s)}}_{G_{vg,\text{cl}}(s)} \tilde{v}_{in}(s) \\
+    &- \underbrace{\frac{Z_{out}(s) - K_{ff,i} G_{vd}(s)}{1 + T_1(s)}}_{Z_{out,\text{cl}}(s)} \tilde{i}_{out}(s)
+\end{split}
     \label{eq:ch3_cl_tf}
 \end{equation}
 where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Equation~\eqref{eq:ch3_cl_tf} provides the rigorous analytical proof of why Dual ASHC outperforms Single ASHC:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.35em]
-    \item \textbf{Line Disturbance Cancellation ($G_{vg,\text{cl}}(0) \to 0$):} Selecting $K_{ff,v} \approx G_{vg}(0)/G_{vd}(0) = D_0(1-D_0)/V_{in0}$ nulls steady-state audio susceptibility, suppressing input voltage step transients.
+    \item \textbf{Line Disturbance Cancellation ($G_{vg,\text{cl}}(0) \to 0$):} Selecting $K_{ff,v} \approx G_{vg}(0)/G_{vd}(0)$, i.e.\ $K_{ff,v} = D_0(1-D_0)/V_{in0}$, nulls steady-state audio susceptibility, suppressing input voltage step transients.
     \item \textbf{Load Disturbance Cancellation ($Z_{out,\text{cl}}(0) \to 0$):} In Single ASHC ($\gamma = 0$), $K_{ff,i} = 0$, leaving the closed-loop output impedance purely equal to $Z_{out}(s)/(1+T_1(s))$. By introducing $\gamma > 0$, selecting $K_{ff,i} \approx Z_{out}(0)/G_{vd}(0)$ cancels the DC and low-frequency output impedance drop caused by parasitic resistances ($r_L, r_m, r_D$), accelerating load step recovery without increasing Type-III integrator gain.
 \end{itemize}
 

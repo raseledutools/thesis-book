@@ -221,7 +221,10 @@ Equation~\eqref{eq:ch2_Gvg} indicates that any input voltage disturbance $\tilde
 \subsection{Open-Loop Output Impedance \texorpdfstring{$Z_{out}(s)$}{Zout(s)}}
 Setting $\tilde{d}(s) = 0$ and $\tilde{v}_{in}(s) = 0$ yields the open-loop output impedance transfer function:
 \begin{equation}
-    Z_{out}(s) = -\left.\frac{\tilde{v}_{out}(s)}{\tilde{i}_{out}(s)}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0} = Z_{out0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 + \dfrac{s L}{r_{\text{eq}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad Z_{out0} \approx \frac{r_{\text{eq}}}{(1-D)^2}
+\begin{split}
+    Z_{out}(s) &= -\left.\frac{\tilde{v}_{out}(s)}{\tilde{i}_{out}(s)}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0} \\
+    &= Z_{out0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 + \dfrac{s L}{r_{\text{eq}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad Z_{out0} \approx \frac{r_{\text{eq}}}{(1-D)^2}
+\end{split}
     \label{eq:ch2_Zout}
 \end{equation}
 Equation~\eqref{eq:ch2_Zout} highlights why load transients are severe in CCM buck-boost converters: the DC output impedance $Z_{out0}$ is magnified by $1/(1-D)^2$, and the inductive zero ($sL/r_{\text{eq}}$) causes $|Z_{out}(j\omega)|$ to peak sharply around $\omega_0$.
