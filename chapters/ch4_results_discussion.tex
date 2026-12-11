@@ -12,9 +12,9 @@ To establish a rigorous and unbiased comparative benchmark, three closed-loop co
 
 The dynamic and steady-state performance of each controller is quantified across five primary evaluation categories (comprising six standard power-electronic metrics):
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.4em]
-    \item \textbf{Peak Voltage Deviation ($\Delta V_{\text{peak}}$) and Percentage Excursion:} The maximum instantaneous deviation of the output voltage from its nominal regulated value ($V_{out(\text{nom})} = -12\,\text{V}$) following a step disturbance at $t_{\text{step}}$:
+    \item \textbf{Peak Voltage Deviation ($\Delta V_{\text{peak}}$) and Percentage Excursion:} The maximum instantaneous deviation of the output voltage from its pre-step value ($V_{out,\text{pre}}$, measured immediately before $t_{\text{step}}$) following the disturbance, with the percentage expressed relative to the nominal regulated value ($V_{out(\text{nom})} = -12\,\text{V}$):
     \begin{equation}
-        \Delta V_{\text{peak}} = \max_{t \ge t_{\text{step}}} \left| V_{out}(t) - V_{out(\text{nom})} \right|, \qquad \%\text{Deviation} = \frac{\Delta V_{\text{peak}}}{\left|V_{out(\text{nom})}\right|} \times 100\%
+        \Delta V_{\text{peak}} = \max_{t \ge t_{\text{step}}} \left| V_{out}(t) - V_{out,\text{pre}} \right|, \qquad \%\text{Deviation} = \frac{\Delta V_{\text{peak}}}{\left|V_{out(\text{nom})}\right|} \times 100\%
         \label{eq:ch4_peak_dev}
     \end{equation}
 
@@ -225,16 +225,16 @@ Figure~\ref{fig:ch4_load_step} compares the closed-loop output voltage trajector
 Because Single ASHC monitors only $V_{in}$, its sawtooth peak height remains completely invariant during load steps, so it provides no load-side compensation: its peak deviation is $0.75\,\text{V}$ ($6.25\%$), slightly worse than the $0.68\,\text{V}$ ($5.67\%$, peak at $0.92\,\text{ms}$) of the Classical BBC, a $10.3\%$ increase. In contrast, the load-sensing channel ($\gamma |I_{out}|$) in Dual ASHC immediately reduces $V_x$ upon a load step-up, elevating $V_{peak}$ and widening the active duty cycle within the exact switching cycle of the disturbance. As a result, Dual ASHC limits the initial load-step excursion to $0.42\,\text{V}$ ($3.50\%$, at $0.62\,\text{ms}$) and the full-window maximum deviation relative to the pre-step value to $0.51\,\text{V}$ ($4.25\%$, reached in the secondary swing at about $2.5\,\text{ms}$), a $24.3\%$ reduction relative to Classical BBC and $31.4\%$ relative to Single ASHC. The $\pm 2\%$ settling times are $8.32\,\text{ms}$ (Classical BBC), $3.20\,\text{ms}$ (Single ASHC), and $7.35\,\text{ms}$ (Dual ASHC); the Dual ASHC is therefore $11.7\%$ faster than the Classical BBC, but its band-entry time is longer than that of Single ASHC, whose output carries a steady offset ($-12.38\,\text{V}$ pre-step, $-12.06\,\text{V}$ final) and so sits close to the band edge. Although the initial excursion of the Dual ASHC is only $0.42\,\text{V}$, this rapid energy injection is followed by a pronounced secondary swing (to about $-12.6\,\text{V}$, Fig.~\ref{fig:ch4_load_step}) that sets its full-window maximum deviation of $0.51\,\text{V}$ before the output settles at $7.35\,\text{ms}$; it still settles $11.7\%$ faster than the Classical BBC ($8.32\,\text{ms}$) and gives the smallest full-window peak deviation of the three controllers. The final values are $-11.85\,\text{V}$ (Classical BBC), $-12.06\,\text{V}$ (Single ASHC), and $-12.16\,\text{V}$ (Dual ASHC).
 
 \section{Steady-State Regulation and Comprehensive Comparative Discussion}
-To quantify static regulation performance, steady-state output voltages are measured across the full input supply sweep ($V_{in} = 10\,\text{V}, 11\,\text{V}, 12\,\text{V}, 13\,\text{V}, 14\,\text{V}$ at $I_{out} = 1.2\,\text{A}$) and across the load current sweep ($I_{out} = 0.6\,\text{A}$ to $1.2\,\text{A}$, i.e., $R: 20\,\Omega \to 10\,\Omega$, at $V_{in} = 12\,\text{V}$). The Classical BBC shows a line regulation of $525.30\,\text{mV/V}$ and Single ASHC $54.91\,\text{mV/V}$, whereas Dual ASHC reaches $0.71\,\text{mV/V}$. For load regulation, Classical BBC and Dual ASHC are comparable ($0.57\%$ / $114.5\,\text{mV/A}$ versus $0.61\%$ / $121.3\,\text{mV/A}$), both far below the $2.63\%$ / $526.4\,\text{mV/A}$ of Single ASHC. These figures are finite-horizon values taken within the $20\,\text{ms}$ post-step window of the $40\,\text{ms}$ simulation rather than true steady-state limits: because the numerator constant of the simulated Type-III block is $8.8725 \times 10^{10}$ instead of the design value of Eq.~\eqref{eq:ch3_sim_tf}, the integral action is slow and the Classical BBC and Single ASHC outputs had not fully converged by $40\,\text{ms}$, whereas Dual ASHC holds the output near $-12\,\text{V}$ immediately through its feedforward channels. Figure~\ref{fig:ch4_regulation_curves} plots the resulting line and load regulation curves.
+To quantify static regulation performance, steady-state output voltages are measured across the full input supply sweep ($V_{in} = 10\,\text{V}, 11\,\text{V}, 12\,\text{V}, 13\,\text{V}, 14\,\text{V}$ at $I_{out} = 1.2\,\text{A}$) and across the load current sweep ($I_{out} = 0.6\,\text{A}$ to $1.2\,\text{A}$, i.e., $R: 20\,\Omega \to 10\,\Omega$, at $V_{in} = 12\,\text{V}$). The Classical BBC shows a line regulation of $525.30\,\text{mV/V}$ and Single ASHC $54.91\,\text{mV/V}$, whereas Dual ASHC reaches $0.71\,\text{mV/V}$. For load regulation, Classical BBC and Dual ASHC are comparable ($0.57\%$ / $114.5\,\text{mV/A}$ versus $0.61\%$ / $121.3\,\text{mV/A}$), both far below the $2.63\%$ / $526.4\,\text{mV/A}$ of Single ASHC. These figures are finite-horizon values taken within the $20\,\text{ms}$ post-step window of the $40\,\text{ms}$ simulation rather than true steady-state limits: because the numerator constant of the simulated Type-III block is $8.8725 \times 10^{10}$ instead of the design value of Eq.~\eqref{eq:ch3_sim_tf}, the integral action is slow and the Classical BBC and Single ASHC outputs had not fully converged by $40\,\text{ms}$, whereas Dual ASHC holds the output near $-12\,\text{V}$ immediately through its feedforward channels. Figure~\ref{fig:ch4_regulation_curves} plots the resulting line and load regulation comparison bar charts.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-12-line-load-regulation.png}
-    \caption{Steady-state output voltage regulation profiles comparing Classical BBC, Single ASHC, and Proposed Dual ASHC: (a) line regulation across $V_{in} \in [10\,\text{V}, 14\,\text{V}]$ and (b) load regulation across $I_{out} \in [0.6\,\text{A}, 1.2\,\text{A}]$.}
+    \caption{Line and load regulation comparison bar charts of Classical BBC, Single ASHC, and Proposed Dual ASHC: (a) line regulation across $V_{in} \in [10\,\text{V}, 14\,\text{V}]$ and (b) load regulation across $I_{out} \in [0.6\,\text{A}, 1.2\,\text{A}]$.}
     \label{fig:ch4_regulation_curves}
 \end{figure}
 
-Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples performance metrics across Classical BBC, Single ASHC, and Proposed Dual ASHC, while Table~\ref{tab:ch4_literature_benchmark} situates the proposed controller alongside broader transient-enhancement topologies reported in IEEE literature.
+Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples performance metrics across Classical BBC, Single ASHC, and Proposed Dual ASHC, while Table~\ref{tab:ch4_literature_benchmark} compares the proposed controller with the Classical BBC and Single ASHC values reported in the base paper~[1].
 
 \begin{table}[htbp]
     \centering
@@ -262,26 +262,43 @@ Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples p
 
 \begin{table}[!htbp]
     \centering
-    \caption{Quantitative comparison of the proposed Dual ASHC scheme with existing literature.}
+    \caption{Quantitative state-of-the-art comparison of the proposed Dual ASHC with the Classical BBC and Single ASHC of the base paper.}
     \label{tab:ch4_literature_benchmark}
-    \scriptsize
+    \footnotesize
     \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{@{}p{2.1cm} p{2.3cm} p{1.3cm} p{1.2cm} p{1.5cm} p{1.5cm} p{2.1cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.6cm}@{}}
         \toprule
-        \textbf{Reference} & \textbf{Topology / Method} & \textbf{$f_c$ (kHz)} & \textbf{PM ($^\circ$)} & \textbf{Line Reg.} & \textbf{Load Reg.} & \textbf{Settling Time} \\
+        \textbf{Parameter} & \textbf{Classical BBC (Base Paper~[1])} & \textbf{Single ASHC (Base Paper~[1])} & \textbf{Proposed Dual ASHC (This Work)} \\
         \midrule
-        Huang et al.~[4] & CCM Boost (Solid-Duty) & N/R & N/R & Uncomp. & N/R & N/R \\
+        Control Method & Voltage-mode (Type-III) & Voltage-mode + Line ASHC ($V_{in}$) & Voltage-mode + Dual ASHC ($V_{in}, I_{out}$) \\
         \addlinespace
-        Rana et al.~[3] & Tri-State BBC (Type-III) & N/R & N/R & N/R & N/R & N/R \\
+        Implementation & Discrete analog (hardware) & Discrete analog (hardware) & MATLAB/Simulink (discrete analog design) \\
         \addlinespace
-        Li et al.~[5] & Buck (Hybrid FF+FB) & N/R & N/R & N/R & N/R & N/R \\
+        Switching Frequency ($f_s$) & Fixed, $200\,\text{kHz}$ & Fixed, $200\,\text{kHz}$ & Fixed, $200\,\text{kHz}$ \\
         \addlinespace
-        Daimary \& Jana~[1] & CCM BBC (Single ASHC) & $1.99$ & $54.6$ & $0.60\,\text{mV/V}$ & $4.0\%$ & $80\,\mu\text{s}$ (Line) \\
+        Power Stage ($L$ / $C$) & $100\,\mu\text{H}$ / $246\,\mu\text{F}$ & $100\,\mu\text{H}$ / $246\,\mu\text{F}$ & $150\,\mu\text{H}$ / $470\,\mu\text{F}$ \\
         \addlinespace
-        \textbf{Proposed Work} & \textbf{CCM BBC (Dual ASHC)} & \textbf{$0.90$} & \textbf{$50.58$} & \textbf{$0.71\,\text{mV/V}$} & \textbf{$0.61\%$} & \textbf{$2.07\,\text{ms}$ (Line) / $7.35\,\text{ms}$ (Load)} \\
+        Crossover Frequency ($f_c$) & $\approx 1.98\,\text{kHz}$ & $\approx 1.99\,\text{kHz}$ & $0.90\,\text{kHz}$ (Nom.) / $2.53\,\text{kHz}$ (Buck) \\
+        \addlinespace
+        Phase Margin (PM) & $54.6^\circ$ & $54.6^\circ$ & $50.58^\circ$ (Nom.) / $43.94^\circ$ (Boost) \\
+        \addlinespace
+        Line Regulation (@ $1.2\,\text{A}$) & $1.81\,\text{mV/V}$ & $0.60\,\text{mV/V}$ & $0.71\,\text{mV/V}$* \\
+        \addlinespace
+        Load Regulation & $6.5\%$ ($R$: $7\text{--}16.5\,\Omega$) & $4.0\%$ ($R$: $7\text{--}16.5\,\Omega$) & $0.61\%$* ($R$: $10\text{--}20\,\Omega$) \\
+        \addlinespace
+        Line-Step Settling Time & $240\text{--}260\,\mu\text{s}$ & $80\,\mu\text{s}$ & $2.07\,\text{ms}$* \\
+        \addlinespace
+        Closed-Loop Stability & Stable & Stable & Stable (all modes) \\
         \bottomrule
     \end{tabular}
+
+    \vspace{4pt}
+    \parbox{\textwidth}{\scriptsize Base paper~[1] values are experimental hardware measurements using $L = 100\,\mu\text{H}$, $C = 246\,\mu\text{F}$ and a load sweep of $R = 7\text{--}16.5\,\Omega$.\\
+    * Proposed Dual ASHC values are switching-level simulation results using $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$ and a load sweep of $R = 10\text{--}20\,\Omega$ ($0.6\text{--}1.2\,\text{A}$), evaluated over the $20\,\text{ms}$ post-step finite horizon.\\
+    References~[3]--[5] are compared qualitatively in Table~\ref{tab:ch2_lit_summary}, as they target different topologies or omit directly comparable regulation metrics.}
 \end{table}
+
+As reported in the base paper~[1], adding the input-voltage-dependent sawtooth lowers the line regulation from $1.81\,\text{mV/V}$ (Classical BBC) to $0.60\,\text{mV/V}$ (Single ASHC), but in the absence of load-side feedforward the load regulation of the Single ASHC remains $4.0\%$, compared with $6.5\%$ for the Classical BBC. The proposed Dual ASHC adds the load-current channel ($\gamma |I_{out}|$) to the same fixed-$200\,\text{kHz}$ single-switch topology and, in simulation, retains sub-$1\,\text{mV/V}$ line regulation ($0.71\,\text{mV/V}$) with a load regulation of $0.61\%$. These figures must be read in context, since the base paper reports hardware measurements with a different $L$/$C$ combination ($100\,\mu\text{H}$/$246\,\mu\text{F}$ against $150\,\mu\text{H}$/$470\,\mu\text{F}$) and a different load sweep. The like-for-like comparison is given in Table~\ref{tab:ch4_direct_comparison}: in the common simulation environment, the Dual ASHC improves load regulation from $2.63\%$ (Single ASHC) to $0.61\%$, which is comparable to the $0.57\%$ of the Classical BBC. The base paper also reports much shorter line-step settling times than the simulated $2.07\,\text{ms}$, so no absolute settling-speed advantage over the hardware results is claimed.
 
 \subsection{Key Technical Insights and Engineering Trade-Offs}
 Synthesizing the simulation evidence across Figures~\ref{fig:steadystate_3modes}--\ref{fig:ch4_regulation_curves} and Tables~\ref{tab:ch4_direct_comparison}--\ref{tab:ch4_literature_benchmark} reveals three critical engineering insights:
