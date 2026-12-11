@@ -51,7 +51,7 @@ Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U
     V_x = \frac{R_f}{R_s}\left(\alpha V_{in} - \gamma |I_{out}|\right) = \alpha V_{in} - \gamma |I_{out}|
     \label{eq:ch3_vx}
 \end{equation}
-In the MATLAB/Simulink implementation, $\alpha = 1$ (\texttt{Gain3}) is selected for direct line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
+In the MATLAB/Simulink implementation, $\alpha = 0.70$ (\texttt{Gain3}) is selected for direct line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
 
 \section{Variable Sawtooth Height Generator and NPG Design}
 The core variable-amplitude sawtooth generator, shown in Figure~\ref{fig:ch3_ashc_circuit}, employs a high-speed operational amplifier $U_1$ (LT1213) and a PNP transistor $Q_1$ (2N2907) to form a precision voltage-controlled current source, while an NPN transistor $Q_2$ (2N2222) operates as a synchronous reset switch driven by a Narrow Pulse Generator (NPG).
