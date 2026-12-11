@@ -75,7 +75,7 @@ To overcome the RHPZ bandwidth constraint and resolve the uncompensated load-tra
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
     \item To formulate a parasitic-inclusive averaged small-signal state-space model of the CCM inverting DC-DC buck-boost converter and analyze its control-to-output ($G_{vd}$), audio susceptibility ($G_{vg}$), and output impedance ($Z_{out}$) dynamics across buck, nominal, and boost operating modes.
     \item To design and mathematically model a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} architecture that modulates the $200\,\text{kHz}$ PWM sawtooth carrier peak height simultaneously as a function of input supply voltage ($\alpha V_{in}$) and output load current ($\gamma |I_{out}|$).
-    \item To synthesize a Type-III error amplifier compensator via the K-factor method and establish analytical closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) to maintain a phase margin exceeding $45^\circ$ in boost operation.
+    \item To synthesize a Type-III error amplifier compensator via the K-factor method and establish analytical closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) targeting a phase margin of $45^\circ$ in boost operation.
     \item To implement and benchmark the proposed Dual ASHC controller in MATLAB/Simulink against Classical Voltage-Mode Control (VMC) and existing Single ASHC under a $10\,\text{V} \to 14\,\text{V}$ line step, a $20\,\Omega \to 10\,\Omega$ load step, and steady-state regulation sweeps.
 \end{enumerate}
 
