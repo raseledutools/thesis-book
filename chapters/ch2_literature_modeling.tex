@@ -29,20 +29,21 @@ Table~\ref{tab:ch2_lit_summary} synthesizes the methodologies, principal advanta
     \caption{Comparative summary of existing transient response enhancement techniques for DC-DC converters.}
     \label{tab:ch2_lit_summary}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
-        \toprule
-        \textbf{Reference} & \textbf{Topology \& Method} & \textbf{Key Advantage} & \textbf{Identified Limitation} \\
-        \midrule
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.25cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.1cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Reference} & \textbf{Topology \& Method} & \textbf{Key Advantage} & \textbf{Identified Limitation} \\
+        \hline
         Huang et al.~[9] & CCM Boost with Solid-Duty Control & Alleviates RHPZ phase lag during load steps without extra power switches & Small-signal bandwidth remains unchanged; line transients are uncompensated \\
-        \addlinespace
+        \hline
         Rana et al.~[8] & Tri-State Buck-Boost with Optimized Type-III & Eliminates RHPZ in CCM via freewheeling interval; fast transient recovery & Requires auxiliary MOSFET, isolated gate driver, and complex switching logic \\
-        \addlinespace
+        \hline
         Li et al.~[10] & Voltage-Mode Buck with Hybrid FF + FB & Rapid line disturbance rejection using simple analog ramp modulation & Validated only for minimum-phase buck topology; lacks RHPZ mitigation \\
-        \addlinespace
+        \hline
         Daimary \& Jana~[4] & CCM Buck-Boost with Single ASHC & Cuts line-step settling time to $80\,\mu\text{s}$ and overshoot by $45\%$ at fixed $f_s$ & Sawtooth adapts exclusively to $V_{in}$; sudden load transients remain uncompensated \\
-        \addlinespace
+        \hline
         \textbf{Proposed Work} & \textbf{CCM Buck-Boost with Dual ASHC} & \textbf{Simultaneously adapts sawtooth height for both $V_{in}$ and $I_{out}$ disturbances} & \textbf{Requires analytical tuning of load gain $\gamma$ to preserve boost-mode phase margin} \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 
@@ -247,18 +248,19 @@ Table~\ref{tab:ch2_freq_summary} summarizes the calculated characteristic freque
     \caption{Calculated open-loop characteristic frequencies across Buck, Nominal, and Boost modes ($R = 10\,\Omega$).}
     \label{tab:ch2_freq_summary}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.1cm}@{}}
-        \toprule
-        \textbf{Operating Mode} & \textbf{$V_{in}$ (V)} & \textbf{Duty $D$} & \textbf{Ref.~[4] ($100\,\mu\text{H}, 246\,\mu\text{F}$)} & \textbf{Sim. ($150\,\mu\text{H}, 470\,\mu\text{F}$)} \\
-        \midrule
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.1cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Operating Mode} & \textbf{$V_{in}$ (V)} & \textbf{Duty $D$} & \textbf{Ref.~[4] ($100\,\mu\text{H}, 246\,\mu\text{F}$)} & \textbf{Sim. ($150\,\mu\text{H}, 470\,\mu\text{F}$)} \\
+        \hline
         Buck ($D < 0.5$) & $14\,\text{V}$ & $0.462$ & $f_0 = 546\,\text{Hz}$, $f_{z,\text{RHP}} = 9.98\,\text{kHz}$ & $f_0 = 322\,\text{Hz}$, $f_{z,\text{RHP}} = 6.65\,\text{kHz}$ \\
-        \addlinespace
+        \hline
         Nominal ($D = 0.5$) & $12\,\text{V}$ & $0.500$ & $f_0 = 507\,\text{Hz}$, $f_{z,\text{RHP}} = 7.96\,\text{kHz}$ & $f_0 = 300\,\text{Hz}$, $f_{z,\text{RHP}} = 5.31\,\text{kHz}$ \\
-        \addlinespace
+        \hline
         Boost ($D > 0.5$) & $10\,\text{V}$ & $0.545$ & $f_0 = 462\,\text{Hz}$, $f_{z,\text{RHP}} = 6.05\,\text{kHz}$ & $f_0 = 273\,\text{Hz}$, $f_{z,\text{RHP}} = 4.03\,\text{kHz}$ \\
-        \addlinespace
+        \hline
         Worst-Case Boost (Non-ideal, with parasitics) & $10\,\text{V}$ & $0.600$ & $f_0 = 406\,\text{Hz}$, $f_{z,\text{RHP}} = 4.24\,\text{kHz}$ & $f_0 = 240\,\text{Hz}$, $f_{z,\text{RHP}} = 2.83\,\text{kHz}$ \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 

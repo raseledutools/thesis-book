@@ -161,51 +161,84 @@ The complete closed-loop system is implemented and benchmarked in MATLAB/Simulin
 \fmheading{ACRONYMS AND ABBREVIATIONS}{Acronyms and Abbreviations}
 
 {\setstretch{1.15}\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{10.2cm}@{}}
-    \toprule
-    \textbf{Abbreviation} & \textbf{Complete Meaning} \\
-    \midrule
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{10.2cm}|}
+    \hline
+    \rowcolor{tblhead} \textbf{Abbreviation} & \textbf{Complete Meaning} \\
+    \hline
     \endfirsthead
-    \toprule
-    \textbf{Abbreviation} & \textbf{Complete Meaning} \\
-    \midrule
+    \hline
+    \rowcolor{tblhead} \textbf{Abbreviation} & \textbf{Complete Meaning} \\
+    \hline
     \endhead
-    \bottomrule
-    \endfoot
     ASHC & Adaptive Sawtooth Height Control \\
+    \hline
     BBC & Buck-Boost Converter \\
+    \hline
     BJT & Bipolar Junction Transistor \\
+    \hline
     CCM & Continuous Conduction Mode \\
+    \hline
     CMC & Current-Mode Control \\
+    \hline
     DCM & Discontinuous Conduction Mode \\
+    \hline
     DPWM & Digital Pulse-Width Modulator \\
+    \hline
     DSP & Digital Signal Processor \\
+    \hline
     DTC & Dead-Time Control \\
+    \hline
     EMI & Electromagnetic Interference \\
+    \hline
     ESR & Equivalent Series Resistance \\
+    \hline
     EV & Electric Vehicle \\
+    \hline
     FOPID & Fractional-Order Proportional-Integral-Derivative \\
+    \hline
     FPGA & Field-Programmable Gate Array \\
+    \hline
     FSBB & Four-Switch Buck-Boost \\
+    \hline
     GA & Genetic Algorithm \\
+    \hline
     GaN & Gallium Nitride \\
+    \hline
     GM & Gain Margin \\
+    \hline
     ITAE & Integral of Time-weighted Absolute Error \\
+    \hline
     LHP & Left-Half-Plane \\
+    \hline
     MOSFET & Metal-Oxide-Semiconductor Field-Effect Transistor \\
+    \hline
     NPG & Narrow Pulse Generator \\
+    \hline
     PCB & Printed Circuit Board \\
+    \hline
     PM & Phase Margin \\
+    \hline
     PSO & Particle Swarm Optimization \\
+    \hline
     PV & Photovoltaic \\
+    \hline
     PWM & Pulse-Width Modulation \\
+    \hline
     RHPZ & Right-Half-Plane Zero \\
+    \hline
     SiC & Silicon Carbide \\
+    \hline
     SMC & Sliding-Mode Control \\
+    \hline
     SMPC & Switch-Mode Power Converter \\
+    \hline
     SSA & State-Space Averaging \\
+    \hline
     VMC & Voltage-Mode Control \\
+    \hline
     WBG & Wide-Bandgap \\
+    \hline
 \end{longtable}
 }
 
@@ -216,39 +249,60 @@ The complete closed-loop system is implemented and benchmarked in MATLAB/Simulin
 \fmheading{LIST OF SYMBOLS}{List of Symbols}
 
 {\setstretch{1.12}\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{10.2cm}@{}}
-    \toprule
-    \textbf{Symbol} & \textbf{Meaning} \\
-    \midrule
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{10.2cm}|}
+    \hline
+    \rowcolor{tblhead} \textbf{Symbol} & \textbf{Meaning} \\
+    \hline
     \endfirsthead
-    \toprule
-    \textbf{Symbol} & \textbf{Meaning} \\
-    \midrule
+    \hline
+    \rowcolor{tblhead} \textbf{Symbol} & \textbf{Meaning} \\
+    \hline
     \endhead
-    \bottomrule
-    \endfoot
     $V_{in}, V_{out}$ & Input DC supply voltage and regulated output voltage \\
+    \hline
     $I_{out}, I_L$ & Output load current and average inductor current \\
+    \hline
     $D, D'$ & Active switch duty cycle and complementary duty ratio ($1 - D$) \\
+    \hline
     $f_s, T_s$ & Converter switching frequency ($200\,\text{kHz}$) and period ($5\,\mu\text{s}$) \\
+    \hline
     $L, C, R$ & Filter inductance, output filter capacitance, and load resistance \\
+    \hline
     $r_{in}, r_m, r_L$ & Source, MOSFET ON-state, and inductor series parasitic resistances \\
+    \hline
     $r_D, r_C, V_{fd}$ & Diode dynamic resistance, capacitor ESR, and diode forward drop \\
+    \hline
     $V_x$ & Dual-conditioned control voltage ($\alpha V_{in} - \gamma |I_{out}|$) \\
+    \hline
     $V_{peak}, V_{saw1}$ & Adaptive sawtooth peak amplitude and scaled carrier waveform \\
+    \hline
     $V_{DD}$ & Auxiliary DC supply rail for the variable sawtooth generator \\
+    \hline
     $\alpha, \beta, \gamma$ & Input scaling factor, ramp buffer gain, and load-channel adaptive gain \\
+    \hline
     $K_{saw}$ & Constant sawtooth ramp sensitivity coefficient ($\beta t_{charge} / R_2 C_{11}$) \\
+    \hline
     $F_m$ & PWM modulator small-signal gain ($1/V_{peak0}$) \\
+    \hline
     $K_{ff,v}, K_{ff,i}$ & Line-voltage and load-current small-signal feedforward gains \\
+    \hline
     $G_{vd}(s)$ & Open-loop control-to-output transfer function \\
+    \hline
     $G_{vg}(s), Z_{out}(s)$ & Open-loop audio susceptibility and output impedance \\
+    \hline
     $G_c(s), H(s)$ & Type-III compensator transfer function and feedback sensor gain \\
+    \hline
     $T_1(s)$ & Compensated open-loop gain ($F_m G_c(s) G_{vd}(s) H(s)$) \\
+    \hline
     $\omega_0, Q$ & Natural resonant angular frequency and quality factor \\
+    \hline
     $\omega_{z,\text{RHP}}, \omega_{z,\text{ESR}}$ & Right-Half-Plane Zero and capacitor ESR zero frequencies \\
+    \hline
     $f_c, \text{PM}$ & Loop gain crossover frequency and phase margin \\
+    \hline
     $\Delta V_{\text{peak}}, t_s$ & Peak transient voltage deviation and $\pm 2\%$ settling time \\
+    \hline
 \end{longtable}
 }
 

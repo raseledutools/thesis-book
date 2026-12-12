@@ -46,19 +46,27 @@ Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and d
     \caption{MATLAB/Simulink testbed parameters and disturbance test scenarios.}
     \label{tab:ch4_sim_setup}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{7.5cm}@{}}
-        \toprule
-        \textbf{Simulation Parameter / Test Case} & \textbf{Configured Value / Profile} \\
-        \midrule
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}p{7.5cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Simulation Parameter / Test Case} & \textbf{Configured Value / Profile} \\
+        \hline
         Nominal Input / Output Voltage & $V_{in} = 12\,\text{V}$ ($10\,\text{V}\text{--}14\,\text{V}$ range), $V_{out} = -12\,\text{V}$ \\
+        \hline
         Switching Frequency ($f_s$) & $200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$) \\
+        \hline
         Power Stage Passive Elements & $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$ \\
+        \hline
         Nominal Load Resistance ($R$) & $10\,\Omega$ ($I_{out} = 1.2\,\text{A}$, $P_{out} = 14.4\,\text{W}$) \\
+        \hline
         ASHC Timing Capacitor ($C_{11}$) & $1\,\text{nF}$, Auxiliary Supply $V_{DD} = 15\,\text{V}$, Scaling $\beta = 1.83$ \\
+        \hline
         Line Step-Up Test & $10\,\text{V} \to 14\,\text{V}$ ($+40\%$) at $t = 20\,\text{ms}$, $R = 10\,\Omega$ \\
+        \hline
         Load Step-Up Test & $+100\%$ load step ($R: 20\,\Omega \to 10\,\Omega$, $0.6\,\text{A} \to 1.2\,\text{A}$) at $t = 20\,\text{ms}$, $V_{in} = 12\,\text{V}$ \\
+        \hline
         Total Simulation Horizon & $40\,\text{ms}$ (Variable-step stiff solver) \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 
@@ -138,18 +146,22 @@ Table~\ref{tab:ch4_stability_margins} summarizes the extracted crossover frequen
     \caption{Frequency-domain stability margins across Buck, Nominal, and Boost operating modes.}
     \label{tab:ch4_stability_margins}
     \small
+    \renewcommand{\arraystretch}{1.35}
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.0cm}@{}}
-        \toprule
-        \textbf{Control Scheme} & \textbf{Operating Mode} & \textbf{Crossover $f_c$ (kHz)} & \textbf{Gain Margin (dB)} & \textbf{Phase Margin ($^\circ$)} \\
-        \midrule
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.35cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Control Scheme} & \textbf{Operating Mode} & \textbf{Crossover $f_c$ (kHz)} & \textbf{Gain Margin (dB)} & \textbf{Phase Margin ($^\circ$)} \\
+        \hline
         Classical BBC & Nominal ($D = 0.52$, $V_p = 8.49\,\text{V}$) & $0.90$ & $15.81$ & $50.58$ \\
+        \hline
         Single ASHC & Nominal ($D = 0.52$, $V_p = 8.49\,\text{V}$) & $0.90$ & $15.81$ & $50.58$ \\
-        \midrule
+        \hline
         Proposed Dual ASHC & Buck ($D = 0.49$, $V_p = 3.08\,\text{V}$) & $2.53$ & $7.39$ & $50.32$ \\
+        \hline
         Proposed Dual ASHC & Nominal ($D = 0.52$, $V_p = 8.49\,\text{V}$) & $0.90$ & $15.81$ & $50.58$ \\
+        \hline
         Proposed Dual ASHC & Boost ($D = 0.57$, $V_p = 13.90\,\text{V}$) & $0.57$ & $18.98$ & $43.94$ \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 
@@ -241,22 +253,32 @@ Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples p
     \caption{Direct quantitative performance comparison among Classical BBC, Single ASHC, and Proposed Dual ASHC.}
     \label{tab:ch4_direct_comparison}
     \small
+    \renewcommand{\arraystretch}{1.35}
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm} >{\centering\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{3.4cm}@{}}
-        \toprule
-        \textbf{Performance Parameter} & \textbf{Classical BBC} & \textbf{Single ASHC} & \textbf{Proposed Dual ASHC} \\
-        \midrule
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.1cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}p{3.4cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Performance Parameter} & \textbf{Classical BBC} & \textbf{Single ASHC} & \textbf{Proposed Dual ASHC} \\
+        \hline
         Control Architecture & VMC + Type-III & VMC + ASHC ($V_{in}$) & VMC + Dual ASHC ($V_{in}, I_{out}$) \\
+        \hline
         Switching Frequency ($f_s$) & $200\,\text{kHz}$ & $200\,\text{kHz}$ & $200\,\text{kHz}$ \\
+        \hline
         Crossover Frequency ($f_c$) & $0.90\,\text{kHz}$ & $0.90\,\text{kHz}$ & $0.90\,\text{kHz}$ \\
+        \hline
         Phase Margin ($\text{PM}$, nominal) & $50.58^\circ$ & $50.58^\circ$ & $50.58^\circ$ \\
+        \hline
         Line Regulation & $525.30\,\text{mV/V}$ & $54.91\,\text{mV/V}$ & $0.71\,\text{mV/V}$ \\
+        \hline
         Load Regulation & $0.57\%$ ($114.5\,\text{mV/A}$) & $2.63\%$ ($526.4\,\text{mV/A}$) & $0.61\%$ ($121.3\,\text{mV/A}$) \\
+        \hline
         Settling Time, $\pm 2\%$ ($V_{in}$: $10 \to 14\,\text{V}$) & $>20\,\text{ms}$ & $13.70\,\text{ms}$ & $2.07\,\text{ms}$ \\
+        \hline
         Peak Deviation (Line Step, $10 \to 14\,\text{V}$) & $6.66\,\text{V}$ & $0.99\,\text{V}$ & $0.24\,\text{V}$ (initial dip $0.11\,\text{V}$) \\
+        \hline
         Peak Deviation (Load Step, $20 \to 10\,\Omega$) & $0.68\,\text{V}$ & $0.75\,\text{V}$ & $0.51\,\text{V}$ (initial $0.42\,\text{V}$) \\
+        \hline
         Load Step Settling Time, $\pm 2\%$ & $8.32\,\text{ms}$ & $3.20\,\text{ms}$ & $7.35\,\text{ms}$ \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 
@@ -265,31 +287,32 @@ Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples p
     \caption[Quantitative state-of-the-art comparison of the proposed Dual ASHC with the Classical BBC and Single ASHC]{Quantitative state-of-the-art comparison of the proposed Dual ASHC with the Classical BBC and Single ASHC from existing literature~[4].}
     \label{tab:ch4_literature_benchmark}
     \footnotesize
+    \renewcommand{\arraystretch}{1.35}
     \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.6cm}@{}}
-        \toprule
-        \textbf{Parameter} & \textbf{Classical BBC~[4]} & \textbf{Single ASHC~[4]} & \textbf{Proposed Dual ASHC (This Work)} \\
-        \midrule
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Parameter} & \textbf{Classical BBC~[4]} & \textbf{Single ASHC~[4]} & \textbf{Proposed Dual ASHC (This Work)} \\
+        \hline
         Control Method & Voltage-mode (Type-III) & Voltage-mode + Line ASHC ($V_{in}$) & Voltage-mode + Dual ASHC ($V_{in}, I_{out}$) \\
-        \addlinespace
+        \hline
         Implementation & Discrete analog (hardware) & Discrete analog (hardware) & MATLAB/Simulink (discrete analog design) \\
-        \addlinespace
+        \hline
         Switching Frequency ($f_s$) & Fixed, $200\,\text{kHz}$ & Fixed, $200\,\text{kHz}$ & Fixed, $200\,\text{kHz}$ \\
-        \addlinespace
+        \hline
         Power Stage ($L$ / $C$) & $100\,\mu\text{H}$ / $246\,\mu\text{F}$ & $100\,\mu\text{H}$ / $246\,\mu\text{F}$ & $150\,\mu\text{H}$ / $470\,\mu\text{F}$ \\
-        \addlinespace
+        \hline
         Crossover Frequency ($f_c$) & $\approx 1.98\,\text{kHz}$ & $\approx 1.99\,\text{kHz}$ & $0.90\,\text{kHz}$ (Nom.) / $2.53\,\text{kHz}$ (Buck) \\
-        \addlinespace
+        \hline
         Phase Margin (PM) & $54.6^\circ$ & $54.6^\circ$ & $50.58^\circ$ (Nom.) / $43.94^\circ$ (Boost) \\
-        \addlinespace
+        \hline
         Line Regulation (@ $1.2\,\text{A}$) & $1.81\,\text{mV/V}$ & $0.60\,\text{mV/V}$ & $0.71\,\text{mV/V}$* \\
-        \addlinespace
+        \hline
         Load Regulation & $6.5\%$ ($R$: $7\text{--}16.5\,\Omega$) & $4.0\%$ ($R$: $7\text{--}16.5\,\Omega$) & $0.61\%$* ($R$: $10\text{--}20\,\Omega$) \\
-        \addlinespace
+        \hline
         Line-Step Settling Time & $240\text{--}260\,\mu\text{s}$ & $80\,\mu\text{s}$ & $2.07\,\text{ms}$* \\
-        \addlinespace
+        \hline
         Closed-Loop Stability & Stable & Stable & Stable (all modes) \\
-        \bottomrule
+        \hline
     \end{tabular}
 
     \vspace{4pt}

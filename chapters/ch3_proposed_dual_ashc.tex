@@ -24,18 +24,19 @@ Table~\ref{tab:ch3_qualitative} compares the qualitative transient response mech
     \caption{Qualitative transient behavior comparison among Classical VMC, Single ASHC, and Proposed Dual ASHC.}
     \label{tab:ch3_qualitative}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.1cm}@{}}
-        \toprule
-        \textbf{Disturbance Event} & \textbf{Classical BBC (Fixed $V_{saw}$)} & \textbf{Single ASHC ($V_{in}$ Only)} & \textbf{Proposed Dual ASHC ($V_{in}$ \& $I_{out}$)} \\
-        \midrule
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.15cm}|>{\raggedright\arraybackslash}p{3.35cm}|>{\raggedright\arraybackslash}p{3.95cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Disturbance Event} & \textbf{Classical BBC (Fixed $V_{saw}$)} & \textbf{Single ASHC ($V_{in}$ Only)} & \textbf{Proposed Dual ASHC ($V_{in}$ \& $I_{out}$)} \\
+        \hline
         Line Step-Up ($V_{in}\uparrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; Slow recovery & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; Fast recovery & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; Fast recovery \\
-        \addlinespace
+        \hline
         Line Step-Down ($V_{in}\downarrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; Slow recovery & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; Fast recovery & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; Fast recovery \\
-        \addlinespace
+        \hline
         Load Step-Up ($I_{out}\uparrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; Slow recovery & $V_{peak}$ unchanged; relies on $E_{sign}$; Slow recovery & $V_{peak}\uparrow$ instantly via $\gamma |I_{out}|$; $D\uparrow$ immediately; Fast recovery \\
-        \addlinespace
+        \hline
         Load Step-Down ($I_{out}\downarrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; Slow recovery & $V_{peak}$ unchanged; relies on $E_{sign}$; Slow recovery & $V_{peak}\downarrow$ instantly via $\gamma |I_{out}|$; $D\downarrow$ immediately; Fast recovery \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 
@@ -207,33 +208,51 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
     \caption{Complete design specifications and circuit parameters of the proposed Dual ASHC buck-boost converter.}
     \label{tab:ch3_params}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{4.0cm}@{}}
-        \toprule
-        \textbf{Parameter / Component} & \textbf{Daimary \& Jana~[4]} & \textbf{Proposed Design (Simulink)} \\
-        \midrule
-        \multicolumn{3}{l}{\textit{\textbf{Power Stage Specifications}}} \\
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.35cm}|>{\raggedright\arraybackslash}p{3.75cm}|>{\raggedright\arraybackslash}p{3.95cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Parameter / Component} & \textbf{Daimary \& Jana~[4]} & \textbf{Proposed Design (Simulink)} \\
+        \hline
+        \multicolumn{3}{|l|}{\cellcolor{tblsub}\textit{\textbf{Power Stage Specifications}}} \\
+        \hline
         Input Voltage Range ($V_{in}$) & $10\,\text{V}\text{--}14\,\text{V}$ (Nom. $12\,\text{V}$) & $10\,\text{V}\text{--}14\,\text{V}$ (Nom. $12\,\text{V}$) \\
+        \hline
         Regulated Output Voltage ($V_{out}$) & $-12\,\text{V}$ & $-12\,\text{V}$ \\
+        \hline
         Nominal Load Resistance ($R$) & $10\,\Omega$ ($I_{out} = 1.2\,\text{A}$) & $10\,\Omega$ ($I_{out} = 1.2\,\text{A}$) \\
+        \hline
         Switching Frequency ($f_s$) & $200\,\text{kHz}$ & $200\,\text{kHz}$ \\
+        \hline
         Filter Inductance ($L$) & $100\,\mu\text{H}$ & $150\,\mu\text{H}$ \\
+        \hline
         Output Filter Capacitance ($C$) & $246\,\mu\text{F}$ & $470\,\mu\text{F}$ \\
+        \hline
         MOSFET / Diode Models & IRF540 / 1N5820 & Ideal/Parasitic Switch Model \\
-        \midrule
-        \multicolumn{3}{l}{\textit{\textbf{Type-III Error Amplifier Compensator}}} \\
+        \hline
+        \multicolumn{3}{|l|}{\cellcolor{tblsub}\textit{\textbf{Type-III Error Amplifier Compensator}}} \\
+        \hline
         Input Resistors ($R_1, R_3, R_b$) & $10\,\text{k}\Omega$, $42.46\,\Omega$, $2.5\,\text{k}\Omega$ & Feedback Gain $H = 0.2083$ \\
+        \hline
         Feedback Resistor ($R_2$) & $4.34\,\text{k}\Omega$ & $G_c(s)$ per Eq.~\eqref{eq:ch3_sim_tf} \\
+        \hline
         Capacitors ($C_1, C_2, C_3$) & $0.63\,\text{nF}$, $90\,\text{nF}$, $52\,\text{nF}$ & $V_{ref} = 2.5\,\text{V}$ \\
-        \midrule
-        \multicolumn{3}{l}{\textit{\textbf{Dual ASHC \& NPG Subsystem}}} \\
+        \hline
+        \multicolumn{3}{|l|}{\cellcolor{tblsub}\textit{\textbf{Dual ASHC \& NPG Subsystem}}} \\
+        \hline
         Auxiliary Supply ($V_{DD}$) & $16\,\text{V}$ & $15\,\text{V}$ \\
+        \hline
         Current-Source Resistors ($R_1, R_2$) & $2\,\text{k}\Omega$, $3\,\text{k}\Omega$ & $2\,\text{k}\Omega$, $3\,\text{k}\Omega$ \\
+        \hline
         Timing Capacitor ($C_{11}$) & $1\,\text{nF}$ ($0.001\,\mu\text{F}$) & $1\,\text{nF}$ \\
+        \hline
         Discharge \& Output Resistors ($R_3, R_4$) & $100\,\Omega$, $1\,\text{k}\Omega$ & $100\,\Omega$, $1\,\text{k}\Omega$ \\
+        \hline
         Base Bias Resistors ($R_5, R_6$) & $3.3\,\text{k}\Omega$, $3.3\,\text{k}\Omega$ & $3.3\,\text{k}\Omega$, $3.3\,\text{k}\Omega$ \\
+        \hline
         Ramp Scaling Factor ($\beta$) & Op-Amp LF347N & $1.83$ \\
+        \hline
         Load-Channel Adaptive Gain ($\gamma$) & N/A (Single ASHC) & $0.10$ \\
-        \bottomrule
+        \hline
     \end{tabular}
 \end{table}
 
