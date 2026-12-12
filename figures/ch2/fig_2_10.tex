@@ -1,6 +1,7 @@
 % figures/ch2/fig_2_10.tex
-\begin{sidewaysfigure}[!htbp]
+\begin{figure}[!htbp]
   \centering
+\adjustbox{max width=\textwidth,max height=0.80\textheight,center}{%
 \begin{tikzpicture}
   \begin{groupplot}[
     group style={
@@ -161,7 +162,8 @@
     };
 
   \end{groupplot}
-\end{tikzpicture}
+\end{tikzpicture}%
+}
   \caption{Open-loop Bode plots of $G_{vd}$, $G_{vg}$, and $Z_{out}$ at nominal conditions.}
   \label{fig:ch2_gvd_bode}
-\end{sidewaysfigure}
+\end{figure}

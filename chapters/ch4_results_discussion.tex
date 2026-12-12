@@ -96,12 +96,12 @@ Figure~\ref{fig:ch4_single_ashc_simulink} presents the Simulink implementation o
 \subsection{Proposed Dual ASHC Buck-Boost Converter Model}
 Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MATLAB/Simulink implementation of the proposed Dual ASHC buck-boost converter. An output current sensor measures $|I_{out}|$ in real time and scales it via the adaptive load gain block $\gamma$ (\texttt{Gain4}). The conditioned difference signal $V_x = \alpha V_{in} - \gamma |I_{out}|$ drives the variable sawtooth generator, enabling simultaneous feedforward compensation for both line and load transients.
 
-\begin{sidewaysfigure}[htbp]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textheight,height=0.85\textwidth,keepaspectratio]{figures/ch4/fig-4-3-simulink-dual-ashc.png}
+    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures/ch4/fig-4-3-simulink-dual-ashc.png}
     \caption{Closed-loop MATLAB/Simulink model of the proposed Dual ASHC converter.}
     \label{fig:ch4_dual_ashc_simulink}
-\end{sidewaysfigure}
+\end{figure}
 
 \subsection{Variable Sawtooth Generator and NPG Subsystem}
 Figure~\ref{fig:ch4_ashc_subsystem} details the internal Simscape Electrical circuit of the variable sawtooth height generator subsystem. An operational amplifier and PNP transistor form a voltage-controlled current source powered by a $15\,\text{V}$ auxiliary DC rail, linearly charging timing capacitor $C_{11} = 1\,\text{nF}$ during each $5\,\mu\text{s}$ switching period. A $200\,\text{kHz}$ Narrow Pulse Generator ($5\,\text{V}$ pulse amplitude) drives the NPN discharge transistor to reset $C_{11}$ synchronously at the end of every cycle, and an output buffer amplifier ($\beta = 1.83$) scales the ramp to match the PWM comparator window.
