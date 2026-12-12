@@ -86,13 +86,13 @@
   % 3. ROW 2: SUBCATEGORIES (RIGHT) & TOPOLOGICAL LEAVES (LEFT)
   % =========================================================================
   \node[leaf] (DCM) at (0.25, -3.25) {
-    \textbf{DCM Operation [9], [10]}\\[2pt]
+    \textbf{DCM Operation [2], [14]}\\[2pt]
     Eliminates RHPZ\\[1pt]
     \tiny\color{black!70}High ripple, stress \& EMI
   };
 
   \node[leaf] (TriState) at (4.05, -3.25) {
-    \textbf{Tri-State BBC [3], [12]}\\[2pt]
+    \textbf{Tri-State BBC [8], [11]}\\[2pt]
     Freewheeling removes RHPZ\\[1pt]
     \tiny\color{black!70}Extra MOSFET \& driver cost
   };
@@ -121,19 +121,19 @@
   % 4. ROW 3: LEVEL-1 CONTROL LEAVES (EXACT SAME y = -4.65)
   % =========================================================================
   \node[leaf] (VMC) at (8.05, -4.65) {
-    \textbf{Classical VMC [8]}\\[2pt]
+    \textbf{Classical VMC [7]}\\[2pt]
     Type-III Compensator\\[1pt]
     \tiny\color{black!70}Bandwidth capped by RHPZ
   };
 
   \node[leaf] (SMC) at (11.85, -4.65) {
-    \textbf{Sliding-Mode [19]}\\[2pt]
+    \textbf{Sliding-Mode [15]}\\[2pt]
     Fast large-signal response\\[1pt]
     \tiny\color{black!70}Variable $f_s$ \& chattering
   };
 
   \node[leafwide] (Hybrid) at (16.45, -4.65) {
-    \textbf{Hybrid FF + FB [5]}\\[2pt]
+    \textbf{Hybrid FF + FB [10]}\\[2pt]
     Voltage-mode Buck only\\[1pt]
     \tiny\color{black!70}Minimum-phase (no RHPZ)
   };
@@ -146,19 +146,19 @@
   % 5. ROW 4: LEVEL-2 CONTROL LEAVES (EXACT SAME y = -6.35)
   % =========================================================================
   \node[leaf] (CMC) at (8.05, -6.35) {
-    \textbf{CMC [13], [15]}\\[2pt]
+    \textbf{CMC [16], [17]}\\[2pt]
     Peak / Average Current\\[1pt]
     \tiny\color{black!70}Slope comp.\ needed ($D > 0.5$)
   };
 
   \node[leaf] (FOPID) at (11.85, -6.35) {
-    \textbf{Fractional-Order [20]}\\[2pt]
+    \textbf{Fractional-Order [18]}\\[2pt]
     FOPID loop shaping\\[1pt]
     \tiny\color{black!70}High analog/digital complexity
   };
 
   \node[singlebox] (Single) at (16.45, -6.35) {
-    \textbf{\color{orange!85!black}Single ASHC [1], [2]}\\[2pt]
+    \textbf{\color{orange!85!black}Single ASHC [4], [5]}\\[2pt]
     Modulates $V_{peak}(V_{in})$ at $200\text{ kHz}$\\[1pt]
     \tiny\color{black!75}Load steps ($\Delta I_{out}$) uncompensated
   };
@@ -171,7 +171,7 @@
   % 6. ROW 5: LEVEL-3 CONTROL LEAVES (EXACT SAME y = -8.05)
   % =========================================================================
   \node[leaf] (SDC) at (8.05, -8.05) {
-    \textbf{Solid-Duty Control [4]}\\[2pt]
+    \textbf{Solid-Duty Control [9]}\\[2pt]
     Duty clamping on load step\\[1pt]
     \tiny\color{black!70}Line transients uncompensated
   };
