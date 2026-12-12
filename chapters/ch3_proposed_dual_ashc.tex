@@ -159,14 +159,14 @@ The compensator introduces an integrator pole at the origin ($\omega_{p0} = 0$),
 
 Under worst-case boost operation ($V_{in,\min} = 10\,\text{V}$, $|V_{out}| = 12\,\text{V}$, $D_{\max} \approx 0.6$), the K-factor synthesis proceeds in four steps:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
-    \item \textbf{Select Crossover Frequency ($f_c$):} Restrict $f_c \le 0.3\,f_{z,\text{RHP}}$ to avoid RHPZ phase inversion ($f_c \approx 1.99\,\text{kHz}$ in the benchmark).
+    \item \textbf{Select Crossover Frequency ($f_c$):} Restrict $f_c \le 0.3\,f_{z,\text{RHP}}$ to avoid RHPZ phase inversion ($f_c \approx 1.99\,\text{kHz}$ in~[4]).
     \item \textbf{Compute Required Phase Boost ($\phi_{\text{boost}}$) and K-Factor:} For target phase margin $\text{PM}_{\text{target}} \ge 50^\circ$:
     \begin{equation}
         \phi_{\text{boost}} = \text{PM}_{\text{target}} - \angle G_{vd}(j2\pi f_c) - 90^\circ, \qquad K = \tan\left(45^\circ + \frac{\phi_{\text{boost}}}{4}\right)
         \label{eq:ch3_kfactor}
     \end{equation}
     \item \textbf{Place Compensator Poles and Zeros:} Position $f_{z1} = f_{z2} = f_c/K$ and $f_{p1} = f_{p2} = K f_c$ (subject to $f_{p2} \le 0.7 f_s$).
-    \item \textbf{Solve Passive Component Values and Simulation Transfer Function:} Fixing $R_1 = 10\,\text{k}\Omega$ and $R_b = 2.5\,\text{k}\Omega$ ($H = 0.200$ for $V_{ref} = 2.4\,\text{V}$), the benchmark hardware elements are $R_2 = 4.34\,\text{k}\Omega$, $R_3 = 42.46\,\Omega$, $C_1 = 0.63\,\text{nF}$, $C_2 = 90\,\text{nF}$, and $C_3 = 52\,\text{nF}$. In the continuous-time MATLAB/Simulink implementation utilizing a standard $V_{ref} = 2.5\,\text{V}$ reference to regulate $|V_{out}| = 12\,\text{V}$, the feedback divider gain is set to $H = V_{ref}/|V_{out}| = 0.2083$ (corresponding to $R_b = 2.63\,\text{k}\Omega$ for $R_1 = 10\,\text{k}\Omega$). Placing double zeros at $f_z = 3\,\text{kHz}$ ($\omega_z \approx 18{,}840\,\text{rad/s}$) and double poles at $f_p = 8\,\text{kHz}$ ($\omega_p \approx 50{,}265\,\text{rad/s}$), the synthesized compensator transfer function is:
+    \item \textbf{Solve Passive Component Values and Simulation Transfer Function:} Fixing $R_1 = 10\,\text{k}\Omega$ and $R_b = 2.5\,\text{k}\Omega$ ($H = 0.200$ for $V_{ref} = 2.4\,\text{V}$), the hardware elements of~[4] are $R_2 = 4.34\,\text{k}\Omega$, $R_3 = 42.46\,\Omega$, $C_1 = 0.63\,\text{nF}$, $C_2 = 90\,\text{nF}$, and $C_3 = 52\,\text{nF}$. In the continuous-time MATLAB/Simulink implementation utilizing a standard $V_{ref} = 2.5\,\text{V}$ reference to regulate $|V_{out}| = 12\,\text{V}$, the feedback divider gain is set to $H = V_{ref}/|V_{out}| = 0.2083$ (corresponding to $R_b = 2.63\,\text{k}\Omega$ for $R_1 = 10\,\text{k}\Omega$). Placing double zeros at $f_z = 3\,\text{kHz}$ ($\omega_z \approx 18{,}840\,\text{rad/s}$) and double poles at $f_p = 8\,\text{kHz}$ ($\omega_p \approx 50{,}265\,\text{rad/s}$), the synthesized compensator transfer function is:
     \begin{equation}
         G_c(s) = \frac{2500\,(s + 18{,}840)^2}{s\,(s + 50{,}265)^2} = \frac{2500 s^2 + 9.42 \times 10^7 s + 8.874 \times 10^{11}}{s^3 + 1.0053 \times 10^5 s^2 + 2.526 \times 10^9 s}
         \label{eq:ch3_sim_tf}

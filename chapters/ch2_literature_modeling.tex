@@ -99,7 +99,7 @@ To guarantee Continuous Conduction Mode across the entire load range, the averag
     L_{\text{crit}} = \frac{R (1-D)^2}{2 f_s}
     \label{eq:ch2_Lcrit}
 \end{equation}
-For the design specifications of this thesis ($R = 10\,\Omega$, $f_s = 200\,\text{kHz}$, and $D_{\min} \approx 0.462$ at $V_{in} = 14\,\text{V}$), $L_{\text{crit}} \approx 7.24\,\mu\text{H}$. Selecting $L = 100\,\mu\text{H}$ (base benchmark) and $L = 150\,\mu\text{H}$ (simulation model) ensures deep CCM operation with low current ripple across all operating points, as depicted in Figure~\ref{fig:ch2_conversion_curve}.
+For the design specifications of this thesis ($R = 10\,\Omega$, $f_s = 200\,\text{kHz}$, and $D_{\min} \approx 0.462$ at $V_{in} = 14\,\text{V}$), $L_{\text{crit}} \approx 7.24\,\mu\text{H}$. Selecting $L = 100\,\mu\text{H}$ (hardware design of~[4]) and $L = 150\,\mu\text{H}$ (simulation model) ensures deep CCM operation with low current ripple across all operating points, as depicted in Figure~\ref{fig:ch2_conversion_curve}.
 
 \input{figures/ch2/fig_2_6}
 
@@ -240,7 +240,7 @@ Consequently, the worst-case dynamic stability condition always occurs at minimu
 
 \input{figures/ch2/fig_2_12}
 
-Table~\ref{tab:ch2_freq_summary} summarizes the calculated characteristic frequencies ($f_0, f_{z,\text{RHP}}$) across all three operating modes for both the base benchmark ($L = 100\,\mu\text{H}, C = 246\,\mu\text{F}$) and the simulation model ($L = 150\,\mu\text{H}, C = 470\,\mu\text{F}$) at nominal load $R = 10\,\Omega$.
+Table~\ref{tab:ch2_freq_summary} summarizes the calculated characteristic frequencies ($f_0, f_{z,\text{RHP}}$) across all three operating modes for both the hardware design of~[4] ($L = 100\,\mu\text{H}, C = 246\,\mu\text{F}$) and the simulation model ($L = 150\,\mu\text{H}, C = 470\,\mu\text{F}$) at nominal load $R = 10\,\Omega$.
 
 \begin{table}[!htbp]
     \centering
@@ -262,7 +262,7 @@ Table~\ref{tab:ch2_freq_summary} summarizes the calculated characteristic freque
     \end{tabular}
 \end{table}
 
-As verified in Table~\ref{tab:ch2_freq_summary}, a design guideline for worst-case boost stability is to keep the linear Type-III crossover frequency below about $30\%$ of the worst-case RHPZ frequency ($f_{z,\text{RHP}} = 4.24\,\text{kHz}$ in the base benchmark and $2.83\,\text{kHz}$ in the simulation model, both from the worst-case boost row), which caps the closed-loop bandwidth near $1\text{--}2\,\text{kHz}$. This analytical proof establishes the necessity of the Dual Adaptive Sawtooth Height Control (Dual ASHC) architecture developed in Chapter~III, which bypasses the RHPZ bandwidth bottleneck by injecting simultaneous line ($V_{in}$) and load ($I_{out}$) feedforward directly into the PWM carrier ramp.
+As verified in Table~\ref{tab:ch2_freq_summary}, a design guideline for worst-case boost stability is to keep the linear Type-III crossover frequency below about $30\%$ of the worst-case RHPZ frequency ($f_{z,\text{RHP}} = 4.24\,\text{kHz}$ in the hardware design of~[4] and $2.83\,\text{kHz}$ in the simulation model, both from the worst-case boost row), which caps the closed-loop bandwidth near $1\text{--}2\,\text{kHz}$. This analytical proof establishes the necessity of the Dual Adaptive Sawtooth Height Control (Dual ASHC) architecture developed in Chapter~III, which bypasses the RHPZ bandwidth bottleneck by injecting simultaneous line ($V_{in}$) and load ($I_{out}$) feedforward directly into the PWM carrier ramp.
 
 \section{Conclusion}
 This chapter reviewed the principal techniques proposed to improve the transient response of CCM buck-boost converters, namely DCM operation, tri-state topologies, current-mode control, and feedforward-based Single ASHC, and compared their advantages and limitations. The review shows that none of these methods compensates both input-voltage and load-current disturbances on a classical single-switch power stage at fixed switching frequency, which defines the research gap addressed in this thesis.
