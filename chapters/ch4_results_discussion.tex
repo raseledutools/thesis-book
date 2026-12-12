@@ -52,7 +52,7 @@ Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and d
         \midrule
         Nominal Input / Output Voltage & $V_{in} = 12\,\text{V}$ ($10\,\text{V}\text{--}14\,\text{V}$ range), $V_{out} = -12\,\text{V}$ \\
         Switching Frequency ($f_s$) & $200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$) \\
-        Power Stage Passive Elements & $L = 150\,\mu\text{H}$ (Sim.) / $100\,\mu\text{H}$ (Base), $C = 470\,\mu\text{F}$ (Sim.) / $246\,\mu\text{F}$ (Base) \\
+        Power Stage Passive Elements & $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$ \\
         Nominal Load Resistance ($R$) & $10\,\Omega$ ($I_{out} = 1.2\,\text{A}$, $P_{out} = 14.4\,\text{W}$) \\
         ASHC Timing Capacitor ($C_{11}$) & $1\,\text{nF}$, Auxiliary Supply $V_{DD} = 15\,\text{V}$, Scaling $\beta = 1.83$ \\
         Line Step-Up Test & $10\,\text{V} \to 14\,\text{V}$ ($+40\%$) at $t = 20\,\text{ms}$, $R = 10\,\Omega$ \\
@@ -262,13 +262,13 @@ Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples p
 
 \begin{table}[!htbp]
     \centering
-    \caption{Quantitative state-of-the-art comparison of the proposed Dual ASHC with the Classical BBC and Single ASHC of the base paper.}
+    \caption[Quantitative state-of-the-art comparison of the proposed Dual ASHC with the Classical BBC and Single ASHC]{Quantitative state-of-the-art comparison of the proposed Dual ASHC with the Classical BBC and Single ASHC from existing literature~[4].}
     \label{tab:ch4_literature_benchmark}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.6cm}@{}}
         \toprule
-        \textbf{Parameter} & \textbf{Classical BBC (Base Paper~[4])} & \textbf{Single ASHC (Base Paper~[4])} & \textbf{Proposed Dual ASHC (This Work)} \\
+        \textbf{Parameter} & \textbf{Classical BBC~[4]} & \textbf{Single ASHC~[4]} & \textbf{Proposed Dual ASHC (This Work)} \\
         \midrule
         Control Method & Voltage-mode (Type-III) & Voltage-mode + Line ASHC ($V_{in}$) & Voltage-mode + Dual ASHC ($V_{in}, I_{out}$) \\
         \addlinespace
@@ -293,7 +293,7 @@ Table~\ref{tab:ch4_direct_comparison} consolidates the direct apples-to-apples p
     \end{tabular}
 
     \vspace{4pt}
-    \parbox{\textwidth}{\scriptsize Base paper~[4] values are experimental hardware measurements using $L = 100\,\mu\text{H}$, $C = 246\,\mu\text{F}$ and a load sweep of $R = 7\text{--}16.5\,\Omega$.\\
+    \parbox{\textwidth}{\scriptsize Values from~[4] are experimental hardware measurements using $L = 100\,\mu\text{H}$, $C = 246\,\mu\text{F}$ and a load sweep of $R = 7\text{--}16.5\,\Omega$.\\
     * Proposed Dual ASHC values are switching-level simulation results using $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$ and a load sweep of $R = 10\text{--}20\,\Omega$ ($0.6\text{--}1.2\,\text{A}$), evaluated over the $20\,\text{ms}$ post-step finite horizon.\\
     References~[8]--[10] are compared qualitatively in Table~\ref{tab:ch2_lit_summary}, as they target different topologies or omit directly comparable regulation metrics.}
 \end{table}
