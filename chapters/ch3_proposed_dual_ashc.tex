@@ -1,20 +1,20 @@
 
 \chapter{PROPOSED DUAL ASHC ARCHITECTURE AND CONTROLLER DESIGN}
 \section{Background and Motivation for Dual ASHC}
-As established in Chapter~II, conventional fixed-frequency PWM DC-DC buck-boost converters operating in Continuous Conduction Mode (CCM) exhibit non-minimum phase dynamics due to a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function $G_{vd}(s)$. Because an RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag, closed-loop stability under linear Voltage-Mode Control (VMC) requires restricting the Type-III compensator crossover frequency well below $30\%$ of the worst-case RHPZ frequency. This severe bandwidth bottleneck causes sluggish error-amplifier slewing, resulting in large output voltage overshoots, deep undershoots, and prolonged settling times during transient disturbances.
+As established in Chapter~II, conventional fixed-frequency PWM DC-DC buck-boost converters operating in Continuous Conduction Mode (CCM) exhibit non-minimum phase dynamics due to a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function $G_{vd}(s)$. Because an RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag, closed-loop stability under linear Voltage-Mode Control (VMC) requires restricting the Type-III compensator crossover frequency well below $30\%$ of the worst-case RHPZ frequency. This tight bandwidth limit makes the error amplifier respond slowly, which leads to large output voltage overshoots, deep undershoots, and prolonged settling times during transient disturbances.
 
-Although the existing Single Adaptive Sawtooth Height Control (Single ASHC) scheme overcomes this bandwidth limitation during input voltage transients by modulating the PWM sawtooth carrier peak amplitude inversely with $V_{in}$, it leaves load-side disturbances completely uncompensated. Specifically, when a sudden load current step ($\Delta I_{out}$) occurs while $V_{in}$ remains constant, a Single ASHC circuit maintains a static sawtooth peak height. Consequently, the entire burden of adjusting the switch duty cycle falls back on the slow, RHPZ-constrained Type-III feedback loop, leading to pronounced output voltage dips or spikes and suboptimal load regulation.
+The existing Single Adaptive Sawtooth Height Control (Single ASHC) scheme gets around this limit for input voltage transients by modulating the PWM sawtooth carrier peak amplitude inversely with $V_{in}$. However, it leaves load-side disturbances completely uncompensated. When a sudden load current step ($\Delta I_{out}$) occurs while $V_{in}$ remains constant, a Single ASHC circuit maintains a static sawtooth peak height. The slow, RHPZ-constrained Type-III feedback loop then has to adjust the switch duty cycle on its own. The result is noticeable output voltage dips or spikes and weaker load regulation.
 
-To achieve fast, cycle-by-cycle transient suppression under both line and load perturbations without modifying the single-switch power stage topology or increasing the switching frequency ($f_s = 200\,\text{kHz}$), this chapter develops a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} architecture.
+To obtain fast, cycle-by-cycle transient suppression under both line and load perturbations without modifying the single-switch power stage topology or increasing the switching frequency ($f_s = 200\,\text{kHz}$), this chapter develops a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} architecture.
 
 \input{figures/ch3/fig_3_1}
 
 Figure~\ref{fig:ch3_timing} illustrates the operating principle of the proposed Dual ASHC controller across all four disturbance regimes:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
-    \item \textbf{Line Step-Up ($V_{in}\uparrow$):} A sudden rise in $V_{in}$ increases the conditioning control voltage $V_x$, immediately reducing the timing capacitor charging current $I_{charge}$ and dropping the sawtooth peak height $V_{peak}$. This contracts the active PWM duty cycle within the exact switching cycle of the disturbance, suppressing output overshoot before the slow error signal $E_{sign}$ adjusts.
+    \item \textbf{Line Step-Up ($V_{in}\uparrow$):} A sudden rise in $V_{in}$ increases the conditioning control voltage $V_x$, immediately reducing the timing capacitor charging current $I_{charge}$ and dropping the sawtooth peak height $V_{peak}$. This shortens the active PWM duty cycle within the same switching cycle as the disturbance, suppressing output overshoot before the slow error signal $E_{sign}$ adjusts.
     \item \textbf{Line Step-Down ($V_{in}\downarrow$):} A sudden drop in $V_{in}$ lowers $V_x$, increasing $I_{charge}$ and elevating $V_{peak}$ instantaneously. The expanded duty cycle prevents deep output voltage undershoot.
     \item \textbf{Load Step-Up ($I_{out}\uparrow$):} When load current rises abruptly, the load-sensing channel subtracts a scaled current magnitude signal ($\gamma |I_{out}|$) from the line-sensing signal ($V_x = \alpha V_{in} - \gamma |I_{out}|$). Lowering $V_x$ increases $I_{charge}$, immediately elevating $V_{peak}$ and widening the PWM pulse width to offset parasitic voltage drops and arrest the capacitor voltage dip.
-    \item \textbf{Load Step-Down ($I_{out}\downarrow$):} When load demand drops suddenly, $V_x$ rises, lowering $V_{peak}$ and narrowing the duty cycle immediately so excess stored inductor energy does not overcharge the output capacitor.
+    \item \textbf{Load Step-Down ($I_{out}\downarrow$):} When load demand drops suddenly, $V_x$ rises, lowering $V_{peak}$ and narrowing the duty cycle immediately so that excess energy stored in the inductor does not overcharge the output capacitor.
 \end{enumerate}
 
 Table~\ref{tab:ch3_qualitative} compares the qualitative transient response mechanisms of Classical VMC, Single ASHC, and the proposed Dual ASHC scheme.
@@ -41,9 +41,9 @@ Table~\ref{tab:ch3_qualitative} compares the qualitative transient response mech
 \end{table}
 
 \section{Dual-Channel Analog Signal Conditioning Stage}
-The proposed Dual ASHC subsystem begins with a precision dual-channel analog conditioning stage that synthesizes the composite control potential $V_x$ from both input voltage and output load current. As shown in Figure~\ref{fig:ch3_conditioning}, the input supply voltage $V_{in}$ is scaled by a resistive divider factor $\alpha = R_{b1}/(R_{a1}+R_{b1})$ to maintain $V_x$ strictly below the auxiliary supply rail $V_{DD}$ for linear current-source operation.
+The first stage of the proposed Dual ASHC subsystem is a precision dual-channel analog conditioning circuit that forms the composite control potential $V_x$ from both input voltage and output load current. As shown in Figure~\ref{fig:ch3_conditioning}, the input supply voltage $V_{in}$ is scaled by a resistive divider factor $\alpha = R_{b1}/(R_{a1}+R_{b1})$ to maintain $V_x$ strictly below the auxiliary supply rail $V_{DD}$ for linear current-source operation.
 
-Because the classical inverting buck-boost converter produces a negative output voltage ($V_{out} = -12\,\text{V}$), the load current flows from ground through the load resistance toward the negative output bus. Therefore, the output load current is sensed across a low-value shunt resistor $R_{sh}$ (or current sensor) and conditioned through a polarity-rectifying differential sense amplifier of gain $A_{cs}$ (represented by an absolute-value magnitude stage $|I_{out}|$ in simulation), ensuring a strictly positive unipolar voltage $\gamma |I_{out}|$, where $\gamma = R_{sh} A_{cs}$.
+Because the classical inverting buck-boost converter produces a negative output voltage ($V_{out} = -12\,\text{V}$), the load current flows from ground through the load resistance toward the negative output bus. The output load current is therefore sensed across a low-value shunt resistor $R_{sh}$ (or current sensor) and conditioned through a polarity-rectifying differential sense amplifier of gain $A_{cs}$ (represented by an absolute-value magnitude stage $|I_{out}|$ in simulation), ensuring a strictly positive unipolar voltage $\gamma |I_{out}|$, where $\gamma = R_{sh} A_{cs}$.
 
 \input{figures/ch3/fig_3_2}
 
@@ -65,7 +65,7 @@ Negative feedback through resistor $R_1$ forces the inverting terminal of $U_1$ 
     I_{charge} = I_C \approx I_E = \frac{V_{DD} - V_x}{R_2} = \frac{V_{DD} - \alpha V_{in} + \gamma |I_{out}|}{R_2}
     \label{eq:ch3_icharge}
 \end{equation}
-To guarantee linear current-source operation without saturating $Q_1$, the auxiliary rail $V_{DD}$ must exceed $V_{x(\max)} + V_{CE(\text{sat}),Q1}$ across all operating conditions.
+To ensure linear current-source operation without saturating $Q_1$, the auxiliary rail $V_{DD}$ must exceed $V_{x(\max)} + V_{CE(\text{sat}),Q1}$ across all operating conditions.
 
 Each $5\,\mu\text{s}$ switching cycle comprises two distinct intervals controlled by reset switch $Q_2$ (biased via $R_5 = R_6 = 3.3\,\text{k}\Omega$):
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
@@ -136,14 +136,14 @@ Substituting~\eqref{eq:ch3_d_tilde} into the open-loop converter output equation
     \tilde{v}_{out}(s) = \frac{T_1(s)}{1 + T_1(s)} \frac{\tilde{v}_{ref}(s)}{H(s)} + \underbrace{\frac{G_{vg}(s) - K_{ff,v} G_{vd}(s)}{1 + T_1(s)}}_{G_{vg,\text{cl}}(s)} \tilde{v}_{in}(s) - \underbrace{\frac{Z_{out}(s) - K_{ff,i} G_{vd}(s)}{1 + T_1(s)}}_{Z_{out,\text{cl}}(s)} \tilde{i}_{out}(s)
     \label{eq:ch3_cl_tf}
 \end{equation}
-where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Equation~\eqref{eq:ch3_cl_tf} provides the rigorous analytical proof of why Dual ASHC outperforms Single ASHC:
+where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Equation~\eqref{eq:ch3_cl_tf} shows analytically why Dual ASHC can outperform Single ASHC:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.35em]
     \item \textbf{Line Disturbance Cancellation ($G_{vg,\text{cl}}(0) \to 0$):} Selecting $K_{ff,v} \approx G_{vg}(0)/G_{vd}(0) = D_0(1-D_0)/V_{in0}$ nulls steady-state audio susceptibility, suppressing input voltage step transients.
     \item \textbf{Load Disturbance Cancellation ($Z_{out,\text{cl}}(0) \to 0$):} In Single ASHC ($\gamma = 0$), $K_{ff,i} = 0$, leaving the closed-loop output impedance purely equal to $Z_{out}(s)/(1+T_1(s))$. By introducing $\gamma > 0$, selecting $K_{ff,i} \approx Z_{out}(0)/G_{vd}(0)$ cancels the DC and low-frequency output impedance drop caused by parasitic resistances ($r_L, r_m, r_D$), accelerating load step recovery without increasing Type-III integrator gain.
 \end{itemize}
 
 \section{Type-III Compensator Synthesis via K-Factor Method}
-To guarantee zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[7] (Figure~\ref{fig:ch3_type3}).
+To ensure zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[7] (Figure~\ref{fig:ch3_type3}).
 
 \input{figures/ch3/fig_3_7}
 
@@ -180,7 +180,7 @@ Figure~\ref{fig:ch3_arch} shows the complete closed-loop architecture that integ
 \input{figures/ch3/fig_3_8}
 
 \section{Multi-Mode Stability Bounds on Load Gain (\texorpdfstring{$\gamma$}{γ}) and Design Workflow}
-Across the $10\,\text{V}\text{--}14\,\text{V}$ input range, the buck-boost converter transitions through buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) modes. While increasing $\gamma$ strengthens load disturbance cancellation via $K_{ff,i}$, an excessively large $\gamma$ amplifies current-sense switching ripple and can erode phase margin in boost mode.
+Across the $10\,\text{V}\text{--}14\,\text{V}$ input range, the buck-boost converter transitions through buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) modes. Increasing $\gamma$ strengthens load disturbance cancellation via $K_{ff,i}$, but an excessively large $\gamma$ amplifies current-sense switching ripple and can erode phase margin in boost mode.
 
 Across the operating envelope ($V_{in} \in [10\,\text{V}, 14\,\text{V}]$, $I_{out} \in [0.72\,\text{A}, 1.68\,\text{A}]$), the minimum sawtooth peak height $V_{peak(\min)}$ occurs at maximum input voltage and minimum load current:
 \begin{equation}
@@ -201,7 +201,7 @@ Within this analytical stability window, $\gamma = 0.10$ is selected through mul
 
 \input{figures/ch3/fig_3_9}
 
-Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Table~\ref{tab:ch3_params} compiles all power stage, compensator, and Dual ASHC parameters utilized in this thesis.
+Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Table~\ref{tab:ch3_params} lists all power stage, compensator, and Dual ASHC parameters utilized in this thesis.
 
 \begin{table}[htbp]
     \centering
@@ -259,4 +259,4 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
 \section{Conclusion}
 This chapter presented the proposed Dual ASHC architecture for the inverting buck-boost converter. A dual-channel analog conditioning network was introduced to combine the input-voltage and load-current signals, and a variable sawtooth generator synchronized by a TL494-based Narrow Pulse Generator was designed so that the PWM ramp height follows the composite law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$. Small-signal linearization of this law showed that the input-voltage and load-current feedforward paths act directly on the duty cycle and therefore bypass the slow error-amplifier loop.
 
-A Type-III compensator was synthesized using the K-factor method, and an analytical upper bound on the load-channel gain $\gamma$ was derived from the phase-margin and op-amp saturation limits across the buck, nominal, and boost modes. These design equations, together with the parameters compiled in Table~\ref{tab:ch3_params}, form the basis of the MATLAB/Simulink models whose performance is evaluated in Chapter~IV.
+A Type-III compensator was synthesized using the K-factor method, and an analytical upper bound on the load-channel gain $\gamma$ was derived from the phase-margin and op-amp saturation limits across the buck, nominal, and boost modes. These design equations, together with the parameters listed in Table~\ref{tab:ch3_params}, form the basis of the MATLAB/Simulink models whose performance is evaluated in Chapter~IV.

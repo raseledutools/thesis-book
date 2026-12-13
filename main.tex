@@ -30,6 +30,12 @@
 \IfFontExistsTF{STIX Two Math}%
   {\setmathfont{STIX Two Math}}%
   {\setmathfont{Latin Modern Math}}
+% Word-style equations: letters and digits in Times New Roman, symbols stay in STIX
+\IfFileExists{fonts/times.ttf}{%
+  \setmathfont{times.ttf}[Path=./fonts/, range={up/{latin,Latin,num,Greek}}]
+  \setmathfont{timesi.ttf}[Path=./fonts/, range={it/{latin,Latin,greek}}]
+  \setmathfont{timesbd.ttf}[Path=./fonts/, range={bfup/{latin,Latin,num}}]
+}{}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
