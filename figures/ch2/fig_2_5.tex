@@ -35,21 +35,21 @@
     \node[rotate=90, font=\normalsize] at (-1.55, 0.85) {$v_L(t)$};
     
     % Y-ticks labels
-    \node[left=4pt, font=\footnotesize] at (0, 1.45) {$+V_{in}$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.85) {$0$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.25) {$-|V_{out}|$};
+    \node[left=4pt, font=\small] at (0, 1.45) {$+V_{in}$};
+    \node[left=4pt, font=\small] at (0, 0.85) {$0$};
+    \node[left=4pt, font=\small] at (0, 0.25) {$-|V_{out}|$};
 
     % Shaded areas
     \fill[vbluefill] (0, 0.85) rectangle (3.0, 1.45);
     \fill[vorangefill] (3.0, 0.85) rectangle (6.0, 0.25);
 
     % Area formulas
-    \node[color=vblue, font=\footnotesize] at (1.5, 1.15) {$A^+ = V_{in} D T_s$};
-    \node[color=vorange, font=\footnotesize] at (4.5, 0.55) {$A^- = |V_{out}| D' T_s$};
+    \node[color=vblue, font=\small] at (1.5, 1.15) {$A^+ = V_{in} D T_s$};
+    \node[color=vorange, font=\small] at (4.5, 0.55) {$A^- = |V_{out}| D' T_s$};
 
     % Switch state headers
-    \node[color=vblue, font=\bfseries\footnotesize] at (7.5, 1.72) {$S_m$ ON};
-    \node[color=iteal, font=\bfseries\footnotesize] at (10.5, 1.72) {$S_m$ OFF};
+    \node[color=vblue, font=\bfseries\small] at (7.5, 1.72) {$S_m$ ON};
+    \node[color=iteal, font=\bfseries\small] at (10.5, 1.72) {$S_m$ OFF};
 
     % Horizontal zero line
     \draw[dashedgrid] (0, 0.85) -- (12.0, 0.85);
@@ -77,10 +77,10 @@
     \node[rotate=90, font=\normalsize] at (-1.55, 0.90) {$i_L(t)$};
     
     % Y-ticks labels (spaced carefully so they never overlap)
-    \node[left=4pt, font=\footnotesize] at (0, 1.55) {$I_{L,\max}$};
+    \node[left=4pt, font=\footnotesize] at (0, 1.68) {$I_{L,\max}$};
     \node[left=4pt, font=\footnotesize] at (0, 1.25) {$I_L$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.95) {$I_{L,\min}$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.05) {$0$};
+    \node[left=4pt, font=\footnotesize] at (0, 0.82) {$I_{L,\min}$};
+    \node[left=4pt, font=\small] at (0, 0.05) {$0$};
 
     % Horizontal reference lines
     \draw[dashedgrid] (0, 1.55) -- (12.0, 1.55);
@@ -102,10 +102,10 @@
 
     % Delta i_L indicator
     \draw[<->, color=dred, line width=0.9pt] (3.25, 0.95) -- (3.25, 1.55);
-    \node[right=3pt, color=dred, font=\footnotesize] at (3.25, 1.25) {$\Delta i_L$};
+    \node[right=3pt, color=dred, font=\small] at (3.25, 1.25) {$\Delta i_L$};
 
     % CCM label
-    \node[color=iteal, font=\footnotesize] at (7.5, 0.42) {CCM: $i_L(t) > 0\ \forall t$};
+    \node[color=iteal, font=\small] at (7.5, 0.42) {CCM: $i_L(t) > 0\ \forall t$};
 \end{scope}
 
 % =========================================================================
@@ -117,7 +117,7 @@
     
     % Y-ticks labels
     \node[left=4pt, font=\footnotesize] at (0, 1.25) {$I_L$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.05) {$0$};
+    \node[left=4pt, font=\small] at (0, 0.05) {$0$};
 
     % Horizontal reference line
     \draw[dashedgrid] (0, 1.25) -- (12.0, 1.25);
@@ -127,7 +127,7 @@
     \fill[itealfill] (9.0, 0.05) -- (9.0, 1.55) -- (12.0, 0.95) -- (12.0, 0.05) -- cycle;
 
     % Conduction label
-    \node[color=dred, font=\footnotesize] at (4.5, 0.55) {$D_{sw}$ conducts};
+    \node[color=dred, font=\small] at (4.5, 0.55) {$D_{sw}$ conducts};
 
     % Vertical dashed lines
     \foreach \x in {3.0, 6.0, 9.0, 12.0} {
@@ -152,17 +152,17 @@
     \node[rotate=90, font=\normalsize] at (-1.55, 0.90) {$i_C(t)$};
     
     % Y-ticks labels
-    \node[left=4pt, font=\footnotesize] at (0, 1.35) {$+I_{out}$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.85) {$0$};
-    \node[left=4pt, font=\footnotesize] at (0, 0.35) {$-I_{out}$};
+    \node[left=4pt, font=\small] at (0, 1.35) {$+I_{out}$};
+    \node[left=4pt, font=\small] at (0, 0.85) {$0$};
+    \node[left=4pt, font=\small] at (0, 0.35) {$-I_{out}$};
 
     % Shaded charge areas (Q- and Q+)
     \fill[cpurplefill] (0, 0.35) rectangle (3.0, 0.85);
     \fill[itealfill] (3.0, 0.85) -- (3.0, 1.65) -- (6.0, 1.15) -- (6.0, 0.85) -- cycle;
 
     % Charge labels
-    \node[color=cpurple, font=\footnotesize] at (1.5, 0.60) {$Q^-$};
-    \node[color=iteal, font=\footnotesize] at (4.5, 1.10) {$Q^+$};
+    \node[color=cpurple, font=\small] at (1.5, 0.60) {$Q^-$};
+    \node[color=iteal, font=\small] at (4.5, 1.10) {$Q^+$};
 
     % Horizontal reference lines
     \draw[dashedgrid] (0, 1.35) -- (12.0, 1.35);
@@ -184,14 +184,14 @@
         -- (9.0, 0.35) -- (9.0, 1.65) -- (12.0, 1.15) -- (12.0, 0.35);
 
     % X-axis time labels
-    \node[below=5pt, font=\footnotesize] at (0, 0.05) {$0$};
-    \node[below=5pt, font=\footnotesize] at (3.0, 0.05) {$DT_s$};
-    \node[below=5pt, font=\footnotesize] at (6.0, 0.05) {$T_s$};
-    \node[below=5pt, font=\footnotesize] at (9.0, 0.05) {$(1+D)T_s$};
-    \node[below=5pt, font=\footnotesize] at (12.0, 0.05) {$2T_s$};
+    \node[below=5pt, font=\small] at (0, 0.05) {$0$};
+    \node[below=5pt, font=\small] at (3.0, 0.05) {$DT_s$};
+    \node[below=5pt, font=\small] at (6.0, 0.05) {$T_s$};
+    \node[below=5pt, font=\small] at (9.0, 0.05) {$(1+D)T_s$};
+    \node[below=5pt, font=\small] at (12.0, 0.05) {$2T_s$};
 
     % Bottom Time Title
-    \node[font=\small] at (6.0, -0.75) {Time $t$ (Switching Period $T_s = 5\ \mu\text{s}$ at $f_s = 200\ \text{kHz}$)};
+    \node[font=\small] at (6.0, -1.05) {Time $t$ (Switching Period $T_s = 5\ \mu\text{s}$ at $f_s = 200\ \text{kHz}$)};
 \end{scope}
 
 \end{tikzpicture}%

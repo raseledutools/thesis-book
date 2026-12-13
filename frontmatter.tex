@@ -60,12 +60,12 @@
     \fr{14}{BY}
     \bl{1}
     \fb{14}{Rasel Mia}
-    \fr{12}{Student No: 212113}\fr{12}{Registration No: 2055}\fr{12}{Session: 2021--22}
+    \fr{12}{Student \# 212113}\fr{12}{Registration \# 2055}\fr{12}{Session 2021-22}
     \bl{1}
-    \fr{12}{In Co-operation with}
+    \fr{12}{In co-operation with}
     \bl{1}
     \fb{12}{Md. Maidul Islam}
-    \fr{12}{Student No: 212067}\fr{12}{Registration No: 2040}\fr{12}{Session: 2021--22}
+    \fr{12}{Student \# 212067}\fr{12}{Registration \# 2040}\fr{12}{Session 2021-22}
     \bl{2}
     \fr{12}{Under Supervision of}
     \bl{1}
@@ -134,27 +134,19 @@ Finally, we express our deepest gratitude to our parents, family members, and fr
 % \clearpage
 
 \fmheading{ABSTRACT}{Abstract}
-{\setstretch{1.2}
-Continuous Conduction Mode (CCM) DC-DC buck-boost converters are widely utilized in renewable energy systems, battery-powered electric vehicles, and portable electronic instruments due to their ability to perform both step-down and step-up voltage regulation with a single active switch. However, CCM buck-boost converters exhibit inherent non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function. Because the RHPZ introduces a $+20\,\text{dB/decade}$ gain slope accompanied by a $-90^\circ$ phase lag, conventional linear Voltage-Mode Control (VMC) using Type-III compensators must restrict the loop crossover frequency well below the worst-case RHPZ frequency, resulting in large transient voltage excursions and sluggish settling times. Although existing Single Adaptive Sawtooth Height Control (Single ASHC) circuits accelerate line-transient recovery by modulating the pulse-width modulation (PWM) carrier ramp height inversely with the input voltage ($V_{in}$), sudden load current disturbances ($\Delta I_{out}$) remain completely uncompensated and rely entirely on the slow error-amplifier feedback loop.
-
-To overcome these limitations without altering the single-switch power stage or increasing the fixed $200\,\text{kHz}$ switching frequency, this thesis proposes a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} scheme. First, a parasitic-inclusive averaged small-signal state-space model of the inverting buck-boost converter is formulated to accurately characterize $G_{vd}(s)$, $G_{vg}(s)$, and $Z_{out}(s)$ across buck ($D < 0.5$), nominal ($D = 0.5$), and boost ($D > 0.5$) operating regimes. Second, a dual-channel analog signal conditioning network is synthesized to modulate the sawtooth peak amplitude instantaneously according to the composite control law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$, synchronized by a TL494-based Narrow Pulse Generator (NPG). Analytical closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) are derived targeting a phase margin of $45^\circ$ in boost mode (the parasitic-inclusive simulated nominal duty cycle is $D = 0.52$ versus $0.50$ ideal, and the resulting boost-mode phase margin is $43.94^\circ$).
-
-The complete closed-loop system is implemented and benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC under a line step ($10\,\text{V} \to 14\,\text{V}$), a load step ($20\,\Omega \to 10\,\Omega$, $0.6\,\text{A} \to 1.2\,\text{A}$), and steady-state regulation sweeps. Simulation results confirm that the proposed Dual ASHC controller reduces the peak voltage deviation relative to the Classical BBC by $96.4\%$ (line step, $6.66\,\text{V} \to 0.24\,\text{V}$) and $24.3\%$ (load step, $0.68\,\text{V} \to 0.51\,\text{V}$), and shortens the $\pm 2\%$ line-step settling time from $13.70\,\text{ms}$ (Single ASHC) to $2.07\,\text{ms}$. Steady-state line regulation is tightened to $0.71\,\text{mV/V}$ (versus $525.30\,\text{mV/V}$ for Classical BBC and $54.91\,\text{mV/V}$ for Single ASHC) with a load regulation of $0.61\%$, while the phase margin is $50.32^\circ$, $50.58^\circ$, and $43.94^\circ$ in buck, nominal, and boost modes ($D = 0.49$, $0.52$, and $0.57$), respectively.
-}
-
-\clearpage
+Continuous Conduction Mode (CCM) DC-DC buck-boost converters exhibit non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ), which forces conventional Voltage-Mode Control (VMC) to restrict its loop crossover frequency, resulting in large transient voltage excursions and sluggish settling. Existing Single Adaptive Sawtooth Height Control (Single ASHC) accelerates line-transient recovery, but sudden load-current disturbances remain uncompensated. This thesis proposes a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} scheme that modulates the sawtooth peak amplitude instantaneously according to $V_{peak} = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$, using a TL494-based Narrow Pulse Generator, without altering the single-switch power stage or the fixed $200\,\text{kHz}$ switching frequency. A parasitic-inclusive averaged small-signal model is developed, and the controller is benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC. Relative to the Classical BBC, Dual ASHC reduces the peak voltage deviation by $96.4\%$ (line step, $6.66\,\text{V} \to 0.24\,\text{V}$) and $24.3\%$ (load step, $0.68\,\text{V} \to 0.51\,\text{V}$), and shortens the $\pm 2\%$ line-step settling time from $13.70\,\text{ms}$ (Single ASHC) to $2.07\,\text{ms}$. Steady-state line regulation is $0.71\,\text{mV/V}$, and the phase margin is $50.32^\circ$, $50.58^\circ$, and $43.94^\circ$ in buck, nominal, and boost modes, respectively.
 
 \clearpage
 
 % ---- CONTENTS, LIST OF FIGURES, LIST OF TABLES (automatic) ----
 \clearpage
-\phantomsection\addcontentsline{toc}{chapter}{Contents}
-\tableofcontents
+\phantomsection\addcontentsline{toc}{section}{Contents}
+{\hyphenpenalty=10000\exhyphenpenalty=10000 \tableofcontents}
 \clearpage
-\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
+\phantomsection\addcontentsline{toc}{section}{List of Figures}
 \listoffigures
 \clearpage
-\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+\phantomsection\addcontentsline{toc}{section}{List of Tables}
 \listoftables
 \clearpage
 

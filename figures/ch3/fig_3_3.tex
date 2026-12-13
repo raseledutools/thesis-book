@@ -4,7 +4,7 @@
 % figures/ch3/fig_3_3.tex
 % Variable Sawtooth Height Generator for Proposed Dual ASHC Scheme
 % Strictly aligned with Section 3.3, Eq. (3.2)-(3.4), and Table 3.2
-\begin{circuitikz}[american, >=latex, font=\footnotesize,
+\begin{circuitikz}[american, >=latex, font=\small,
                    scale=0.90, transform shape]
   \ctikzset{bipoles/length=1.05cm}
 
@@ -12,12 +12,12 @@
   % 1. VOLTAGE-CONTROLLED CURRENT SOURCE (U1: LT1213, Q1: 2N2907 PNP)
   % =========================================================================
   \node[pnp] (Q1) at (6.50, 5.20) {};
-  \node[right=4pt, align=left, font=\scriptsize] at (Q1.E |- Q1.B)
+  \node[right=4pt, align=left, font=\footnotesize] at (Q1.E |- Q1.B)
         {\textbf{$Q_1$}\\2N2907};
 
   \node[op amp, scale=0.95] (U1) at (3.60, 5.20) {};
-  \node[font=\scriptsize\bfseries] at (3.42, 5.20) {$U_1$};
-  \node[below=2pt, font=\scriptsize, black!75] at (3.60, 4.35) {LT1213};
+  \node[font=\footnotesize\bfseries] at (3.42, 5.20) {$U_1$};
+  \node[below=2pt, font=\footnotesize, black!75] at (3.60, 4.35) {LT1213};
 
   % Laser-straight base drive from U1.out to Q1.B
   \draw (U1.out) -- (Q1.B);
@@ -25,7 +25,7 @@
   % Auxiliary Supply Rail VDD -> R2 (3 kOhm) -> Emitter node -> Q1.E
   \coordinate (emnode) at (6.50, 6.65);
   \draw (6.00, 8.65) -- (7.00, 8.65);
-  \node[above=2pt, font=\footnotesize\bfseries] at (6.50, 8.65) {$V_{DD}$};
+  \node[above=2pt, font=\small\bfseries] at (6.50, 8.65) {$V_{DD}$};
   \draw (6.50, 8.65) to[R, l_={$R_2 = 3\text{ k}\Omega$}] (emnode)
         to[short, *-] (Q1.E);
 
@@ -37,10 +37,10 @@
   % Dual-Conditioned Control Input Vx -> U1.+ (non-inverting input)
   \coordinate (xvin) at (-0.40, 0);
   \draw (xvin |- U1.+) to[short, o-] (U1.+);
-  \node[left=3pt, align=right, font=\footnotesize\bfseries, red!75!black]
+  \node[left=3pt, align=right, font=\small\bfseries, red!75!black]
         at (xvin |- U1.+)
         {$V_x = \alpha V_{in} - \gamma|I_{out}|$\\[1pt]
-         \normalfont\scriptsize\color{black!75}(From Fig.~3.2)};
+         \normalfont\footnotesize\color{black!75}(From Fig.~3.2)};
 
   % =========================================================================
   % 2. TIMING CAPACITOR C11 & CHARGING CURRENT I_charge
@@ -53,7 +53,7 @@
 
   % Crisp blue I_charge current arrow beside collector branch
   \draw[->, thick, blue!75!black] (6.95, 4.10) -- (6.95, 3.00)
-        node[midway, right=2pt, font=\footnotesize\bfseries, blue!75!black] {$I_{charge}$};
+        node[midway, right=2pt, font=\small\bfseries, blue!75!black] {$I_{charge}$};
 
   % Timing Capacitor C11 = 1 nF (0.001 uF) down to common ground rail
   \draw (capnode) to[C, l_={\shortstack[l]{$C_{11}$\\$1\text{ nF}$}}] (gndrail);
@@ -62,7 +62,7 @@
   % 3. SYNCHRONOUS RESET SWITCH (Q2: 2N2222 NPN) & NPG INTERFACE
   % =========================================================================
   \node[npn] (Q2) at (3.30, 1.15) {};
-  \node[right=4pt, align=left, font=\scriptsize] at (Q2.C |- Q2.B)
+  \node[right=4pt, align=left, font=\footnotesize] at (Q2.C |- Q2.B)
         {\textbf{$Q_2$}\\2N2222};
 
   % Discharge damping resistor R3 = 100 Ohm from capnode to Q2.C
@@ -83,8 +83,8 @@
 
   % Narrow Pulse Generator (NPG) Block
   \draw[thick, fill=teal!5, rounded corners=2pt] (-3.25, 0.55) rectangle (-0.85, 1.75);
-  \node[align=center, font=\scriptsize\bfseries] at (-2.05, 1.15)
-        {Narrow Pulse\\Generator (NPG)\\[-1pt]\normalfont\tiny(From Fig.~3.4)};
+  \node[align=center, font=\footnotesize\bfseries] at (-2.05, 1.15)
+        {Narrow Pulse\\Generator (NPG)\\[-1pt]\normalfont\footnotesize(From Fig.~3.4)};
   \draw (-0.85, 1.15) -- (-0.40, 1.15);
 
   % Mini Narrow Pulse waveform icon (transform shape=false for crisp text)
@@ -94,8 +94,8 @@
       -- (1.2,0) -- (1.2,0.9) -- (1.4,0.9) -- (1.4,0)
       -- (2.1,0) -- (2.1,0.9) -- (2.3,0.9) -- (2.3,0) -- (2.6,0);
     \draw[<->, thin, black!75] (0.4, -0.35) -- (1.3, -0.35)
-          node[midway, below=1pt, font=\scriptsize] {$T_{sw}=5\,\mu\text{s}$};
-    \node[above=1pt, font=\scriptsize, teal!75!black] at (1.3, 0.92) {$V_{pulse}$};
+          node[midway, below=1pt, font=\footnotesize] {$T_{sw}=5\,\mu\text{s}$};
+    \node[above=1pt, font=\footnotesize, teal!75!black] at (1.3, 0.92) {$V_{pulse}$};
   \end{scope}
 
   % =========================================================================
@@ -105,27 +105,27 @@
 
   % Scaling Gain Block (beta)
   \draw[thick, fill=blue!5, rounded corners=2pt] (9.75, 1.85) rectangle (11.65, 3.05);
-  \node[align=center, font=\footnotesize\bfseries] at (10.70, 2.58) {$\beta = 1.83$};
-  \node[font=\scriptsize, black!75] at (10.70, 2.15) {(LF347N)};
+  \node[align=center, font=\small\bfseries] at (10.70, 2.58) {$\beta = 1.83$};
+  \node[font=\footnotesize, black!75] at (10.70, 2.15) {(LF347N)};
 
   % Raw sawtooth icon before beta block (transform shape=false for crisp text)
   \begin{scope}[shift={(8.25, 3.30)}, scale=0.42, transform shape=false]
     \draw[thick, black] (0,0) -- (0.9,0.75) -- (0.9,0) -- (1.8,0.75) -- (1.8,0);
-    \node[above=1pt, font=\scriptsize] at (0.9, 0.78) {$v_{C11}$};
+    \node[above=1pt, font=\footnotesize] at (0.9, 0.78) {$v_{C11}$};
   \end{scope}
 
   % Final Scaled Sawtooth Output V_saw1
   \draw (11.65, 2.45) to[short, -o] (12.85, 2.45)
-        node[right=3pt, align=left, font=\footnotesize\bfseries, blue!75!black]
+        node[right=3pt, align=left, font=\small\bfseries, blue!75!black]
         {$V_{saw1} = \beta v_{C11}$\\[1pt]
-         \normalfont\scriptsize\color{black!75}(To PWM Comp.)};
+         \normalfont\footnotesize\color{black!75}(To PWM Comp.)};
 
   % Scaled red sawtooth icon above output wire (transform shape=false for crisp text)
   \begin{scope}[shift={(11.75, 3.35)}, scale=0.45, transform shape=false]
     \draw[thick, red!75!black]
       (0,0) -- (0.9,1.25) -- (0.9,0) -- (1.8,1.25) -- (1.8,0);
     \draw[<->, thin, black!75] (0, -0.32) -- (0.9, -0.32)
-          node[midway, below=1pt, font=\scriptsize] {$T_{sw}$};
+          node[midway, below=1pt, font=\footnotesize] {$T_{sw}$};
   \end{scope}
 
 \end{circuitikz}

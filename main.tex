@@ -38,7 +38,7 @@
 \definecolor{tblhead}{HTML}{D9E2F3}% light blue-grey table header
 \definecolor{tblsub}{HTML}{F2F4F8}% very light sub-header row
 \setlength{\extrarowheight}{2.5pt}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}% no per-line font-size stretching: every line stays exactly 12pt
 \usepackage{float}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
@@ -65,7 +65,7 @@
 % DUET format: heading 16pt bold centred CAPITAL, then 3 blank lines of 12pt before the text
 \newcommand{\fmhsize}{16}\newcommand{\fmhskip}{19}
 \newcommand{\fmheadingnotoc}[1]{\begin{center}{\fontsize{\fmhsize}{\fmhskip}\selectfont\bfseries #1}\end{center}\vspace{27pt}}
-\newcommand{\fmheading}[2]{\phantomsection\addcontentsline{toc}{chapter}{#2}\fmheadingnotoc{#1}}
+\newcommand{\fmheading}[2]{\phantomsection\addcontentsline{toc}{section}{#2}\fmheadingnotoc{#1}}
 
 % --- TOC / LOF / LOT: dotted leaders, ALL-CAPS titles (override babel captions) ---
 \AtBeginDocument{%
@@ -81,9 +81,9 @@
 \renewcommand{\cftafterlottitle}{\hfill}
 \renewcommand{\cftchappresnum}{CHAPTER }
 \setlength{\cftchapnumwidth}{7.2em}
-\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchapfont}{\normalfont\fontsize{14}{17}\selectfont}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont\fontsize{14}{17}\selectfont}
 \setlength{\cftsecindent}{0pt}\setlength{\cftsecnumwidth}{3em}
 \setlength{\cftsubsecindent}{3em}\setlength{\cftsubsecnumwidth}{3.5em}
 \renewcommand{\cftfigpresnum}{Figure }\renewcommand{\cftfigaftersnum}{:}

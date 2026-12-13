@@ -3,18 +3,18 @@
   \centering
   \ctikzset{bipoles/length=0.95cm}
   \adjustbox{max width=\textwidth}{%
-\begin{circuitikz}[american, >=latex, font=\footnotesize,
+\begin{circuitikz}[american, >=latex, font=\small,
                    scale=0.80, transform shape]
 
   % --- Block & Junction Styles ---
   \tikzset{
     ctrlblk/.style={
       draw, thick, rounded corners=2.5pt, align=center,
-      minimum width=2.45cm, minimum height=0.88cm, font=\scriptsize\bfseries
+      minimum width=2.45cm, minimum height=0.88cm, font=\footnotesize\bfseries
     },
     sum/.style={
       draw, thick, circle, fill=white,
-      minimum size=0.48cm, inner sep=0pt, font=\footnotesize\bfseries
+      minimum size=0.48cm, inner sep=0pt, font=\small\bfseries
     }
   }
 
@@ -24,7 +24,7 @@
   % Generous left (-1.20) & right (15.85) margins so Vin and Vout sit cleanly inside
   \draw[dashed, thick, rounded corners=4pt, blue!45!black, fill=blue!2]
         (-1.20, 2.75) rectangle (15.85, 7.35);
-  \node[below left=4pt and 6pt, font=\scriptsize\bfseries, blue!75!black]
+  \node[below left=4pt and 6pt, font=\footnotesize\bfseries, blue!75!black]
         at (15.85, 7.35) {Inverting Buck-Boost Power Stage (CCM)};
 
   % Input Source V_in (larger bipole length -> crisp +/- signs) & Ground Bus
@@ -36,7 +36,7 @@
   \draw (0.15, 6.00) to[R, l={$r_{in}$}] (2.15, 6.00)
         to[nos, l={$S_m$}, name=Sm] (4.15, 6.00)
         to[R, l={$r_m$}] (6.15, 6.00) coordinate (swnode);
-  \node[above=16pt, font=\scriptsize\bfseries, blue!75!black] at (3.15, 6.00) {MOSFET};
+  \node[above=16pt, font=\footnotesize\bfseries, blue!75!black] at (3.15, 6.00) {MOSFET};
 
   % Inductor L + ESR r_L (with i_L arrow)
   \draw (swnode) to[short, *-, i={$i_L$}] (6.15, 5.45)
@@ -56,9 +56,9 @@
   \draw (captop) -- (13.25, 6.00) coordinate (vouttap)
         to[R, l_={$R$}, *-] (13.25, 3.55);
 
-  \node[font=\footnotesize\bfseries] at (13.80, 5.75) {$-$};
-  \node[font=\footnotesize\bfseries] at (13.80, 3.80) {$+$};
-  \node[right=8pt, font=\footnotesize] at (13.55, 4.78) {$V_{out} = -12\,\text{V}$};
+  \node[font=\small\bfseries] at (13.80, 5.75) {$-$};
+  \node[font=\small\bfseries] at (13.80, 3.80) {$+$};
+  \node[right=8pt, font=\small] at (13.55, 4.78) {$V_{out} = -12\,\text{V}$};
 
   % =========================================================================
   % 2. BOTTOM SECTION: CLASSICAL VOLTAGE-MODE TYPE-III CONTROL LOOP (y = 1.15)
@@ -71,29 +71,29 @@
   \node[ctrlblk, fill=orange!6, minimum width=2.65cm] (Saw) at (2.55, -0.55)
         {Fixed Sawtooth\\$V_{saw}$ ($200\,\text{kHz}$)};
   \draw[->, thick] (Saw.north) -- (PWM.south)
-        node[midway, right=3pt, font=\scriptsize] {$V_{saw}$};
+        node[midway, right=3pt, font=\footnotesize] {$V_{saw}$};
 
   % Type-III Compensator G_c(s)
   \node[ctrlblk, fill=yellow!12] (Gc) at (6.25, 1.15)
         {Type-III Comp.\\$G_c(s)$};
   \draw[->, thick] (Gc.west) -- (PWM.east)
-        node[midway, above=2pt, font=\scriptsize] {$E_{sign}$};
+        node[midway, above=2pt, font=\footnotesize] {$E_{sign}$};
 
   % Summing Junction Sigma (+V_ref at bottom, -V_fb at right)
   \node[sum] (Sum) at (9.05, 1.15) {$\Sigma$};
-  \node[above right=1pt and 1pt, font=\scriptsize\bfseries] at (Sum.east) {$-$};
-  \node[below right=1pt and 1pt, font=\scriptsize\bfseries] at (Sum.south) {$+$};
+  \node[above right=1pt and 1pt, font=\footnotesize\bfseries] at (Sum.east) {$-$};
+  \node[below right=1pt and 1pt, font=\footnotesize\bfseries] at (Sum.south) {$+$};
   \draw[->, thick] (Sum.west) -- (Gc.east);
 
   % Reference Voltage V_ref
   \draw[<-, thick] (Sum.south) -- +(0, -0.75)
-        node[below=2pt, font=\footnotesize] {$V_{ref}$};
+        node[below=2pt, font=\small] {$V_{ref}$};
 
   % Inverting Voltage Sensor H(s)
   \node[ctrlblk, fill=yellow!12, minimum width=2.65cm] (Hs) at (12.25, 1.15)
         {Inverting Sensor\\$H(s)$};
   \draw[->, thick] (Hs.west) -- (Sum.east)
-        node[midway, above=2pt, font=\scriptsize] {$V_{fb}$};
+        node[midway, above=2pt, font=\footnotesize] {$V_{fb}$};
 
   % =========================================================================
   % 3. FEEDBACK & GATE DRIVE ROUTING (ZERO CROSSINGS, CLEAR OF ALL TEXT)
@@ -104,7 +104,7 @@
   % Gate Drive (D) from PWM Comp. & Driver straight up to Switch S_m (no label collision)
   \draw[->, thick, red!75!black] (PWM.north) -- (2.55, 2.25)
         -| (3.15, 5.75);
-  \node[left=4pt, font=\scriptsize\bfseries, red!75!black]
+  \node[left=4pt, font=\footnotesize\bfseries, red!75!black]
         at (3.15, 4.45) {Gate Drive ($D$)};
 
 \end{circuitikz}%

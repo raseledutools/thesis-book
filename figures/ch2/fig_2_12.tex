@@ -6,9 +6,9 @@
   \begin{groupplot}[
     group style={
       group size=2 by 1,
-      horizontal sep=1.60cm,
+      horizontal sep=2.30cm,
     },
-    width=6.9cm,
+    width=6.3cm,
     height=5.2cm,
     xmode=log,
     xmin=10, xmax=1e5,
@@ -17,9 +17,9 @@
     grid=both,
     major grid style={black!15, line width=0.4pt},
     minor grid style={black!6, line width=0.25pt},
-    tick label style={font=\footnotesize},
-    label style={font=\footnotesize\bfseries},
-    title style={font=\footnotesize\bfseries, yshift=2pt},
+    tick label style={font=\small},
+    label style={font=\small\bfseries},
+    title style={font=\small\bfseries, yshift=2pt},
     axis line style={thick, black!80}
   ]
 
@@ -32,7 +32,7 @@
     legend image post style={xscale=0.5},
     legend style={
       at={(0.03,0.04)}, anchor=south west,
-      font=\tiny,
+      font=\footnotesize,
       fill=white,
       draw=black!40,
       rounded corners=2pt,
@@ -68,9 +68,9 @@
     \addlegendentry{Boost ($D\!=\!0.600$, $10\,\mathrm{V}$)}
 
     \draw[->, >=latex, semithick, red!75!black]
-      (axis cs:1800, 10.0) -- (axis cs:210, 5.4);
-    \node[anchor=west, font=\scriptsize\bfseries, red!75!black]
-      at (axis cs:1800, 10.0) {Resonant peak};
+      (axis cs:900, 10.0) -- (axis cs:210, 5.4);
+    \node[anchor=west, font=\footnotesize\bfseries, red!75!black]
+      at (axis cs:900, 10.0) {Resonant peak};
 
   \nextgroupplot[
     title={(b) Output Impedance $|Z_{out}(j\omega)|$},
@@ -103,9 +103,9 @@
     };
 
     \draw[->, >=latex, semithick, red!75!black]
-      (axis cs:1800, 9.0) -- (axis cs:245, 6.6);
-    \node[anchor=west, font=\scriptsize\bfseries, red!75!black]
-      at (axis cs:1800, 9.0) {Boost peaking};
+      (axis cs:900, 9.0) -- (axis cs:245, 6.6);
+    \node[anchor=west, font=\footnotesize\bfseries, red!75!black]
+      at (axis cs:900, 9.0) {Boost peaking};
 
   \end{groupplot}
 

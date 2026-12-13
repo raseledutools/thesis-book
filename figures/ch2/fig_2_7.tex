@@ -24,12 +24,12 @@
     major grid style={mlgrid, line width=0.5pt},
     xmin=0.1, xmax=0.9,
     xtick={0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9},
-    tick label style={font=\footnotesize\sffamily, black!85, /pgf/number format/assume math mode=true},
-    label style={font=\footnotesize\sffamily\sansmath, black!85},
+    tick label style={font=\small\sffamily, black!85, /pgf/number format/assume math mode=true},
+    label style={font=\small\sffamily\sansmath, black!85},
     xlabel={Duty cycle, $D$},
-    title style={font=\footnotesize\sffamily\bfseries, black!85, yshift=-1pt},
+    title style={font=\small\sffamily\bfseries, black!85, yshift=-1pt},
     legend style={
-      font=\scriptsize\sffamily, fill=white, draw=black!85,
+      font=\footnotesize\sffamily, fill=white, draw=black!85,
       line width=0.5pt, rounded corners=0pt,
       cells={anchor=west}, inner sep=2.5pt, row sep=0pt,
       legend image post style={xscale=0.9}
@@ -68,7 +68,7 @@
       coordinates {(0.87,2.90)};
     \draw[-{Stealth[length=5pt,width=4pt]}, black!85, line width=0.5pt]
       (axis cs:0.775,1.55) -- (axis cs:0.862,2.78);
-    \node[anchor=north, font=\scriptsize\sffamily\sansmath, black!85, inner sep=1.5pt]
+    \node[anchor=north, font=\footnotesize\sffamily\sansmath, black!85, inner sep=1.5pt]
       at (axis cs:0.775,1.52) {$M_{\max}=2.90$};
 
   % ---------------------------------------------------------------- (b)
@@ -93,7 +93,7 @@
     };
     \addlegendentry{Non-ideal}
 
-    \node[anchor=center, font=\scriptsize\sffamily\sansmath, black!85, fill=white,
+    \node[anchor=center, font=\footnotesize\sffamily\sansmath, black!85, fill=white,
           draw=black!85, line width=0.4pt, inner sep=2pt]
       at (axis cs:0.531,74) {$\eta\approx 87$--$90\%$};
 

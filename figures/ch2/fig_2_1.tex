@@ -1,190 +1,102 @@
-% figures/ch2/fig_2_1.tex
+% figures/ch2/fig_2_1.tex  (re-laid-out at 1:1 scale so text stays >= 8 pt in print)
 \begin{figure}[!htbp]
   \centering
   \adjustbox{max width=\textwidth}{%
-\begin{tikzpicture}[
-  >=latex,
-  font=\footnotesize,
-  scale=0.82,
-  transform shape
-]
-  % Disable awkward word hyphenation inside all TikZ nodes
+\begin{tikzpicture}[>=latex, font=\scriptsize]
   \hyphenpenalty=10000
   \exhyphenpenalty=10000
-
-  % --- Professional Node Styles ---
   \tikzset{
-    root/.style={
-      draw, thick, rounded corners=4pt,
-      fill=blue!10, draw=blue!75!black,
-      text width=16.8cm, minimum height=0.82cm,
-      align=center, font=\footnotesize\bfseries, inner sep=5pt
-    },
-    cat/.style={
-      draw, thick, rounded corners=3pt,
-      fill=blue!4, draw=blue!70!black,
-      minimum height=0.82cm, align=center,
-      font=\scriptsize\bfseries, inner sep=4pt
-    },
-    subcat/.style={
-      draw, thick, rounded corners=3pt,
-      fill=black!5, draw=black!65,
-      minimum height=0.78cm, align=center,
-      font=\scriptsize\bfseries, inner sep=4pt
-    },
-    leaf/.style={
-      draw, thick, rounded corners=2.5pt,
-      fill=white, draw=black!55,
-      text width=3.25cm, minimum height=1.22cm,
-      align=center, font=\scriptsize, inner sep=4pt
-    },
-    leafwide/.style={
-      draw, thick, rounded corners=2.5pt,
-      fill=white, draw=black!55,
-      text width=4.85cm, minimum height=1.22cm,
-      align=center, font=\scriptsize, inner sep=4pt
-    },
-    singlebox/.style={
-      draw, thick, rounded corners=3pt,
-      fill=orange!10, draw=orange!80!black,
-      text width=4.85cm, minimum height=1.22cm,
-      align=center, font=\scriptsize, inner sep=4pt
-    },
-    dualbox/.style={
-      draw, very thick, rounded corners=3pt,
-      fill=teal!12, draw=teal!80!black,
-      text width=4.85cm, minimum height=1.22cm,
-      align=center, font=\scriptsize, inner sep=4pt
-    },
+    root/.style={draw, thick, rounded corners=4pt, fill=blue!10, draw=blue!75!black,
+      text width=13.6cm, minimum height=0.9cm, align=center,
+      font=\footnotesize\bfseries, inner sep=4pt},
+    cat/.style={draw, thick, rounded corners=3pt, fill=blue!4, draw=blue!70!black,
+      minimum height=0.9cm, align=center, font=\footnotesize\bfseries, inner sep=4pt},
+    subcat/.style={draw, thick, rounded corners=3pt, fill=black!5, draw=black!65,
+      text width=4.2cm, minimum height=1.1cm, align=center,
+      font=\footnotesize\bfseries, inner sep=3pt},
+    leaf/.style={draw, thick, rounded corners=2.5pt, fill=white, draw=black!55,
+      text width=4.2cm, minimum height=2.0cm, align=center,
+      font=\scriptsize, inner sep=3pt},
+    leafw/.style={leaf, text width=5.4cm},
+    singlebox/.style={leaf, minimum height=2.2cm, fill=orange!10, draw=orange!80!black},
+    dualbox/.style={leaf, minimum height=2.5cm, very thick, fill=teal!12, draw=teal!80!black},
     arrow/.style={->, thick, black!75}
   }
 
-  % =========================================================================
-  % 1. ROW 0: ROOT TITLE NODE (SINGLE CLEAN LINE)
-  % =========================================================================
-  \node[root] (Root) at (8.70, 0.00) {
-    Transient Response Enhancement \& RHPZ Mitigation in Non-Minimum Phase DC--DC Converters
-  };
+  % Root
+  \node[root] (Root) at (7.20, 0) {Transient Response Enhancement \& RHPZ Mitigation in Non-Minimum Phase DC--DC Converters};
 
-  % =========================================================================
-  % 2. ROW 1: LEVEL-1 MAIN CATEGORIES (MATCHED HEIGHT)
-  % =========================================================================
-  \node[cat, text width=5.60cm] (Topo) at (2.15, -1.45) {
-    Topological Modifications
-  };
-
-  \node[cat, text width=8.60cm] (Ctrl) at (12.00, -1.45) {
-    Control-Level Strategies\\[-1pt]
-    \normalfont\scriptsize(Unmodified Single-Switch CCM Stage)
-  };
-
-  % Root -> Level-1 orthogonal bus
-  \draw[arrow] (Root.south) -- (8.70, -0.72) -| (Topo.north);
-  \draw[arrow] (Root.south) -- (8.70, -0.72) -| (Ctrl.north);
-
-  % =========================================================================
-  % 3. ROW 2: SUBCATEGORIES (RIGHT) & TOPOLOGICAL LEAVES (LEFT)
-  % =========================================================================
-  \node[leaf] (DCM) at (0.25, -3.25) {
-    \textbf{DCM Operation [2], [14]}\\[2pt]
+  % Branch 1: topological modifications
+  \node[cat, text width=6.2cm] (Topo) at (7.20,-1.75) {Topological Modifications};
+  \node[leafw] (DCM) at (4.20,-3.75) {%
+    \footnotesize\textbf{DCM Operation [2], [14]}\\[1pt]
     Eliminates RHPZ\\[1pt]
-    \tiny\color{black!70}High ripple, stress \& EMI
-  };
-
-  \node[leaf] (TriState) at (4.05, -3.25) {
-    \textbf{Tri-State BBC [8], [11]}\\[2pt]
+    \color{black!70}High ripple, stress \& EMI};
+  \node[leafw] (TriState) at (10.20,-3.75) {%
+    \footnotesize\textbf{Tri-State BBC [8], [11]}\\[1pt]
     Freewheeling removes RHPZ\\[1pt]
-    \tiny\color{black!70}Extra MOSFET \& driver cost
-  };
+    \color{black!70}Extra MOSFET \& driver cost};
+  \draw[arrow] (Root.south) -- (Topo.north);
+  \draw[arrow] (Topo.south) -- ++(0,-0.35) -| (DCM.north);
+  \draw[arrow] (Topo.south) -- ++(0,-0.35) -| (TriState.north);
 
-  \draw[arrow] (Topo.south) -- (2.15, -2.25) -| (DCM.north);
-  \draw[arrow] (Topo.south) -- (2.15, -2.25) -| (TriState.north);
+  % Branch 2: control-level strategies
+  \node[cat, text width=9.0cm] (Ctrl) at (7.20,-6.05) {Control-Level Strategies\\[-1pt]
+    \normalfont\scriptsize(Unmodified Single-Switch CCM Stage)};
+  \draw[arrow] (Root.west) -- ++(-0.22,0) |- (Ctrl.west);
 
-  % Right subcategories (all 2 lines, exact same y = -3.05 & height)
-  \node[subcat, text width=3.25cm] (Lin) at (8.05, -3.05) {
-    Linear / Clamped\\Feedback
-  };
+  \node[subcat] (Lin)    at (2.25,-8.05) {Linear / Clamped\\Feedback};
+  \node[subcat] (Nonlin) at (7.20,-8.05) {Nonlinear / Advanced\\Feedback};
+  \node[subcat] (FF)     at (12.15,-8.05) {Feedforward / Adaptive\\Ramp Modulation};
+  \draw[arrow] (Ctrl.south) -- ++(0,-0.40) -| (Lin.north);
+  \draw[arrow] (Ctrl.south) -- ++(0,-0.40) -| (Nonlin.north);
+  \draw[arrow] (Ctrl.south) -- ++(0,-0.40) -| (FF.north);
 
-  \node[subcat, text width=3.25cm] (Nonlin) at (11.85, -3.05) {
-    Nonlinear / Advanced\\Feedback
-  };
-
-  \node[subcat, text width=4.85cm] (FF) at (16.45, -3.05) {
-    Feedforward / Adaptive\\Ramp Modulation
-  };
-
-  \draw[arrow] (Ctrl.south) -- (12.00, -2.25) -| (Lin.north);
-  \draw[arrow] (Ctrl.south) -- (12.00, -2.25) -| (Nonlin.north);
-  \draw[arrow] (Ctrl.south) -- (12.00, -2.25) -| (FF.north);
-
-  % =========================================================================
-  % 4. ROW 3: LEVEL-1 CONTROL LEAVES (EXACT SAME y = -4.65)
-  % =========================================================================
-  \node[leaf] (VMC) at (8.05, -4.65) {
-    \textbf{Classical VMC [7]}\\[2pt]
+  % Row 1
+  \node[leaf] (VMC) at (2.25,-10.0) {%
+    \footnotesize\textbf{Classical VMC [7]}\\[1pt]
     Type-III Compensator\\[1pt]
-    \tiny\color{black!70}Bandwidth capped by RHPZ
-  };
-
-  \node[leaf] (SMC) at (11.85, -4.65) {
-    \textbf{Sliding-Mode [15]}\\[2pt]
+    \color{black!70}Bandwidth capped by RHPZ};
+  \node[leaf] (SMC) at (7.20,-10.0) {%
+    \footnotesize\textbf{Sliding-Mode [15]}\\[1pt]
     Fast large-signal response\\[1pt]
-    \tiny\color{black!70}Variable $f_s$ \& chattering
-  };
-
-  \node[leafwide] (Hybrid) at (16.45, -4.65) {
-    \textbf{Hybrid FF + FB [10]}\\[2pt]
+    \color{black!70}Variable $f_s$ \& chattering};
+  \node[leaf] (Hybrid) at (12.15,-10.0) {%
+    \footnotesize\textbf{Hybrid FF + FB [10]}\\[1pt]
     Voltage-mode Buck only\\[1pt]
-    \tiny\color{black!70}Minimum-phase (no RHPZ)
-  };
-
+    \color{black!70}Minimum-phase (no RHPZ)};
   \draw[arrow] (Lin.south) -- (VMC.north);
   \draw[arrow] (Nonlin.south) -- (SMC.north);
   \draw[arrow] (FF.south) -- (Hybrid.north);
 
-  % =========================================================================
-  % 5. ROW 4: LEVEL-2 CONTROL LEAVES (EXACT SAME y = -6.35)
-  % =========================================================================
-  \node[leaf] (CMC) at (8.05, -6.35) {
-    \textbf{CMC [16], [17]}\\[2pt]
+  % Row 2
+  \node[leaf] (CMC) at (2.25,-12.65) {%
+    \footnotesize\textbf{CMC [16], [17]}\\[1pt]
     Peak / Average Current\\[1pt]
-    \tiny\color{black!70}Slope comp.\ needed ($D > 0.5$)
-  };
-
-  \node[leaf] (FOPID) at (11.85, -6.35) {
-    \textbf{Fractional-Order [18]}\\[2pt]
+    \color{black!70}Slope comp.\ needed ($D>0.5$)};
+  \node[leaf] (FOPID) at (7.20,-12.65) {%
+    \footnotesize\textbf{Fractional-Order [18]}\\[1pt]
     FOPID loop shaping\\[1pt]
-    \tiny\color{black!70}High analog/digital complexity
-  };
-
-  \node[singlebox] (Single) at (16.45, -6.35) {
-    \textbf{\color{orange!85!black}Single ASHC [4], [5]}\\[2pt]
-    Modulates $V_{peak}(V_{in})$ at $200\text{ kHz}$\\[1pt]
-    \tiny\color{black!75}Load steps ($\Delta I_{out}$) uncompensated
-  };
-
+    \color{black!70}High analog/digital complexity};
+  \node[singlebox] (Single) at (12.15,-12.65) {%
+    \footnotesize\textbf{\color{orange!85!black}Single ASHC [4], [5]}\\[1pt]
+    Modulates \mbox{$V_{peak}(V_{in})$} at 200 kHz\\[1pt]
+    \color{black!75}Load steps (\mbox{$\Delta I_{out}$}) uncompensated};
   \draw[arrow] (VMC.south) -- (CMC.north);
   \draw[arrow] (SMC.south) -- (FOPID.north);
   \draw[arrow] (Hybrid.south) -- (Single.north);
 
-  % =========================================================================
-  % 6. ROW 5: LEVEL-3 CONTROL LEAVES (EXACT SAME y = -8.05)
-  % =========================================================================
-  \node[leaf] (SDC) at (8.05, -8.05) {
-    \textbf{Solid-Duty Control [9]}\\[2pt]
+  % Row 3
+  \node[leaf] (SDC) at (2.25,-15.45) {%
+    \footnotesize\textbf{Solid-Duty Control [9]}\\[1pt]
     Duty clamping on load step\\[1pt]
-    \tiny\color{black!70}Line transients uncompensated
-  };
-
-  \node[dualbox] (Dual) at (16.45, -8.05) {
-    \textbf{\color{teal!85!black}Proposed Dual ASHC}\\[2pt]
-    $V_{peak}=K_{saw}(V_{DD}-\alpha V_{in}+\gamma|I_{out}|)$\\[1pt]
-    \tiny\bfseries\color{teal!85!black}Simultaneous line \& load rejection
-  };
-
+    \color{black!70}Line transients uncompensated};
+  \node[dualbox] (Dual) at (12.15,-15.45) {%
+    \footnotesize\textbf{\color{teal!85!black}Proposed Dual ASHC}\\[1pt]
+    \mbox{$V_{peak}=K_{saw}\,(V_{DD}$}\\[-1pt]\mbox{$-\alpha V_{in}+\gamma|I_{out}|)$}\\[1pt]
+    \bfseries\color{teal!85!black}Simultaneous line \& load rejection};
   \draw[arrow] (CMC.south) -- (SDC.north);
   \draw[->, very thick, teal!80!black] (Single.south) -- (Dual.north);
-
 \end{tikzpicture}%
   }
   \caption{Classification of RHPZ mitigation techniques in CCM buck-boost converters.}

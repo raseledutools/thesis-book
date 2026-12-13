@@ -19,11 +19,11 @@
     major grid style={black!12, line width=0.4pt},
     tick align=inside,
     tick style={black!80, line width=0.5pt},
-    tick label style={font=\footnotesize\sffamily, black, /pgf/number format/assume math mode=true},
-    label style={font=\footnotesize\sffamily\sansmath, black},
-    title style={font=\footnotesize\sffamily\sansmath\bfseries, black, yshift=2pt},
+    tick label style={font=\small\sffamily, black, /pgf/number format/assume math mode=true},
+    label style={font=\small\sffamily\sansmath, black},
+    title style={font=\small\sffamily\sansmath\bfseries, black, yshift=2pt},
     axis line style={black!85, line width=0.65pt},
-    legend style={font=\scriptsize\sffamily\sansmath, fill=white, draw=black!45, line width=0.45pt, cells={anchor=west}, inner sep=2.5pt, row sep=1pt}
+    legend style={font=\footnotesize\sffamily\sansmath, fill=white, draw=black!45, line width=0.45pt, cells={anchor=west}, inner sep=2.5pt, row sep=1pt}
   ]
   \nextgroupplot[
     title={(a) Ideal Conversion Ratio $|M_{\text{ideal}}(D)|$},
@@ -43,8 +43,8 @@
       (0.462, 0.86) (0.500, 1.00) (0.545, 1.20)
     };
     \addlegendentry{Operating points}
-    \node[font=\footnotesize\sffamily\sansmath, black!75] at (axis cs:0.24, 2.55) {Buck};
-    \node[font=\footnotesize\sffamily\sansmath, black!75] at (axis cs:0.70, 4.75) {Boost};
+    \node[font=\small\sffamily\sansmath, black!75] at (axis cs:0.24, 2.55) {Buck};
+    \node[font=\small\sffamily\sansmath, black!75] at (axis cs:0.70, 4.75) {Boost};
 
   \nextgroupplot[
     title={(b) CCM/DCM Boundary ($R = 10\,\Omega$)},
@@ -70,8 +70,8 @@
     \addplot[dashdotted, matlabGreen, line width=1.25pt] coordinates {(0,150) (0.85,150)};
     \addlegendentry{Sim.\ ($150\,\mu\text{H}$)}
     \addplot[only marks, mark=*, mark size=1.9pt, matlabRed, forget plot] coordinates {(0.462, 7.24)};
-    \node[font=\footnotesize\sffamily\sansmath, black!75] at (axis cs:0.15, 62) {CCM};
-    \node[font=\scriptsize\sffamily, matlabRed!90!black] at (axis cs:0.08, 6.5) {DCM};
+    \node[font=\small\sffamily\sansmath, black!75] at (axis cs:0.15, 62) {CCM};
+    \node[font=\footnotesize\sffamily, matlabRed!90!black] at (axis cs:0.08, 6.5) {DCM};
   \end{groupplot}
 \end{tikzpicture}%
   }

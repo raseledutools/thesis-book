@@ -4,13 +4,13 @@
   \resizebox{\textwidth}{!}{%
 % figures/ch3/fig_3_7.tex
 % Type-III Error Amplifier Compensator Gc(s) = -Z2(s)/Z1(s)
-\begin{circuitikz}[american, >=latex, font=\footnotesize,
+\begin{circuitikz}[american, >=latex, font=\small,
                    scale=0.92, transform shape]
 
   % 1. ERROR AMPLIFIER OP-AMP (U_ea) — PLACED FIRST FOR EXACT PIN ALIGNMENT
   \node[op amp, scale=1.0] (Uea) at (7.60, 1.50) {};
-  \node[font=\footnotesize\bfseries] at (7.40, 1.50) {$U_{ea}$};
-  \node[below=2pt, font=\scriptsize, black!75] at (7.60, 0.55) {Error Amp.};
+  \node[font=\small\bfseries] at (7.40, 1.50) {$U_{ea}$};
+  \node[below=2pt, font=\footnotesize, black!75] at (7.60, 0.55) {Error Amp.};
 
   % Reference x-coordinates for horizontal alignment
   \coordinate (xin)   at (0.00, 0);
@@ -23,17 +23,17 @@
   % 2. SUBSYSTEM GROUPING BOXES
   \draw[dashed, rounded corners=4pt, teal!70!black, fill=teal!3]
         (0.40, 1.15) rectangle (4.80, 4.45);
-  \node[above right=2pt and 0pt, font=\scriptsize\bfseries, teal!75!black]
+  \node[above right=2pt and 0pt, font=\footnotesize\bfseries, teal!75!black]
         at (0.45, 4.45) {Input Network $Z_1(s)$};
 
   \draw[dashed, rounded corners=4pt, blue!70!black, fill=blue!3]
         (5.35, 3.05) rectangle (10.25, 6.05);
-  \node[above right=2pt and 0pt, font=\scriptsize\bfseries, blue!75!black]
+  \node[above right=2pt and 0pt, font=\footnotesize\bfseries, blue!75!black]
         at (5.40, 6.05) {Feedback Network $Z_2(s)$};
 
   % 3. INPUT NETWORK Z1(s): R1 || (R3 + C3)
-  \draw (xin |- Uea.-) node[left=3pt, align=right, font=\footnotesize\bfseries]
-        {$|V_{out}|$\\[-1pt]\normalfont\scriptsize\color{black!75}(Sensed)}
+  \draw (xin |- Uea.-) node[left=3pt, align=right, font=\small\bfseries]
+        {$|V_{out}|$\\[-1pt]\normalfont\footnotesize\color{black!75}(Sensed)}
         to[short, o-*] (x1L |- Uea.-);
 
   \draw (x1L |- Uea.-) to[R, l_={$R_1$}] (x1R |- Uea.-);
@@ -50,7 +50,7 @@
 
   \draw (Uea.+) -- (6.15, 0 |- Uea.+) -- (6.15, -0.25)
         to[short, -o] (6.15, -0.40)
-        node[below=2pt, font=\footnotesize\bfseries, red!75!black] {$V_{ref}$};
+        node[below=2pt, font=\small\bfseries, red!75!black] {$V_{ref}$};
 
   % 4. FEEDBACK NETWORK Z2(s): (R2 + C1) || C2
   \draw (xfbL |- Uea.-) to[short, *-] (5.65, 3.85) coordinate (fbmidL)
@@ -65,11 +65,11 @@
 
   % 5. OUTPUT TERMINAL E_sign (TO PWM COMPARATOR)
   \draw (Uea.out) -- (9.95, 1.50) to[short, -o] (11.05, 1.50)
-        node[right=3pt, align=left, font=\footnotesize\bfseries, blue!80!black]
+        node[right=3pt, align=left, font=\small\bfseries, blue!80!black]
         {$E_{sign}$\\[1pt]
-         \normalfont\scriptsize\color{black!75}(To PWM Comp.)};
+         \normalfont\footnotesize\color{black!75}(To PWM Comp.)};
 
-  \node[font=\scriptsize, black!75] at (8.70, -0.45)
+  \node[font=\footnotesize, black!75] at (8.70, -0.45)
         {$G_c(s) = -\dfrac{Z_2(s)}{Z_1(s)}$ (3-Pole, 2-Zero)};
 
 \end{circuitikz}

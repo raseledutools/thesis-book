@@ -1,123 +1,94 @@
 \begin{figure}[!htbp]
   \centering
-  \resizebox{\textwidth}{!}{%
+  \adjustbox{max width=\textwidth}{%
 % figures/ch3/fig_3_6.tex
 % Small-Signal Closed-Loop Block Diagram of Proposed Dual ASHC Converter
-% Strictly aligned with Eq. (3.10)-(3.14) — Zero Overlap, Clean Internal Titles
-\begin{tikzpicture}[>=latex, font=\footnotesize, scale=0.84, transform shape]
-
-  % --- Block & Junction Styles ---
+% Re-laid-out compactly at 1:1 scale so all text stays >= 8 pt in print.
+\begin{tikzpicture}[>=latex, font=\footnotesize]
   \tikzset{
-    blk/.style={
-      draw, thick, rounded corners=2pt, fill=blue!4,
-      minimum width=1.55cm, minimum height=0.82cm,
-      align=center, font=\scriptsize\bfseries
-    },
-    modblk/.style={
-      draw, thick, rounded corners=2pt, fill=orange!6,
-      minimum width=1.75cm, minimum height=0.84cm,
-      align=center, font=\scriptsize\bfseries
-    },
-    ffline/.style={
-      draw, thick, rounded corners=2pt, fill=teal!6,
-      minimum width=1.45cm, minimum height=0.74cm,
-      align=center, font=\scriptsize\bfseries, text=teal!80!black
-    },
-    ffload/.style={
-      draw, thick, rounded corners=2pt, fill=red!5,
-      minimum width=1.45cm, minimum height=0.74cm,
-      align=center, font=\scriptsize\bfseries, text=red!80!black
-    },
-    sum/.style={
-      draw, thick, circle, fill=white,
-      minimum size=0.46cm, inner sep=0pt
-    }
+    blk/.style={draw, thick, rounded corners=2pt, fill=blue!4,
+      minimum width=1.55cm, minimum height=0.85cm, align=center, font=\footnotesize\bfseries},
+    modblk/.style={draw, thick, rounded corners=2pt, fill=orange!6,
+      minimum width=2.0cm, minimum height=0.9cm, align=center, font=\footnotesize\bfseries},
+    ffline/.style={draw, thick, rounded corners=2pt, fill=teal!6,
+      minimum width=1.55cm, minimum height=0.85cm, align=center,
+      font=\footnotesize\bfseries, text=teal!80!black},
+    ffload/.style={draw, thick, rounded corners=2pt, fill=red!5,
+      minimum width=1.55cm, minimum height=0.85cm, align=center,
+      font=\footnotesize\bfseries, text=red!80!black},
+    sum/.style={draw, thick, circle, fill=white, minimum size=0.46cm, inner sep=0pt}
   }
 
-  \draw[dashed, rounded corners=4pt, orange!70!black, fill=orange!2]
-        (4.15, 0.15) rectangle (8.55, 4.90);
-  \node[below right=4pt and 5pt, align=left, font=\scriptsize\bfseries, orange!75!black]
-        at (4.15, 4.90) {Dual ASHC\\Modulator};
+  \draw[dashed, rounded corners=4pt, orange!70!black, fill=orange!2] (3.30,0.10) rectangle (8.45,5.00);
+  \node[below right=4pt and 4pt, align=left, font=\footnotesize\bfseries, orange!75!black]
+        at (3.30,5.00) {Dual ASHC\\Modulator};
+  \draw[dashed, rounded corners=4pt, blue!65!black, fill=blue!2] (8.75,0.10) rectangle (13.35,5.00);
+  \node[below right=4pt and 4pt, align=left, font=\footnotesize\bfseries, blue!75!black]
+        at (8.75,5.00) {Inverting\\Buck-Boost\\Plant};
 
-  \draw[dashed, rounded corners=4pt, blue!65!black, fill=blue!2]
-        (9.85, 0.15) rectangle (14.15, 4.90);
-  \node[below right=4pt and 5pt, align=left, font=\scriptsize\bfseries, blue!75!black]
-        at (9.85, 4.90) {Inverting\\Buck-Boost\\Plant};
-
-  % 1. MAIN FORWARD PATH (y = 2.50)
-  \node[sum] (S1) at (0.0, 2.50) {};
-  \node[above left=1pt and 1pt, font=\scriptsize\bfseries] at (S1.west) {$+$};
-  \node[below left=1pt and 2pt, font=\scriptsize\bfseries] at (S1.south) {$-$};
-
-  \draw[<-, thick] (S1.west) -- +(-1.10, 0)
+  % main forward path
+  \node[sum] (S1) at (0.0,2.50) {};
+  \node[above left=0pt and 0pt, font=\footnotesize\bfseries] at (S1.west) {$+$};
+  \node[below left=0pt and 1pt, font=\footnotesize\bfseries] at (S1.south) {$-$};
+  \draw[<-, thick] (S1.west) -- +(-1.10,0)
         node[left=2pt, font=\footnotesize\bfseries] {$\tilde{v}_{ref}(s)$};
 
-  \node[blk] (Gc) at (2.10, 2.50) {$G_c(s)$\\[-1pt]\normalfont\tiny Type-III};
-  \draw[->, thick] (S1.east) -- (Gc.west)
-        node[midway, above=2pt, font=\scriptsize] {$\tilde{e}(s)$};
+  \node[blk] (Gc) at (1.90,2.50) {$G_c(s)$\\[-1pt]\normalfont\footnotesize Type-III};
+  \draw[->, thick] (S1.east) -- (Gc.west) node[midway, above=2pt] {$\tilde{e}(s)$};
 
-  \node[modblk] (Fm) at (5.35, 2.50) {$F_m = \dfrac{1}{V_{peak0}}$};
-  \draw[->, thick] (Gc.east) -- (Fm.west);
-  \node[above=2pt, font=\scriptsize] at (3.50, 2.50) {$\tilde{e}_{sign}(s)$};
+  \node[modblk] (Fm) at (5.55,2.50) {$F_m = \dfrac{1}{V_{peak0}}$};
+  \draw[->, thick] (Gc.east) -- (Fm.west) node[midway, above=2pt] {$\tilde{e}_{sign}(s)$};
 
-  \node[sum] (S2) at (7.55, 2.50) {};
-  \node[above left=1pt and 1pt, font=\scriptsize\bfseries] at (S2.west) {$+$};
-  \node[above right=1pt and 2pt, font=\scriptsize\bfseries, teal!80!black] at (S2.north) {$-$};
-  \node[below right=1pt and 2pt, font=\scriptsize\bfseries, red!80!black] at (S2.south) {$+$};
-
+  \node[sum] (S2) at (7.50,2.50) {};
+  \node[above left=0pt and 0pt, font=\footnotesize\bfseries] at (S2.west) {$+$};
+  \node[above right=0pt and 1pt, font=\footnotesize\bfseries, teal!80!black] at (S2.north) {$-$};
+  \node[below right=0pt and 1pt, font=\footnotesize\bfseries, red!80!black] at (S2.south) {$+$};
   \draw[->, thick] (Fm.east) -- (S2.west);
 
-  \node[blk] (Gvd) at (10.95, 2.50) {$G_{vd}(s)$\\[-1pt]\normalfont\tiny Control-to-Out};
-  \draw[->, thick] (S2.east) -- (Gvd.west);
-  \node[above=2pt, font=\scriptsize] at (9.20, 2.50) {$\tilde{d}(s)$};
+  \node[blk] (Gvd) at (10.10,2.50) {$G_{vd}(s)$\\[-1pt]\normalfont\footnotesize Control-to-Out};
+  \draw[->, thick] (S2.east) -- (Gvd.west) node[midway, above=2pt, xshift=7pt] {$\tilde{d}(s)$};
 
-  \node[sum] (S3) at (13.20, 2.50) {};
-  \node[above left=1pt and 1pt, font=\scriptsize\bfseries] at (S3.west) {$+$};
-  \node[above right=1pt and 2pt, font=\scriptsize\bfseries] at (S3.north) {$+$};
-  \node[below right=1pt and 2pt, font=\scriptsize\bfseries] at (S3.south) {$-$};
-
+  \node[sum] (S3) at (12.10,2.50) {};
+  \node[above left=0pt and 0pt, font=\footnotesize\bfseries] at (S3.west) {$+$};
+  \node[above right=0pt and 1pt, font=\footnotesize\bfseries] at (S3.north) {$+$};
+  \node[below right=0pt and 1pt, font=\footnotesize\bfseries] at (S3.south) {$-$};
   \draw[->, thick] (Gvd.east) -- (S3.west);
 
-  \coordinate (outtap) at (14.80, 2.50);
-  \draw[->, thick] (S3.east) -- (15.65, 2.50)
-        node[right=2pt, font=\footnotesize\bfseries, blue!80!black] {$\tilde{v}_{out}(s)$};
+  \coordinate (outtap) at (13.70,2.50);
+  \draw[->, thick] (S3.east) -- (14.60,2.50)
+        node[midway, above=3pt, xshift=6pt, font=\footnotesize\bfseries, blue!80!black] {$\tilde{v}_{out}(s)$};
   \fill (outtap) circle (1.8pt);
 
-  % 2. TOP PATH: LINE VOLTAGE DISTURBANCE & FEEDFORWARD
-  \node[ffline] (Kffv) at (7.55, 4.05) {$K_{ff,v}$\\[-1pt]\normalfont\tiny Line FF};
-  \node[blk]    (Gvg)  at (13.20, 4.05) {$G_{vg}(s)$\\[-1pt]\normalfont\tiny Audio Susc.};
-
-  \coordinate (vintap) at (7.55, 5.65);
-  \draw[thick] (5.80, 5.65) node[left=2pt, font=\footnotesize\bfseries, teal!80!black] {$\tilde{v}_{in}(s)$}
-        -- (13.20, 5.65);
+  % line voltage disturbance and feedforward
+  \node[ffline] (Kffv) at (7.50,4.05) {$K_{ff,v}$\\[-1pt]\normalfont\footnotesize Line FF};
+  \node[blk]    (Gvg)  at (12.10,4.05) {$G_{vg}(s)$\\[-1pt]\normalfont\footnotesize Audio Susc.};
+  \coordinate (vintap) at (7.50,5.65);
+  \draw[thick] (5.70,5.65) node[left=2pt, font=\footnotesize\bfseries, teal!80!black] {$\tilde{v}_{in}(s)$}
+        -- (12.10,5.65);
   \fill (vintap) circle (1.8pt);
-
   \draw[->, thick, teal!80!black] (vintap) -- (Kffv.north);
   \draw[->, thick, teal!80!black] (Kffv.south) -- (S2.north);
-  \draw[->, thick] (13.20, 5.65) -- (Gvg.north);
+  \draw[->, thick] (12.10,5.65) -- (Gvg.north);
   \draw[->, thick] (Gvg.south) -- (S3.north);
 
-  % 3. LOWER PATH: LOAD CURRENT DISTURBANCE & FEEDFORWARD
-  \node[ffload] (Kffi) at (7.55, 0.95) {$K_{ff,i}$\\[-1pt]\normalfont\tiny Load FF};
-  \node[blk]    (Zout) at (13.20, 0.95) {$Z_{out}(s)$\\[-1pt]\normalfont\tiny Output Imp.};
-
-  \coordinate (iouttap) at (7.55, -0.60);
-  \draw[thick] (5.80, -0.60) node[left=2pt, font=\footnotesize\bfseries, red!80!black] {$\tilde{i}_{out}(s)$}
-        -- (13.20, -0.60);
+  % load current disturbance and feedforward
+  \node[ffload] (Kffi) at (7.50,0.95) {$K_{ff,i}$\\[-1pt]\normalfont\footnotesize Load FF};
+  \node[blk]    (Zout) at (12.10,0.95) {$Z_{out}(s)$\\[-1pt]\normalfont\footnotesize Output Imp.};
+  \coordinate (iouttap) at (7.50,-0.65);
+  \draw[thick] (5.70,-0.65) node[left=2pt, font=\footnotesize\bfseries, red!80!black] {$\tilde{i}_{out}(s)$}
+        -- (12.10,-0.65);
   \fill (iouttap) circle (1.8pt);
-
   \draw[->, thick, red!80!black] (iouttap) -- (Kffi.south);
   \draw[->, thick, red!80!black] (Kffi.north) -- (S2.south);
-  \draw[->, thick] (13.20, -0.60) -- (Zout.south);
+  \draw[->, thick] (12.10,-0.65) -- (Zout.south);
   \draw[->, thick] (Zout.north) -- (S3.south);
 
-  % 4. BOTTOM FEEDBACK LOOP: H(s)
-  \node[blk] (Hs) at (7.40, -1.85) {$H(s)$\\[-1pt]\normalfont\tiny Feedback Sensor};
-  \draw[->, thick] (outtap) -- (14.80, -1.85) -- (Hs.east);
-  \draw[->, thick] (Hs.west) -- (0.0, -1.85) -- (S1.south);
-
-\end{tikzpicture}
-  }%
+  % feedback
+  \node[blk] (Hs) at (7.30,-2.00) {$H(s)$\\[-1pt]\normalfont\footnotesize Feedback Sensor};
+  \draw[->, thick] (outtap) -- (13.70,-2.00) -- (Hs.east);
+  \draw[->, thick] (Hs.west) -- (0.0,-2.00) -- (S1.south);
+\end{tikzpicture}%
+  }
   \caption{Closed-loop small-signal block diagram of the Dual ASHC converter.}
   \label{fig:ch3_ss_block}
 \end{figure}

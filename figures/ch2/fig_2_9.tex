@@ -4,7 +4,7 @@
   \adjustbox{max width=\textwidth}{%
 \begin{tikzpicture}[
   >=latex,
-  font=\footnotesize,
+  font=\small,
   scale=0.90,
   transform shape
 ]
@@ -28,14 +28,14 @@
       minimum size=0.72cm, inner sep=0pt, font=\normalsize, text=thc
     },
     arrow/.style={->, very thick, draw=thc},
-    sgn/.style={font=\footnotesize\bfseries, text=thc}
+    sgn/.style={font=\small\bfseries, text=thc}
   }
 
   % Plant enclosure + header
   \draw[dashed, thick, rounded corners=6pt, thc, fill=thc!3]
         (1.60, -3.65) rectangle (10.65, 3.75);
   \node[anchor=north west, fill=thc, text=white, rounded corners=2.5pt,
-        font=\scriptsize\bfseries, inner sep=3.5pt]
+        font=\footnotesize\bfseries, inner sep=3.5pt]
         at (1.80, 3.60) {Open-Loop Plant (SSA Model)};
 
   % Summing junction
@@ -45,7 +45,7 @@
   \node[plantblk] (Gvd) at (4.10, 0) {
     \textbf{Control-to-Output}\\[1.5pt]
     {\normalsize $G_{vd}(s)$}\\[1.5pt]
-    \scriptsize\color{black!65}Non-minimum phase (RHPZ)
+    \footnotesize\color{black!65}Non-minimum phase (RHPZ)
   };
   \node[sigpill] (Din) at (-0.45, 0) {
     \textbf{Duty-Cycle}\\\textbf{Perturbation}\\[-1pt]$\tilde{d}(s)$
@@ -58,7 +58,7 @@
   \node[plantblk] (Gvg) at (7.85, 2.38) {
     \textbf{Audio Susceptibility}\\[1.5pt]
     {\normalsize $G_{vg}(s)$}\\[1.5pt]
-    \scriptsize\color{black!65}Line-to-output coupling
+    \footnotesize\color{black!65}Line-to-output coupling
   };
   \node[sigpill] (Vin) at (7.85, 4.55) {
     \textbf{Input Voltage Disturbance}\; $\tilde{v}_{in}(s)$
@@ -71,7 +71,7 @@
   \node[plantblk] (Zout) at (7.85, -2.38) {
     \textbf{Output Impedance}\\[1.5pt]
     {\normalsize $Z_{out}(s)$}\\[1.5pt]
-    \scriptsize\color{black!65}Load-to-output coupling
+    \footnotesize\color{black!65}Load-to-output coupling
   };
   \node[sigpill] (Iout) at (7.85, -4.55) {
     \textbf{Load Current Disturbance}\; $\tilde{i}_{out}(s)$
@@ -88,7 +88,7 @@
 
   % Governing equation
   \node[draw=thc, thick, fill=thl, rounded corners=3pt, inner sep=5pt,
-        font=\footnotesize, align=center] at (6.10, -5.95) {
+        font=\small, align=center] at (6.10, -5.95) {
     \textbf{Superposition output:}\\[2pt]
     $\tilde{v}_{out}(s) = G_{vd}\tilde{d} + G_{vg}\tilde{v}_{in} - Z_{out}\tilde{i}_{out}$
   };

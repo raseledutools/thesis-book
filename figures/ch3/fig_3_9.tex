@@ -4,7 +4,7 @@
   \adjustbox{max width=\textwidth}{%
 \begin{tikzpicture}[
   >=latex,
-  font=\footnotesize,
+  font=\small,
   node distance=0.48cm and 1.05cm,
   scale=0.90,
   transform shape
@@ -15,23 +15,23 @@
     startend/.style={
       draw, thick, rounded corners=10pt,
       text width=5.6cm, minimum height=0.68cm,
-      align=center, inner sep=4pt, font=\scriptsize\bfseries
+      align=center, inner sep=4pt, font=\footnotesize\bfseries
     },
     stepbox/.style={
       draw, thick, rounded corners=3pt,
       text width=6.4cm, minimum height=0.72cm,
-      align=center, inner sep=4pt, font=\scriptsize\bfseries
+      align=center, inner sep=4pt, font=\footnotesize\bfseries
     },
     decision/.style={
       draw, thick, diamond, aspect=2.6,
       fill=orange!8, draw=orange!80!black,
-      align=center, font=\scriptsize\bfseries, inner sep=2pt
+      align=center, font=\footnotesize\bfseries, inner sep=2pt
     },
     tunebox/.style={
       draw, thick, rounded corners=3pt,
       fill=red!5, draw=red!75!black, text=red!80!black,
       text width=2.0cm, minimum height=0.68cm,
-      align=center, font=\scriptsize\bfseries, inner sep=3pt
+      align=center, font=\footnotesize\bfseries, inner sep=3pt
     },
     arrow/.style={->, thick, black!85}
   }
@@ -100,11 +100,11 @@
 
   % Decision 1 -> Yes -> Step 5
   \draw[arrow] (Dec1) -- (Step5)
-        node[midway, right=4pt, font=\scriptsize\bfseries, teal!80!black] {Yes};
+        node[midway, right=4pt, font=\footnotesize\bfseries, teal!80!black] {Yes};
 
   % Decision 1 -> No -> Left Tune1 -> Step 3
   \draw[arrow, red!75!black] (Dec1.west) -| (Tune1.south)
-        node[pos=0.28, above=2pt, font=\scriptsize\bfseries, red!80!black] {No};
+        node[pos=0.28, above=2pt, font=\footnotesize\bfseries, red!80!black] {No};
   \draw[arrow, red!75!black] (Tune1.north) |- (Step3.west);
 
   % Step 5 -> Decision 2
@@ -112,11 +112,11 @@
 
   % Decision 2 -> Yes -> End
   \draw[arrow] (Dec2) -- (End)
-        node[midway, right=4pt, font=\scriptsize\bfseries, teal!80!black] {Yes};
+        node[midway, right=4pt, font=\footnotesize\bfseries, teal!80!black] {Yes};
 
   % Decision 2 -> No -> Right Tune2 -> Step 4
   \draw[arrow, red!75!black] (Dec2.east) -| (Tune2.south)
-        node[pos=0.28, above=2pt, font=\scriptsize\bfseries, red!80!black] {No};
+        node[pos=0.28, above=2pt, font=\footnotesize\bfseries, red!80!black] {No};
   \draw[arrow, red!75!black] (Tune2.north) |- (Step4.east);
 
 \end{tikzpicture}%
