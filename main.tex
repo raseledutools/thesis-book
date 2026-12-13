@@ -124,12 +124,6 @@
 \renewcommand{\headrulewidth}{0pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\raisebox{-5pt}{\thepage}}\renewcommand{\headrulewidth}{0pt}}
 
-% --- Preliminary pages (cover up to Chapter 1): roman number, bottom centre, 14pt ---
-\newcommand{\prelimfoot}{\fancyhf{}\fancyfoot[C]{\fontsize{14}{17}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
-\fancypagestyle{prelim}{\prelimfoot}
-% used instead of titlepage, which hides the number and resets the page counter
-\newenvironment{prelimpage}{\clearpage}{\clearpage}
-
 \newcommand{\tbd}[1]{\textcolor{red}{\textbf{[#1]}}}
 
 \newcommand{\figplaceholder}[3]{%
@@ -155,18 +149,9 @@
 
 \begin{document}
 
-% front matter: roman i, ii, iii ... from the cover; chapter-style pages (contents, lists) too
-\pagenumbering{roman}
-\pagestyle{prelim}
-\fancypagestyle{plain}{\prelimfoot}
 \input{frontmatter}
 
 \clearpage
-% main matter: back to arabic numbers, top right (fancyhf{} clears the prelim footer)
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[R]{\raisebox{-5pt}{\thepage}}
-\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\raisebox{-5pt}{\thepage}}\renewcommand{\headrulewidth}{0pt}}
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
