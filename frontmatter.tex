@@ -11,38 +11,40 @@
 \renewcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.25\relax}\selectfont\bfseries\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
 \newcommand{\person}[2]{\fb{#1}{#2}}
 
+% ---- cover pages: name/ID spacing and bottom department block ----
+\newcommand{\idgap}{\vspace{12pt}}
+\newcommand{\deptblock}{%
+    \fr{14}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC}\vspace{5pt}%
+    \fr{14}{ENGINEERING}\vspace{12pt}%
+    \fr{12}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}\vspace{12pt}%
+    \fr{12}{December, 2026}}
+
 % ---- 1. TOP PAGE (cover, page i) -- as in the DUET example ----
 \begin{titlepage}
     \centering\singlespacing\setlength{\parskip}{0pt}
     \fb{22}{\thesistitle}
-    \vspace{\coverGapA}
-    \fb{14}{Rasel Mia}\fr{12}{Student \# 212113}
-    \vspace{4pt}
-    \fb{14}{Md. Maidul Islam}\fr{12}{Student \# 212067}
-    \vspace{\coverGapB}
+    \vspace{2.1in}
+    \fb{14}{Rasel Mia}\idgap
+    \fr{12}{Student \# 212113}\idgap
+    \fb{14}{Md. Maidul Islam}\idgap
+    \fr{12}{Student \# 212067}
+    \vfill
     \includegraphics[width=5.23cm]{figures/duet_logo.png}\par
-    \vspace{24pt}
-    \fr{12}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \vspace{5pt}
-    \fr{11}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
-    \vspace{16pt}
-    \fr{12}{December, 2026}
+    \vfill
+    \deptblock
 \end{titlepage}
 
 % ---- 2. NEXT PAGE (page ii) ----
 \begin{titlepage}
     \centering\singlespacing\setlength{\parskip}{0pt}
     \fb{22}{\thesistitle}
-    \vspace{\innerGapA}
-    \fb{14}{Rasel Mia}\fr{12}{Student \# 212113}
-    \vspace{4pt}
-    \fb{14}{Md. Maidul Islam}\fr{12}{Student \# 212067}
-    \vspace{\innerGapB}
-    \fr{12}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \vspace{5pt}
-    \fr{10}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
-    \vspace{16pt}
-    \fr{12}{December, 2026}
+    \vspace{2.4in}
+    \fb{14}{Rasel Mia}\idgap
+    \fr{12}{Student \# 212113}\idgap
+    \fb{14}{Md. Maidul Islam}\idgap
+    \fr{12}{Student \# 212067}
+    \vfill
+    \deptblock
 \end{titlepage}
 
 % ---- 3. TITLE PAGE (page iii) ----
@@ -61,13 +63,17 @@
     \bl{1}
     \fr{14}{BY}
     \bl{1}
-    \fb{14}{Rasel Mia}
-    \fr{12}{Student \# 212113}\fr{12}{Registration \# 2055}\fr{12}{Session 2021-22}
+    \fb{14}{Rasel Mia}\vspace{8pt}
+    \fr{12}{Student \# 212113}\vspace{8pt}
+    \fr{12}{Registration \# 2055}\vspace{8pt}
+    \fr{12}{Session 2021-22}
     \bl{1}
     \fr{12}{In co-operation with}
     \bl{1}
-    \fb{12}{Md. Maidul Islam}
-    \fr{12}{Student \# 212067}\fr{12}{Registration \# 2040}\fr{12}{Session 2021-22}
+    \fb{12}{Md. Maidul Islam}\vspace{8pt}
+    \fr{12}{Student \# 212067}\vspace{8pt}
+    \fr{12}{Registration \# 2040}\vspace{8pt}
+    \fr{12}{Session 2021-22}
     \bl{2}
     \fr{12}{Under Supervision of}
     \bl{1}
@@ -75,11 +81,7 @@
     \fb{12}{Dr. Md. Raju Ahmed}
     \fr{12}{Professor}
     \vfill
-    \fr{12}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \vspace{5pt}
-    \fr{11}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}
-    \bl{1}
-    \fr{12}{December, 2026}
+    \deptblock
 \end{titlepage}
 
 % ---- 4. PROJECT REPORT SERIES PAGE ----
