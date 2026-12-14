@@ -46,7 +46,7 @@
   % 2. TIMING CAPACITOR C11 & CHARGING CURRENT I_charge
   % =========================================================================
   \coordinate (capnode) at (6.50, 2.45);
-  \coordinate (gndrail) at (6.50, -0.35);
+  \coordinate (gndrail) at (6.50, -0.65);
 
   % Collector of Q1 straight down to capnode
   \draw (Q1.C) to[short, -*] (capnode);
@@ -75,20 +75,19 @@
   \coordinate (basenode) at (1.70, 1.15);
   \draw (Q2.B) to[short, -*] (basenode);
   \draw (basenode) to[R, l_={\shortstack[r]{$R_5$\\$3.3\text{ k}\Omega$}}] (basenode |- gndrail);
-  \draw (basenode) to[R, l_={$R_6 = 3.3\text{ k}\Omega$}] (-0.40, 1.15);
+  \draw (basenode) to[R, l_={$R_6 = 3.3\text{ k}\Omega$}] (-1.00, 1.15);
 
   % Common ground rail with single centered ground symbol
   \draw (basenode |- gndrail) -- (gndrail);
-  \draw (4.10, -0.35) to[short, *-] (4.10, -0.45) node[ground] {};
+  \draw (4.10, -0.65) to[short, *-] (4.10, -0.75) node[ground] {};
 
   % Narrow Pulse Generator (NPG) Block
-  \draw[thick, fill=teal!5, rounded corners=2pt] (-3.25, 0.55) rectangle (-0.85, 1.75);
-  \node[align=center, font=\footnotesize\bfseries] at (-2.05, 1.15)
+  \draw[thick, fill=teal!5, rounded corners=2pt] (-4.15, 0.50) rectangle (-1.00, 1.80);
+  \node[align=center, font=\footnotesize\bfseries] at (-2.575, 1.15)
         {Narrow Pulse\\Generator (NPG)\\[-1pt]\normalfont\footnotesize(From Fig.~3.4)};
-  \draw (-0.85, 1.15) -- (-0.40, 1.15);
 
   % Mini Narrow Pulse waveform icon (transform shape=false for crisp text)
-  \begin{scope}[shift={(-0.95, 2.40)}, scale=0.42, transform shape=false]
+  \begin{scope}[shift={(-3.12, 2.55)}, scale=0.42, transform shape=false]
     \draw[thick, teal!75!black]
       (0,0) -- (0.3,0) -- (0.3,0.9) -- (0.5,0.9) -- (0.5,0)
       -- (1.2,0) -- (1.2,0.9) -- (1.4,0.9) -- (1.4,0)
@@ -121,7 +120,7 @@
          \normalfont\footnotesize\color{black!75}(To PWM Comp.)};
 
   % Scaled red sawtooth icon above output wire (transform shape=false for crisp text)
-  \begin{scope}[shift={(11.75, 3.35)}, scale=0.45, transform shape=false]
+  \begin{scope}[shift={(12.00, 3.60)}, scale=0.45, transform shape=false]
     \draw[thick, red!75!black]
       (0,0) -- (0.9,1.25) -- (0.9,0) -- (1.8,1.25) -- (1.8,0);
     \draw[<->, thin, black!75] (0, -0.32) -- (0.9, -0.32)
