@@ -239,7 +239,7 @@ Because Single ASHC monitors only $V_{in}$, its sawtooth peak height remains com
 \section{Steady-State Regulation and Comprehensive Comparative Discussion}
 To measure static regulation performance, steady-state output voltages are measured across the full input supply sweep ($V_{in} = 10\,\text{V}, 11\,\text{V}, 12\,\text{V}, 13\,\text{V}, 14\,\text{V}$ at $I_{out} = 1.2\,\text{A}$) and across the load current sweep ($I_{out} = 0.6\,\text{A}$ to $1.2\,\text{A}$, i.e., $R: 20\,\Omega \to 10\,\Omega$, at $V_{in} = 12\,\text{V}$). The Classical BBC shows a line regulation of $525.30\,\text{mV/V}$ and Single ASHC $54.91\,\text{mV/V}$, whereas Dual ASHC reaches $0.71\,\text{mV/V}$. For load regulation, Classical BBC and Dual ASHC are comparable ($0.57\%$ / $114.5\,\text{mV/A}$ versus $0.61\%$ / $121.3\,\text{mV/A}$), both far below the $2.63\%$ / $526.4\,\text{mV/A}$ of Single ASHC. 
 
-These figures are finite-horizon values taken within the $20\,\text{ms}$ post-step window of the $40\,\text{ms}$ simulation rather than true steady-state limits: because the numerator constant of the simulated Type-III block is $8.8725 \times 10^{10}$ instead of the design value of Eq.~\eqref{eq:ch3_sim_tf}, the integral action is slow and the Classical BBC and Single ASHC outputs had not fully converged by $40\,\text{ms}$, whereas Dual ASHC holds the output near $-12\,\text{V}$ immediately through its feedforward channels. Figure~\ref{fig:ch4_regulation_curves} plots the resulting line and load regulation comparison bar charts.
+These values, taken within the $20\,\text{ms}$ post-step window of the $40\,\text{ms}$ simulation, represent finite-horizon ($20\,\text{ms}$) regulation rather than true steady-state limits: owing to the low-frequency integrator dynamics of $G_c(s)$ in Eq.~\eqref{eq:ch3_sim_tf}, the Classical BBC and Single ASHC outputs had not fully converged by $40\,\text{ms}$, whereas Dual ASHC holds the output near $-12\,\text{V}$ immediately through its feedforward channels. Figure~\ref{fig:ch4_regulation_curves} plots the resulting line and load regulation comparison bar charts.
 
 \begin{figure}[htbp]
     \centering
@@ -297,7 +297,7 @@ Table~\ref{tab:ch4_direct_comparison} brings together the like-for-like performa
         \hline
         Control Method & Voltage-mode (Type-III) & Voltage-mode + Line ASHC ($V_{in}$) & Voltage-mode + Dual ASHC ($V_{in}, I_{out}$) \\
         \hline
-        Implementation & Discrete analog (hardware) & Discrete analog (hardware) & MATLAB/Simulink (discrete analog design) \\
+        Implementation & Discrete analog (hardware) & Discrete analog (hardware) & MATLAB/Simulink (continuous-time compensator) \\
         \hline
         Switching Frequency ($f_s$) & Fixed, $200\,\text{kHz}$ & Fixed, $200\,\text{kHz}$ & Fixed, $200\,\text{kHz}$ \\
         \hline
