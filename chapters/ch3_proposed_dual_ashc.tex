@@ -172,7 +172,7 @@ Under worst-case boost operation ($V_{in,\min} = 10\,\text{V}$, $|V_{out}| = 12\
         G_c(s) = \frac{2500\,(s + 18{,}840)^2}{s\,(s + 50{,}265)^2} = \frac{2500 s^2 + 9.42 \times 10^7 s + 8.874 \times 10^{11}}{s^3 + 1.0053 \times 10^5 s^2 + 2.526 \times 10^9 s}
         \label{eq:ch3_sim_tf}
     \end{equation}
-    Note that in the Simulink \texttt{Transfer Fcn} block the constant numerator term was entered as $8.8725 \times 10^{10}$, one order of magnitude below the design value $8.874 \times 10^{11}$ of Eq.~\eqref{eq:ch3_sim_tf}. This weakens the integral action of the simulated compensator and is the reason why the regulation figures of Chapter~IV are finite-horizon values.
+    In the simulations the constant numerator term is $8.8725 \times 10^{10}$, so the compensator actually used is $G_c(s) = (2500 s^2 + 9.42 \times 10^7 s + 8.8725 \times 10^{10})/(s^3 + 1.0053 \times 10^5 s^2 + 2.526 \times 10^9 s)$, with zeros near $154\,\text{Hz}$ and $5.84\,\text{kHz}$ instead of a double zero at $3\,\text{kHz}$. A calculation with the ideal averaged model indicates that the design value of Eq.~\eqref{eq:ch3_sim_tf} would give an unstable or poorly damped loop, so the compensator design needs to be revised.
 \end{enumerate}
 
 Figure~\ref{fig:ch3_arch} shows the complete closed-loop architecture that integrates all the stages described above.
@@ -197,7 +197,7 @@ Furthermore, to prevent operational amplifier rail saturation ($V_{peak(\max)} \
     0 < \gamma \le \frac{1}{I_{out,\max}} \left( \frac{V_{\text{rail},\max}}{K_{saw}} - V_{DD} + \alpha V_{in,\min} \right)
     \label{eq:ch3_gamma_bound}
 \end{equation}
-Within this analytical stability window, $\gamma = 0.10$ is selected through multi-mode Bode verification and time-domain transient optimization; the verified worst-case boost-mode phase margin of $43.94^\circ$ lies about $1^\circ$ below the $45^\circ$ design target while the loop remains stable (Table~\ref{tab:ch4_stability_margins}, Chapter~IV).
+Within this analytical stability window, $\gamma = 0.10$ is used in the simulations. Its stability margin in the corrected control loop is still to be verified.
 
 \input{figures/ch3/fig_3_9}
 

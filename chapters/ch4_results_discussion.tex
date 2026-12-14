@@ -1,5 +1,14 @@
 
 \chapter{RESULTS AND DISCUSSIONS}
+\section{Validity of the Present Simulation Results}
+\label{sec:ch4_validity}
+A review of the Simulink models showed the following, and the results of this chapter must be read with these points in mind:
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
+    \item An externally applied step signal is added to the compensator output to set the operating point, because the compensator output alone did not produce the required output voltage. The transient responses therefore are not produced by the feedback and feedforward paths alone.
+    \item In the Single and Dual ASHC models the switch is turned ON when $v_{saw1} \le E_{sign}$, which is opposite to the modulation law of Chapter~III ($E_{sign} \le v_{saw1}$). With this comparator a lower sawtooth peak increases the duty cycle, so the feedforward does not act in the intended direction.
+\end{enumerate}
+Consequently, the transient and regulation figures reported below describe the simulated models as built. They do not by themselves validate the proposed Dual ASHC control law. Correcting the control loop and repeating the simulations is required.
+
 \section{Simulation Setup and Performance Evaluation Criteria}
 To validate the theoretical design and dynamic performance of the proposed Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme, switching-level simulations are carried out in MATLAB/Simulink using Simscape Electrical physical modeling blocks. All converter configurations are evaluated under identical power-stage operating conditions at a constant switching frequency of $f_s = 200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$). Each time-domain simulation runs over a total duration of $40\,\text{ms}$, allowing the converter to reach steady-state regulation at $V_{out} = -12\,\text{V}$ before controlled line or load step perturbations are injected at $t_{\text{step}} = 20\,\text{ms}$.
 
@@ -113,54 +122,28 @@ Figure~\ref{fig:ch4_ashc_subsystem} details the internal Simscape Electrical cir
     \label{fig:ch4_ashc_subsystem}
 \end{figure}
 
-\section{Frequency-Domain Stability Analysis (Bode Plots)}
-Before the time-domain transient tests, the closed-loop small-signal stability of the converter is verified in the frequency domain. Because the Right-Half-Plane Zero (RHPZ) frequency shifts inversely with duty cycle ($\omega_{z,\text{RHP}} = \frac{R(1-D)^2}{DL}$), the loop gain $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ must maintain adequate gain and phase margins across the entire operating envelope.
-
-Figure~\ref{fig:ch4_bode_uncomp_vs_comp} compares the open-loop Bode magnitude and phase responses of the uncompensated buck-boost power stage $G_{vd}(s)$ against the Type-III compensated loop gain $T_1(s)$ at the nominal operating point ($V_{in} = 12\,\text{V}$, $V_{out} = -12\,\text{V}$, $D = 0.5$). The uncompensated plant exhibits a sharp resonant peak at the LC corner frequency followed by a $-180^\circ$ phase drop and an additional $-90^\circ$ phase lag due to the RHPZ. Incorporating the Type-III compensator introduces an integrator pole at the origin for high DC gain and two lead zeros around the resonant frequency to lift the phase well above $-180^\circ$ at the crossover frequency.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-5-bode-uncomp-vs-comp.png}
-    \caption{Uncompensated ($G_{vd}$) versus Type-III compensated ($T_1$) Bode plots at nominal load.}
-    \label{fig:ch4_bode_uncomp_vs_comp}
-\end{figure}
-
-To check multi-mode stability under the proposed Dual ASHC modulation law, Figure~\ref{fig:ch4_bode_multimode} plots the compensated open-loop Bode responses across three representative operating regimes:
-\begin{itemize}[leftmargin=0.8cm, itemsep=0.3em]
-    \item \textbf{Buck Mode ($D < 0.5$):} $V_{in} = 14\,\text{V}$, $|V_{out}| = 12\,\text{V}$ (simulated $D = 0.49$, $V_p = 3.08\,\text{V}$).
-    \item \textbf{Nominal Mode ($D \approx 0.5$):} $V_{in} = 12\,\text{V}$, $|V_{out}| = 12\,\text{V}$ (simulated $D = 0.52$, $V_p = 8.49\,\text{V}$).
-    \item \textbf{Boost Mode ($D > 0.5$):} $V_{in} = 10\,\text{V}$, $|V_{out}| = 12\,\text{V}$ (simulated $D = 0.57$, $V_p = 13.90\,\text{V}$), where the RHPZ reaches its lowest frequency.
-\end{itemize}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ch4/fig-4-6-bode-multimode-dual-ashc.png}
-    \caption{Multi-mode compensated open-loop Bode plots of Dual ASHC across Buck, Nominal, and Boost.}
-    \label{fig:ch4_bode_multimode}
-\end{figure}
-
-Table~\ref{tab:ch4_stability_margins} lists the extracted crossover frequencies, gain margins, and phase margins, evaluated at the simulated carrier peak $V_p$ and duty cycle $D$ of each operating point. With the adaptive load-channel gain $\gamma = 0.10$ selected within the analytical stability bound derived in Chapter~III, the Dual ASHC loop crosses over at $0.90\,\text{kHz}$ in nominal mode ($D = 0.52$, $V_p = 8.49\,\text{V}$), $2.53\,\text{kHz}$ in buck mode ($D = 0.49$, $V_p = 3.08\,\text{V}$), and $0.57\,\text{kHz}$ in boost mode ($D = 0.57$, $V_p = 13.90\,\text{V}$). The phase margin is $50.32^\circ$ (buck), $50.58^\circ$ (nominal), and $43.94^\circ$ (boost), with gain margins of $7.39\,\text{dB}$, $15.81\,\text{dB}$, and $18.98\,\text{dB}$, respectively. The buck and nominal margins exceed the $45^\circ$ target, whereas the boost-mode margin of $43.94^\circ$ falls about $1^\circ$ short of it while the loop remains stable; this identifies the practical limit of the selected $\gamma$ and compensator at the highest duty cycle. Because the carrier peak in buck mode is only $3.08\,\text{V}$, the modulator gain $1/V_p$ is highest there and raises the crossover to $2.53\,\text{kHz}$, roughly $45\%$ of the buck-mode RHPZ frequency (about $5.6\,\text{kHz}$ from Eq.~\eqref{eq:ch2_wzrhp} at $D = 0.49$) and therefore above the $0.3\,f_{z,\text{RHP}}$ rule of thumb; the system nevertheless remains fully stable with $\text{PM} = 50.32^\circ$ and $\text{GM} = 7.39\,\text{dB}$. In nominal and boost modes the crossover is only about $19\%$ and $17\%$ of the respective RHPZ frequency. The modulator gain $1/V_p$ thus decreases from buck to boost as the RHPZ moves toward lower frequency, and the nominal-mode margins of the Classical BBC, Single ASHC, and Dual ASHC are identical because all three use the same Type-III compensator and carrier height at $V_{in} = 12\,\text{V}$.
+\section{Frequency-Domain Stability Analysis}
+The loop gain $T_1(s) = F_m G_c(s) G_{vd}(s) H$ was evaluated with the compensator actually used in the simulations (numerator constant $8.8725 \times 10^{10}$), $H = 0.208$, $F_m = 1/V_p$, and the ideal averaged power-stage model
+\begin{equation}
+    G_{vd}(s) = \frac{V_{in}}{(1-D)^2}\,\frac{1 - \dfrac{sDL}{R(1-D)^2}}{1 + \dfrac{sL}{R(1-D)^2} + \dfrac{s^2LC}{(1-D)^2}}
+\end{equation}
+Table~\ref{tab:ch4_stability_margins} lists the calculated low-frequency crossover. The bandwidth is only a few hertz to about $21\,\text{Hz}$, which explains the slow settling of the feedback loop. The phase margin at this crossover is about $90^\circ$. The gain margin depends strongly on the parasitic damping of the output filter and is therefore not quoted; with very low damping the resonant peak in buck mode can again cross $0\,\text{dB}$.
 
 \begin{table}[htbp]
     \centering
-    \caption{Frequency-domain stability margins across Buck, Nominal, and Boost operating modes.}
+    \caption{Calculated loop crossover of the simulated compensator (ideal averaged model).}
     \label{tab:ch4_stability_margins}
     \small
     \renewcommand{\arraystretch}{1.35}
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.35cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|}
+    \begin{tabular}{|l|c|c|c|c|}
         \hline
-        \rowcolor{tblhead} \textbf{Control Scheme} & \textbf{Operating Mode} & \textbf{Crossover $f_c$ (kHz)} & \textbf{Gain Margin (dB)} & \textbf{Phase Margin ($^\circ$)} \\
+        \rowcolor{tblhead} \textbf{Operating Mode} & \textbf{$D$} & \textbf{$V_p$ (V)} & \textbf{$f_c$ (Hz)} & \textbf{Phase Margin} \\
         \hline
-        Classical BBC & Nominal ($D = 0.52$, $V_p = 8.49\,\text{V}$) & $0.90$ & $15.81$ & $50.58$ \\
+        Buck ($V_{in} = 14\,\text{V}$) & $0.49$ & $3.08$ & $\approx 21$ & $\approx 90^\circ$ \\
         \hline
-        Single ASHC & Nominal ($D = 0.52$, $V_p = 8.49\,\text{V}$) & $0.90$ & $15.81$ & $50.58$ \\
+        Nominal ($V_{in} = 12\,\text{V}$) & $0.52$ & $8.49$ & $\approx 7$ & $\approx 90^\circ$ \\
         \hline
-        Proposed Dual ASHC & Buck ($D = 0.49$, $V_p = 3.08\,\text{V}$) & $2.53$ & $7.39$ & $50.32$ \\
-        \hline
-        Proposed Dual ASHC & Nominal ($D = 0.52$, $V_p = 8.49\,\text{V}$) & $0.90$ & $15.81$ & $50.58$ \\
-        \hline
-        Proposed Dual ASHC & Boost ($D = 0.57$, $V_p = 13.90\,\text{V}$) & $0.57$ & $18.98$ & $43.94$ \\
+        Boost ($V_{in} = 10\,\text{V}$) & $0.57$ & $13.90$ & $\approx 5$ & $\approx 90^\circ$ \\
         \hline
     \end{tabular}
 \end{table}
@@ -219,7 +202,7 @@ To compare line disturbance rejection with the baseline literature, an increment
 \end{figure}
 
 \subsection{Incremental Line Step-Up Response (\texorpdfstring{$10\,\text{V} \to 14\,\text{V}$}{10 V → 14 V})}
-Figure~\ref{fig:ch4_line_step} overlays the output voltage responses during an abrupt $+4\,\text{V}$ line step-up. In the Classical BBC, the fixed sawtooth amplitude forces the bandwidth-limited Type-III error amplifier to correct the disturbance slowly: the output swings from $-11.88\,\text{V}$ to a transient peak of $-18.54\,\text{V}$ after $1.84\,\text{ms}$ (peak deviation $6.66\,\text{V}$, $55.50\%$), does not re-enter the $\pm 2\%$ band around $-12\,\text{V}$ within the post-step window, and drifts toward $-13.98\,\text{V}$ at $35$--$40\,\text{ms}$ (it needs $15.02\,\text{ms}$ to reach its own final value). Single ASHC reduces the peak excursion to $0.99\,\text{V}$ ($8.25\%$, peak at $1.37\,\text{ms}$), reaching the $\pm 2\%$ band after $13.70\,\text{ms}$ and a final value of $-12.16\,\text{V}$. With the proposed Dual ASHC scheme, the line feedforward channel ($\alpha V_{in}$) provides the immediate duty-cycle contraction while the load-current channel ($\gamma |I_{out}|$), which follows the small change of $|I_{out}| = |V_{out}|/R$ as the output moves, is expected to add slight damping, limiting the initial dip at the step to $0.11\,\text{V}$ ($0.92\%$, at $0.43\,\text{ms}$) and the full-window maximum deviation relative to the pre-step value to $0.24\,\text{V}$ ($2.00\%$, reached during the subsequent swing at about $1.8\,\text{ms}$), and settling within the $\pm 2\%$ band in $2.07\,\text{ms}$ ($1.93\,\text{ms}$ to its final value of $-11.99\,\text{V}$). This corresponds to a $96.4\%$ peak-deviation reduction relative to Classical BBC, a $75.7\%$ reduction relative to Single ASHC, and an $84.9\%$ shorter $\pm 2\%$ settling time than Single ASHC.
+Figure~\ref{fig:ch4_line_step} overlays the output voltage responses during the $+4\,\text{V}$ line step. The Classical BBC output moves from $-11.88\,\text{V}$ to a peak of $-18.54\,\text{V}$ (deviation $6.66\,\text{V}$) and does not return to the $\pm 2\%$ band within the simulated window. The Single ASHC model shows a $0.99\,\text{V}$ peak deviation and enters the band after $13.70\,\text{ms}$. The Dual ASHC model shows $0.24\,\text{V}$ and $2.07\,\text{ms}$. The load current barely changes during a line step, so this difference cannot be attributed to dynamic load-current feedforward; in addition, the responses include the external step signal described in Section~\ref{sec:ch4_validity}.
 
 \section{Load Transient Response}
 The main contribution of the proposed Dual ASHC architecture is that it suppresses output voltage excursions during sudden load current steps—an operating regime where Single ASHC provides no feedforward compensation.
@@ -234,12 +217,33 @@ Figure~\ref{fig:ch4_load_step} compares the closed-loop output voltage trajector
     \label{fig:ch4_load_step}
 \end{figure}
 
-Because Single ASHC monitors only $V_{in}$, its sawtooth peak height remains completely invariant during load steps, so it provides no load-side compensation: its peak deviation is $0.75\,\text{V}$ ($6.25\%$), slightly worse than the $0.68\,\text{V}$ ($5.67\%$, peak at $0.92\,\text{ms}$) of the Classical BBC, a $10.3\%$ increase. In contrast, the load-sensing channel ($\gamma |I_{out}|$) in Dual ASHC immediately reduces $V_x$ upon a load step-up, elevating $V_{peak}$ and widening the active duty cycle within the exact switching cycle of the disturbance. As a result, Dual ASHC limits the initial load-step excursion to $0.42\,\text{V}$ ($3.50\%$, at $0.62\,\text{ms}$) and the full-window maximum deviation relative to the pre-step value to $0.51\,\text{V}$ ($4.25\%$, reached in the secondary swing at about $2.5\,\text{ms}$), a $24.3\%$ reduction relative to Classical BBC and $31.4\%$ relative to Single ASHC. The $\pm 2\%$ settling times are $8.32\,\text{ms}$ (Classical BBC), $3.20\,\text{ms}$ (Single ASHC), and $7.35\,\text{ms}$ (Dual ASHC); the Dual ASHC is therefore $11.7\%$ faster than the Classical BBC, but its band-entry time is longer than that of Single ASHC, whose output carries a steady offset ($-12.38\,\text{V}$ pre-step, $-12.06\,\text{V}$ final) and so sits close to the band edge. Although the initial excursion of the Dual ASHC is only $0.42\,\text{V}$, this quick energy injection is followed by a pronounced secondary swing (to about $-12.6\,\text{V}$, Fig.~\ref{fig:ch4_load_step}) that sets its full-window maximum deviation of $0.51\,\text{V}$ before the output settles. Even so, this is the smallest full-window peak deviation of the three controllers. The final values are $-11.85\,\text{V}$ (Classical BBC), $-12.06\,\text{V}$ (Single ASHC), and $-12.16\,\text{V}$ (Dual ASHC).
+Table~\ref{tab:ch4_load_compare} compares the load-step responses with three different measures. The Dual ASHC model has the smallest initial excursion ($0.42\,\text{V}$) and the smallest deviation from its own pre-step value ($0.51\,\text{V}$). It is, however, followed by a secondary swing to about $-12.6\,\text{V}$, so its total peak-to-peak swing is the largest of the three, and its deviation from the nominal $-12\,\text{V}$ is larger than that of Single ASHC. The load-step results therefore do not show a clear advantage of Dual ASHC.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Load-step response ($20 \to 10\,\Omega$) by three measures.}
+    \label{tab:ch4_load_compare}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \rowcolor{tblhead} \textbf{Measure} & \textbf{Classical BBC} & \textbf{Single ASHC} & \textbf{Dual ASHC} \\
+        \hline
+        Maximum deviation from pre-step value & $0.68\,\text{V}$ & $0.75\,\text{V}$ & $0.51\,\text{V}$ \\
+        \hline
+        Maximum deviation from $-12\,\text{V}$ & $0.75\,\text{V}$ & $0.39\,\text{V}$ & $0.59\,\text{V}$ \\
+        \hline
+        Peak-to-peak swing & $0.68\,\text{V}$ & $0.73\,\text{V}$ & $0.91\,\text{V}$ \\
+        \hline
+        Settling time ($\pm 2\%$) & $8.32\,\text{ms}$ & $3.20\,\text{ms}$ & $7.35\,\text{ms}$ \\
+        \hline
+    \end{tabular}
+\end{table}
 
 \section{Steady-State Regulation and Comprehensive Comparative Discussion}
 To measure static regulation performance, steady-state output voltages are measured across the full input supply sweep ($V_{in} = 10\,\text{V}, 11\,\text{V}, 12\,\text{V}, 13\,\text{V}, 14\,\text{V}$ at $I_{out} = 1.2\,\text{A}$) and across the load current sweep ($I_{out} = 0.6\,\text{A}$ to $1.2\,\text{A}$, i.e., $R: 20\,\Omega \to 10\,\Omega$, at $V_{in} = 12\,\text{V}$). The Classical BBC shows a line regulation of $525.30\,\text{mV/V}$ and Single ASHC $54.91\,\text{mV/V}$, whereas Dual ASHC reaches $0.71\,\text{mV/V}$. For load regulation, Classical BBC and Dual ASHC are comparable ($0.57\%$ / $114.5\,\text{mV/A}$ versus $0.61\%$ / $121.3\,\text{mV/A}$), both far below the $2.63\%$ / $526.4\,\text{mV/A}$ of Single ASHC. 
 
-These figures are finite-horizon values taken within the $20\,\text{ms}$ post-step window of the $40\,\text{ms}$ simulation rather than true steady-state limits: because the numerator constant of the simulated Type-III block is $8.8725 \times 10^{10}$ instead of the design value of Eq.~\eqref{eq:ch3_sim_tf}, the integral action is slow and the Classical BBC and Single ASHC outputs had not fully converged by $40\,\text{ms}$, whereas Dual ASHC holds the output near $-12\,\text{V}$ immediately through its feedforward channels. Figure~\ref{fig:ch4_regulation_curves} plots the resulting line and load regulation comparison bar charts.
+These are finite-horizon values taken within the $20\,\text{ms}$ post-step window, not true steady-state limits, because the integral action of the simulated compensator is slow. The output values in Figure~\ref{fig:steadystate_3modes} ($-12.01\,\text{V}$ at $14\,\text{V}$ and $-11.95\,\text{V}$ at $10\,\text{V}$) correspond to about $15\,\text{mV/V}$, which does not agree with the $0.71\,\text{mV/V}$ obtained from the sweep. This difference is not yet resolved, so the line-regulation figure of Dual ASHC should not be relied upon. Figure~\ref{fig:ch4_regulation_curves} plots the sweep results.
 
 \begin{figure}[htbp]
     \centering
@@ -265,9 +269,9 @@ Table~\ref{tab:ch4_direct_comparison} brings together the like-for-like performa
         \hline
         Switching Frequency ($f_s$) & $200\,\text{kHz}$ & $200\,\text{kHz}$ & $200\,\text{kHz}$ \\
         \hline
-        Crossover Frequency ($f_c$) & $0.90\,\text{kHz}$ & $0.90\,\text{kHz}$ & $0.90\,\text{kHz}$ \\
+        Crossover Frequency ($f_c$, calculated) & $\approx 7\,\text{Hz}$ & $\approx 7\,\text{Hz}$ & $\approx 7\,\text{Hz}$ \\
         \hline
-        Phase Margin ($\text{PM}$, nominal) & $50.58^\circ$ & $50.58^\circ$ & $50.58^\circ$ \\
+        Phase Margin (nominal, calculated) & $\approx 90^\circ$ & $\approx 90^\circ$ & $\approx 90^\circ$ \\
         \hline
         Line Regulation & $525.30\,\text{mV/V}$ & $54.91\,\text{mV/V}$ & $0.71\,\text{mV/V}$ \\
         \hline
@@ -303,9 +307,9 @@ Table~\ref{tab:ch4_direct_comparison} brings together the like-for-like performa
         \hline
         Power Stage ($L$ / $C$) & $100\,\mu\text{H}$ / $246\,\mu\text{F}$ & $100\,\mu\text{H}$ / $246\,\mu\text{F}$ & $150\,\mu\text{H}$ / $470\,\mu\text{F}$ \\
         \hline
-        Crossover Frequency ($f_c$) & $\approx 1.98\,\text{kHz}$ & $\approx 1.99\,\text{kHz}$ & $0.90\,\text{kHz}$ (Nom.) / $2.53\,\text{kHz}$ (Buck) \\
+        Crossover Frequency ($f_c$) & $\approx 1.98\,\text{kHz}$ & $\approx 1.99\,\text{kHz}$ & $\approx 7\,\text{Hz}$ (Nom.) / $\approx 21\,\text{Hz}$ (Buck) \\
         \hline
-        Phase Margin (PM) & $54.6^\circ$ & $54.6^\circ$ & $50.58^\circ$ (Nom.) / $43.94^\circ$ (Boost) \\
+        Phase Margin (PM) & $54.6^\circ$ & $54.6^\circ$ & $\approx 90^\circ$ \\
         \hline
         Line Regulation (@ $1.2\,\text{A}$) & $1.81\,\text{mV/V}$ & $0.60\,\text{mV/V}$ & $0.71\,\text{mV/V}$* \\
         \hline
@@ -313,7 +317,7 @@ Table~\ref{tab:ch4_direct_comparison} brings together the like-for-like performa
         \hline
         Line-Step Settling Time & $240\text{--}260\,\mu\text{s}$ & $80\,\mu\text{s}$ & $2.07\,\text{ms}$* \\
         \hline
-        Closed-Loop Stability & Stable & Stable & Stable (all modes) \\
+        Closed-Loop Stability & Stable & Stable & Not yet validated \\
         \hline
     \end{tabular}
 
@@ -323,17 +327,14 @@ Table~\ref{tab:ch4_direct_comparison} brings together the like-for-like performa
     References~[8]--[10] are compared qualitatively in Table~\ref{tab:ch2_lit_summary}, as they target different topologies or omit directly comparable regulation metrics.}
 \end{table}
 
-As reported by Daimary and Jana~[4], adding the input-voltage-dependent sawtooth lowers the line regulation from $1.81\,\text{mV/V}$ (Classical BBC) to $0.60\,\text{mV/V}$ (Single ASHC), but in the absence of load-side feedforward the load regulation of the Single ASHC remains $4.0\%$, compared with $6.5\%$ for the Classical BBC. The proposed Dual ASHC adds the load-current channel ($\gamma |I_{out}|$) to the same fixed-$200\,\text{kHz}$ single-switch topology and, in simulation, retains sub-$1\,\text{mV/V}$ line regulation ($0.71\,\text{mV/V}$) with a load regulation of $0.61\%$. These figures need to be read in context, because Ref.~[4] reports hardware measurements with a different $L$/$C$ combination ($100\,\mu\text{H}$/$246\,\mu\text{F}$ against $150\,\mu\text{H}$/$470\,\mu\text{F}$) and a different load sweep. The like-for-like comparison is given in Table~\ref{tab:ch4_direct_comparison}: in the common simulation environment, the Dual ASHC improves load regulation from $2.63\%$ (Single ASHC) to $0.61\%$, which is comparable to the $0.57\%$ of the Classical BBC. Ref.~[4] also reports much shorter line-step settling times than the simulated $2.07\,\text{ms}$, so no absolute settling-speed advantage over the hardware results is claimed.
+Ref.~[4] reports hardware measurements with a line regulation of $0.60\,\text{mV/V}$ and a line-step settling time of $80\,\mu\text{s}$ for Single ASHC. The present simulation settles far more slowly ($2.07\,\text{ms}$), uses different $L$, $C$ and load-sweep values, and is subject to the limitations of Section~\ref{sec:ch4_validity}. No improvement over Ref.~[4] is claimed.
 
-\subsection{Key Technical Insights and Engineering Trade-Offs}
-Taken together, the simulation results in Figures~\ref{fig:steadystate_3modes}--\ref{fig:ch4_regulation_curves} and Tables~\ref{tab:ch4_direct_comparison}--\ref{tab:ch4_literature_benchmark} point to three engineering insights:
+\subsection{Key Observations}
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
-    \item \textbf{Decoupling Transient Speed from RHPZ Bandwidth Limits:} Conventional linear feedback loops are limited to $\omega_c \le 0.3\,\omega_{z,\text{RHP}}$. Dual ASHC works around this limit by injecting cycle-by-cycle duty-cycle corrections directly through the PWM ramp amplitude, achieving a full-window peak deviation reduction of $96.4\%$ (line step) and $24.3\%$ (load step) relative to Classical BBC, and an $84.9\%$ shorter line-step settling time than Single ASHC, without altering the Type-III compensator, while the phase margin stays at or above $50.32^\circ$ in buck and nominal modes and falls to $43.94^\circ$ in boost mode ($D = 0.57$), about $1^\circ$ below the $45^\circ$ target.
-    \item \textbf{Complete Disturbance Coverage on a Single-Switch Topology:} Unlike tri-state converters that require extra active switches and floating gate drivers, Dual ASHC rejects both input voltage and load current disturbances using a low-cost analog conditioning circuit on a classical single-switch inverting buck-boost stage.
-    \item \textbf{Tuning Trade-Off on Adaptive Load Gain ($\gamma$):} Increasing $\gamma$ strengthens output impedance cancellation ($Z_{out,\text{cl}} \to 0$); the simulated load regulation of $0.61\%$ is far better than the $2.63\%$ of Single ASHC and comparable to the $0.57\%$ of Classical BBC. However, excessive $\gamma$ couples high-frequency switching ripple from the current sensor into the PWM comparator and erodes phase margin in boost mode ($D > 0.5$). Maintaining $\gamma = 0.10$ strictly within the analytical stability bound derived in Chapter~III is expected to give jitter-free switching and robust margins across all operating regimes.
+    \item The variable sawtooth generator changes its peak height with $V_{in}$ and $I_{out}$ within one switching cycle, as intended.
+    \item With $\gamma = 0.10$, a $0.6\,\text{A}$ load change alters the sawtooth peak only slightly (less than $2\%$), so the dynamic load-current feedforward effect is weak.
+    \item The bandwidth of the simulated feedback loop is very low, which limits settling speed.
 \end{enumerate}
 
 \section{Conclusion}
-This chapter evaluated the Classical VMC, Single ASHC, and proposed Dual ASHC converters in MATLAB/Simulink under identical conditions, covering frequency-domain stability, a line step-up, a load step-up, and steady-state regulation sweeps. The Bode analysis was used to verify the phase-margin requirement in the buck, nominal, and boost modes, and the time-domain waveforms were used to compare peak deviation and settling time for each disturbance.
-
-The comparison shows that adding the load-current channel to the adaptive sawtooth lets the proposed controller respond to line and load disturbances within the switching cycle, without extra switches and without raising the switching frequency. The quantitative improvements are summarized in Table~\ref{tab:ch4_direct_comparison}. The choice of $\gamma$ is a trade-off between load-disturbance rejection and robustness to current-sensor ripple, and it must remain inside the analytical bound derived in Chapter~III.
+This chapter presented the simulation of the Classical VMC, Single ASHC, and Dual ASHC models. The adaptive sawtooth generator behaves as designed. The closed-loop comparison is not conclusive: the control loop contains an external step signal, the comparator polarity differs from the design, and the load-step results depend on the measure used. These items must be corrected and the simulations repeated before the performance of Dual ASHC can be claimed.
