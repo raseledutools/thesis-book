@@ -120,7 +120,7 @@ Table~\ref{tab:ch1_obj_map} links each objective to the result that tests it.
         \hline
         \rowcolor{tblhead} \textbf{Objective} & \textbf{Target} & \textbf{Tested in} \\
         \hline
-        1 & Characteristic frequencies per mode; percentage error against simulation & Table~\ref{tab:ch2_freq_summary}, Chapter~IV \\
+        1 & Characteristic frequencies per mode; percentage error against simulation & Tables~\ref{tab:ch2_freq_summary} and~\ref{tab:ch4_validation} \\
         \hline
         2 & $f_s = 200\,\text{kHz}$, single switch, slew-rate bound derived & Chapters~III and~IV \\
         \hline
@@ -144,7 +144,7 @@ The study covers a CCM inverting buck-boost converter with a single MOSFET and S
 \end{enumerate}
 
 \subsection{Limitations}
-The results are simulation-only; no hardware prototype or PCB parasitic characterization has been carried out. The inverting topology gives a negative output, so common-ground loads need level shifting. The discrete BJT sawtooth generator has a saturation-voltage pedestal, and the Schottky diode adds conduction loss. Only a line step-up and a load step-up are simulated. In the results, the boost-mode phase margin ends slightly below the $45^\circ$ target, and the load-step band-entry time is longer than that of Single ASHC (Chapter~IV). These limitations are discussed again in Chapter~V.
+The results are simulation-only; no hardware prototype or PCB parasitic characterization has been carried out. The inverting topology gives a negative output, so common-ground loads need level shifting. The discrete BJT sawtooth generator has a saturation-voltage pedestal, and the Schottky diode adds conduction loss. Only a line step-up and a load step-up are simulated. In the results, the boost-mode phase margin ends slightly below the $45^\circ$ target, and the load-step band-entry time is longer than that of Single ASHC (Chapter~IV). These limitations are listed in Section~\ref{sec:ch4_unc} and addressed in the future work of Chapter~V.
 
 \section{Thesis Outline}
 This thesis is organized into five chapters that move from theoretical modelling to controller synthesis and simulation validation:
