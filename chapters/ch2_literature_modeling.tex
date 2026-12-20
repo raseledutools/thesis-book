@@ -21,7 +21,7 @@ Feedforward compensation injects disturbance measurements directly into the puls
 
 To deal with RHPZ-constrained inverting buck-boost converters at fixed switching frequency ($200\,\text{kHz}$), Daimary and Jana~[4], [5] introduced an Adaptive Sawtooth Height Control (Single ASHC) circuit. By dynamically varying the peak amplitude of the PWM sawtooth carrier inversely with the input supply voltage ($V_{in}$), Single ASHC reduces line-step settling time from $240\text{--}260\,\mu\text{s}$ (Classical VMC) down to $80\,\mu\text{s}$ and cuts peak voltage overshoot from $4.0\,\text{V}$ to $1.8\,\text{V}$ ($\approx 55\%$ reduction), while improving line regulation from $1.81\,\text{mV/V}$ to $0.60\,\text{mV/V}$.
 
-\section{Comparative Literature Summary And Research Gap}
+\section{Comparative Literature Summary}
 Table~\ref{tab:ch2_lit_summary} summarizes the method, main advantage, and limitation of each key transient-enhancement technique reviewed above.
 
 \begin{table}[!htbp]
@@ -47,12 +47,7 @@ Table~\ref{tab:ch2_lit_summary} summarizes the method, main advantage, and limit
     \end{tabular}
 \end{table}
 
-This comparison points to three research gaps that motivate this thesis:
-\begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
-    \item \textbf{Bandwidth-Stability Trade-Off in Classical VMC:} Standard Type-III compensators cannot deliver fast transient recovery in CCM buck-boost converters because RHPZ phase lag strictly caps the achievable crossover frequency.
-    \item \textbf{Hardware Overhead of Topological Solutions:} Methods such as DCM or tri-state converters either incur excessive conduction losses and EMI or require additional active switches and gate-drive circuitry.
-    \item \textbf{Uncompensated Load Transients in Single ASHC:} Although the Single ASHC scheme of Daimary and Jana~[4] effectively mitigates line-voltage disturbances on a classical single-switch buck-boost stage, its sawtooth peak height remains completely invariant during sudden load current steps ($\Delta I_{out}$). Consequently, load transient deviations and steady-state load regulation ($4.0\%$) remain limited by the slow Type-III loop. Extending adaptive sawtooth height modulation to a dual-channel ($V_{in}$ and $I_{out}$) architecture addresses this gap directly.
-\end{enumerate}
+The research gaps that follow from this comparison are stated, with the quantities that expose them, in Section~\ref{sec:ch1_gap}.
 
 \section{Operating Principle Of Classical Inverting Buck-Boost Converter}
 Figure~\ref{fig:ch2_bbc_schematic} shows the complete circuit schematic of a classical fixed-frequency PWM inverting buck-boost converter operating in CCM with voltage-mode Type-III compensation. The power stage consists of an input DC supply $V_{in}$ with internal source resistance $r_{in}$, an active N-channel MOSFET switch $S_m$ with ON-state resistance $r_m$, an energy-storage inductor $L$ with equivalent series resistance (ESR) $r_L$, a freewheeling Schottky diode $D_{sw}$ characterized by forward voltage drop $V_{fd}$ and dynamic resistance $r_D$, an output filter capacitor $C$ with ESR $r_C$, and a resistive load $R$. Because the diode cathode connects to the switching node while its anode connects to the output terminal, the regulated output voltage $V_{out}$ is negative ($V_{out} < 0$) with respect to the common ground reference.
