@@ -1,47 +1,55 @@
 % =========================================================================
-% DUET "Project/Thesis Format (UG)" -- front matter
-% Blank line of 12pt font = \bl{1}
+% DUET "Thesis Template 2026" (EEE) -- cover, title page and declaration
+% Sizes and gaps follow the template: title 24 pt bold, student names 16 pt bold,
+% department block anchored to the bottom of the page (14 / 13 / 12 pt bold).
 % =========================================================================
-\newcommand{\bl}[1]{\vspace{\dimexpr 14.4pt*#1\relax}}
-\newcommand{\thesistitle}{ENHANCEMENT OF TRANSIENT RESPONSE IN DC-DC BUCK-BOOST CONVERTER USING DUAL ADAPTIVE SAWTOOTH HEIGHT CONTROL (ASHC) SCHEME}
-\newcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.2\relax}\selectfont\bfseries #2\par}}
+\newcommand{\bl}[1]{\vspace{\dimexpr 13.8pt*#1\relax}}% one blank line of 12 pt text (Word single spacing)
 
-% ---- helpers: regular / bold centred lines, no space-shrink so words never collide ----
-\newcommand{\fr}[2]{{\fontsize{#1}{\dimexpr #1pt*1.25\relax}\selectfont\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
-\renewcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.25\relax}\selectfont\bfseries\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
-\newcommand{\person}[2]{\fb{#1}{#2}}
+% Title in capital letters, broken at natural phrases so that no line ends with one or two words
+\newcommand{\thesistitle}{ENHANCEMENT OF TRANSIENT\\ RESPONSE IN DC-DC BUCK-BOOST\\ CONVERTER USING DUAL\\ ADAPTIVE SAWTOOTH HEIGHT\\ CONTROL (ASHC) SCHEME}
+\newcommand{\thesistitlecase}{Enhancement of Transient Response in DC-DC Buck-Boost Converter Using Dual Adaptive Sawtooth Height Control (ASHC) Scheme}
+\newcommand{\supervisorname}{Dr. Md. Raju Ahmed}
+\newcommand{\supervisordesignation}{Professor}
+\newcommand{\thesisdate}{December, 2026}
 
-% ---- cover pages: name/ID spacing and bottom department block ----
-\newcommand{\idgap}{\vspace{12pt}}
-\newcommand{\deptblock}{%
-    \fr{14}{DEPARTMENT OF ELECTRICAL AND ELECTRONIC}\vspace{5pt}%
-    \fr{14}{ENGINEERING}\vspace{12pt}%
-    \fr{12}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}\vspace{12pt}%
-    \fr{12}{December, 2026}}
+% ---- helpers: regular / bold centred lines, single (Word) line spacing, no space-shrink ----
+\newcommand{\fr}[2]{{\fontsize{#1}{\dimexpr #1pt*1.15\relax}\selectfont\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
+\newcommand{\fb}[2]{{\fontsize{#1}{\dimexpr #1pt*1.15\relax}\selectfont\bfseries\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 0pt\relax #2\par}}
+% one-line bold block that can never wrap (the department lines fill almost the whole text width)
+\newcommand{\fbline}[2]{{\fontsize{#1}{\dimexpr #1pt*1.15\relax}\selectfont\bfseries\makebox[\textwidth][c]{#2}\par}}
 
-% ---- 1. TOP PAGE (cover, page i) -- as in the DUET example ----
+% ---- bottom block of the three cover pages: department, university, month and year ----
+\newcommand{\deptblock}[1][12]{%
+    \fbline{14}{DEPARTMENT OF ELECTRICAL \& ELECTRONIC ENGINEERING}%
+    \fbline{13}{DHAKA UNIVERSITY OF ENGINEERING \& TECHNOLOGY, GAZIPUR}%
+    \bl{1}%
+    \fb{#1}{\thesisdate}}
+
+% ---- 1. TOP PAGE (cover, page i): title, students, DUET monogram ----
 \begin{coverpage}
     \centering\singlespacing\setlength{\parskip}{0pt}
-    \fb{22}{\thesistitle}
-    \vspace{2.1in}
-    \fb{14}{Rasel Mia}\idgap
-    \fr{12}{Student \# 212113}\idgap
-    \fb{14}{Md. Maidul Islam}\idgap
+    \fb{24}{\thesistitle}
+    \vspace{229pt}
+    \fb{16}{Rasel Mia}
+    \fr{12}{Student \# 212113}
+    \vspace{6pt}
+    \fb{16}{Md. Maidul Islam}
     \fr{12}{Student \# 212067}
-    \vfill
-    \includegraphics[width=5.23cm]{figures/duet_logo.png}\par
+    \vspace{72pt}
+    \includegraphics[width=1.1458in]{figures/duet_logo.png}\par
     \vfill
     \deptblock
 \end{coverpage}
 
-% ---- 2. NEXT PAGE (page ii) ----
+% ---- 2. NEXT PAGE (page ii): same as page i, without the monogram ----
 \begin{coverpage}
     \centering\singlespacing\setlength{\parskip}{0pt}
-    \fb{22}{\thesistitle}
-    \vspace{2.4in}
-    \fb{14}{Rasel Mia}\idgap
-    \fr{12}{Student \# 212113}\idgap
-    \fb{14}{Md. Maidul Islam}\idgap
+    \fb{24}{\thesistitle}
+    \vspace{229pt}
+    \fb{16}{Rasel Mia}
+    \fr{12}{Student \# 212113}
+    \vspace{6pt}
+    \fb{16}{Md. Maidul Islam}
     \fr{12}{Student \# 212067}
     \vfill
     \deptblock
@@ -50,57 +58,51 @@
 % ---- 3. TITLE PAGE (page iii) ----
 \begin{coverpage}
     \centering\singlespacing\setlength{\parskip}{0pt}
-    \fb{22}{\thesistitle}
-    \bl{3}
-    \fr{14}{A THESIS}
-    \bl{1}
-    \fr{12}{Submitted in partial fulfillment of the requirements for the award of the degree}
-    \fr{12}{of}
-    \bl{1}
-    \fr{12}{BACHELOR OF SCIENCE}
-    \fr{12}{IN}
-    \fr{12}{ELECTRICAL AND ELECTRONIC ENGINEERING}
-    \bl{1}
-    \fr{14}{BY}
-    \bl{1}
-    \fb{14}{Rasel Mia}\vspace{8pt}
-    \fr{12}{Student \# 212113}\vspace{8pt}
-    \fr{12}{Registration \# 2055}\vspace{8pt}
-    \fr{12}{Session 2021-22}
-    \bl{1}
-    \fr{12}{In co-operation with}
-    \bl{1}
-    \fb{12}{Md. Maidul Islam}\vspace{8pt}
-    \fr{12}{Student \# 212067}\vspace{8pt}
-    \fr{12}{Registration \# 2040}\vspace{8pt}
-    \fr{12}{Session 2021-22}
+    \fb{24}{\thesistitle}
+    \bl{4}
+    \fb{14}{A THESIS}
     \bl{2}
-    \fr{12}{Under Supervision of}
-    \bl{1}
-    \rule{5.5cm}{0.4pt}\par
-    \fb{12}{Dr. Md. Raju Ahmed}
-    \fr{12}{Professor}
+    \fb{12}{Submitted in partial fulfillment of the requirements for the award of the degree}
+    \fr{12}{of}
+    \fb{16}{BACHELOR OF SCIENCE}
+    \fb{16}{IN}
+    \fb{16}{ELECTRICAL \& ELECTRONIC ENGINEERING}
+    \bl{1}\vspace{30pt}
+    \fb{16}{BY}
+    \vspace{6pt}
+    {\setlength{\extrarowheight}{0pt}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{0pt}%
+    \begin{tabular}{@{}>{\centering\arraybackslash}p{194.25pt}p{48.4pt}>{\centering\arraybackslash}p{194.25pt}@{}}
+        {\fontsize{12}{13.8}\selectfont\bfseries Rasel Mia} & & {\fontsize{12}{13.8}\selectfont\bfseries Md. Maidul Islam}\\
+        \fontsize{10}{11.5}\selectfont\bfseries Student \# 212113 & & \fontsize{10}{11.5}\selectfont\bfseries Student \# 212067\\
+        \fontsize{10}{11.5}\selectfont\bfseries Registration \# 2055 & & \fontsize{10}{11.5}\selectfont\bfseries Registration \# 2040\\
+        \fontsize{10}{11.5}\selectfont\bfseries Session 2021--2022 & & \fontsize{10}{11.5}\selectfont\bfseries Session 2021--2022\\
+    \end{tabular}}\par
+    \bl{3}\vspace{36pt}
+    \fb{10}{Under the Supervision of}
+    \vspace{3pt}
+    \fb{12}{\supervisorname}
+    \fb{12}{\supervisordesignation}
+    \fr{12}{Department of Electrical \& Electronic Engineering, DUET, Gazipur}
     \vfill
-    \deptblock
+    \deptblock[14]
 \end{coverpage}
 
-% ---- 4. PROJECT REPORT SERIES PAGE ----
-\begin{prelimpage}
-    \singlespacing\setlength{\parskip}{0pt}\raggedright
-    \begin{center}\fb{12}{Project Report Series-2026}\end{center}
-    \bl{3}
-    \fb{12}{The series is published by}
-    \bl{2}
-    \fb{12}{Bachelor of Science in Engineering Project Report}
-    \fb{12}{Department of Electrical \& Electronic Engineering}
-    \fb{12}{Dhaka University of Engineering \& Technology, Gazipur.}
-    \vspace{\seriesGap}
-    \fb{12}{The conclusions and viewpoints presented in this study are those of the authors and do not necessarily coincide with those of the department.}
-    \vspace{0.5in}
-    \fb{12}{Dr. Md. Raju Ahmed}
-    \fb{12}{Supervisor, DUET}
-    \fb{12}{December, 2026}
-\end{prelimpage}
+\clearpage
+
+% ---- 4. DECLARATION (page iv) ----
+\fmheading{DECLARATION}{Declaration}
+
+We hereby declare that the thesis titled ``\thesistitlecase'' is the result of our own work carried out under the supervision of \supervisorname. Neither this thesis nor any part of it has been submitted elsewhere for the award of any degree or diploma. All data, figures, text and ideas taken from other sources have been acknowledged and cited.
+
+\vspace{12pt}
+{\setlength{\extrarowheight}{0pt}\renewcommand{\arraystretch}{1}\setlength{\tabcolsep}{0pt}\singlespacing\setlength{\parskip}{0pt}%
+\noindent\begin{tabular}{@{}p{180pt}p{100pt}p{156.9pt}@{}}
+    \vspace{24pt}\textbf{........................................} & & \vspace{24pt}\textbf{........................................}\\
+    \textbf{Rasel Mia} & & \textbf{Md. Maidul Islam}\\
+    Student \# 212113 & & Student \# 212067\\
+    Registration \# 2055 & & Registration \# 2040\\
+    Session 2021--2022 & & Session 2021--2022\\
+\end{tabular}}
 
 \clearpage
 
