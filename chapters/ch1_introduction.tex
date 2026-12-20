@@ -55,14 +55,14 @@ To overcome this bandwidth limit without modifying the single-switch power stage
   \label{fig:ch1_system_overview}
 \end{figure}
 
-\section{Background and Present State of the Problem}
+\section{Background And Present State Of The Problem}
 In a fixed-frequency voltage-mode controlled (VMC) CCM buck-boost converter, a linear Type-III error amplifier compensator is traditionally used to regulate the output voltage ($V_{out} = -12\,\text{V}$). Because the RHPZ introduces a $+20\,\text{dB/decade}$ magnitude slope coupled with an additional $-90^\circ$ phase lag, standard stability criteria require that the loop gain crossover frequency ($f_c$) must be restricted to less than $30\%$ of the worst-case RHPZ frequency. Under this tight bandwidth limit, the error amplifier responds slowly to abrupt disturbances, which causes large output voltage overshoots, deep undershoots, and prolonged settling times.
 
 The literature proposes several topological and control-level strategies to reduce RHPZ limitations. Operating in DCM removes the RHPZ entirely but incurs high switching stress and poor efficiency. Tri-state buck-boost topologies eliminate the RHPZ in CCM by inserting an auxiliary freewheeling switch across the inductor, yet they increase circuit complexity, gate-driver overhead, and cost. Current-mode control (CMC) simplifies loop compensation but suffers from subharmonic instability at duty cycles above $0.5$ (boost mode), requiring slope compensation that degrades transient speed.
 
 More recently, Adaptive Sawtooth Height Control (Single ASHC) was introduced for RHPZ-constrained inverting buck-boost converters at a fixed switching frequency of $200\,\text{kHz}$~[4], [5]. By varying the PWM sawtooth ramp height inversely with the input voltage ($V_{in}$), Single ASHC greatly speeds up line-step transient recovery and improves steady-state line regulation without altering the power stage. One important limitation remains: because Single ASHC monitors only $V_{in}$, its sawtooth amplitude remains completely static during sudden load current steps ($\Delta I_{out}$). Consequently, load-side transient suppression and load regulation still depend entirely on the slow Type-III feedback loop. Addressing both source and load disturbances simultaneously on a single-switch CCM buck-boost platform is still an open and practically important research problem.
 
-\section{Necessity of Fast Transient Response and Tight Voltage Regulation}
+\section{Necessity Of Fast Transient Response And Tight Voltage Regulation}
 Maintaining a tightly regulated DC bus voltage with minimal transient deviation is essential in modern power electronic systems for several reasons:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.4em]
     \item \textbf{Protection of Sensitive Downstream Loads:} Microprocessors, communication transceivers, and medical sensors operate within narrow voltage tolerance bands (typically $\pm 2\%$ to $\pm 5\%$). Severe voltage overshoots during load shedding or line surges can permanently damage semiconductor junctions, while deep undershoots during sudden load steps trigger brown-out resets and data corruption.
@@ -70,7 +70,7 @@ Maintaining a tightly regulated DC bus voltage with minimal transient deviation 
     \item \textbf{Reduction of Output Filter Size and Cost:} When a controller responds slowly to load steps, designers must oversize the output bulk capacitor ($C$) to supply transient energy and limit voltage droop. Achieving cycle-by-cycle transient suppression through Dual ASHC reduces reliance on oversized electrolytic capacitors, improving power density and system reliability.
 \end{itemize}
 
-\section{Objectives of the Thesis}
+\section{Objectives Of The Thesis}
 To overcome the RHPZ bandwidth constraint and resolve the uncompensated load-transient limitation of existing Single ASHC converters, the specific objectives of this thesis are formulated as follows:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
     \item To formulate a parasitic-inclusive averaged small-signal state-space model of the CCM inverting DC-DC buck-boost converter and analyze its control-to-output ($G_{vd}$), audio susceptibility ($G_{vg}$), and output impedance ($Z_{out}$) dynamics across buck, nominal, and boost operating modes.
@@ -80,7 +80,7 @@ To overcome the RHPZ bandwidth constraint and resolve the uncompensated load-tra
 \end{enumerate}
 
 \section{Thesis Outline}
-This thesis is organized into five chapters that move from theoretical modeling to controller synthesis and simulation validation:
+This thesis is organized into five chapters that move from theoretical modelling to controller synthesis and simulation validation:
 
 \textbf{Chapter I} introduces the motivation for high-performance DC-DC buck-boost power conversion, outlines the RHPZ transient control problem, explains the necessity of fast voltage regulation, and states the core research objectives.
 

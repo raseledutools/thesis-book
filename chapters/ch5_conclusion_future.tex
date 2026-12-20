@@ -1,11 +1,11 @@
 
 \chapter{CONCLUSIONS AND FUTURE WORK}
-\section{Summary of Research Work}
+\section{Summary Of Research Work}
 This thesis addressed a basic dynamic control limitation of Continuous Conduction Mode (CCM) DC-DC buck-boost switch-mode power converters: achieving rapid transient recovery under simultaneous input voltage fluctuations and sudden load current steps while constrained by a Right-Half-Plane Zero (RHPZ). Because an RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag in the control-to-output transfer function $G_{vd}(s)$, conventional Voltage-Mode Control (VMC) utilizing linear Type-III compensators must restrict the loop gain crossover frequency well below the worst-case RHPZ frequency to preserve phase margin. Although prior Single Adaptive Sawtooth Height Control (Single ASHC) schemes improve line transient performance by modulating the PWM carrier ramp height solely as an inverse function of input voltage ($V_{in}$), sudden load-side perturbations remain uncompensated and rely entirely on the bandwidth-limited error-amplifier feedback loop.
 
 To overcome these limitations without altering the single-switch inverting buck-boost power topology or increasing the switching frequency ($f_s = 200\,\text{kHz}$), this thesis developed, analyzed, and validated a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} architecture. First, an improved averaged small-signal state-space model incorporating active and passive parasitic elements ($r_{in}, r_m, r_L, r_D, r_C,$ and $V_{fd}$) was formulated to accurately represent converter damping and non-ideal conversion behavior across buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) operating regimes. Second, a dual-channel analog signal conditioning network was synthesized to dynamically adjust the sawtooth peak amplitude according to the composite modulation law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$, synchronized at $200\,\text{kHz}$ via a TL494-based Narrow Pulse Generator (NPG). Finally, closed-loop stability bounds on the load-channel adaptive gain ($\gamma$) were established, and the complete system was benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC architectures.
 
-\section{Key Findings and Quantitative Contributions}
+\section{Key Findings And Quantitative Contributions}
 Frequency-domain stability analysis and switching-level time-domain simulations show that the proposed Dual ASHC controller improves most dynamic and static regulation measures over Classical VMC and single-variable ASHC, with the exceptions noted below:
 
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.5em]
@@ -20,7 +20,7 @@ Frequency-domain stability analysis and switching-level time-domain simulations 
     \item \textbf{Verified Closed-Loop Stability Across Operating Modes:} Open-loop Bode verification confirms that selecting the load-channel gain $\gamma = 0.10$ within the derived analytical stability window maintains a gain crossover frequency of $0.90\,\text{kHz}$, a phase margin of $50.58^\circ$, and a gain margin of $15.81\,\text{dB}$ at nominal operating conditions ($D = 0.52$). The phase margin is $50.32^\circ$ in buck mode ($D = 0.49$, $f_c = 2.53\,\text{kHz}$, $\text{GM} = 7.39\,\text{dB}$) and $43.94^\circ$ in boost mode ($D = 0.57$), the latter about $1^\circ$ below the $45^\circ$ target; the loop remains stable in all three modes, and the boost-mode margin marks the limit of the present design.
 \end{enumerate}
 
-\section{Practical Significance and Engineering Implications}
+\section{Practical Significance And Engineering Implications}
 From a power-electronic design perspective, the proposed Dual ASHC scheme offers practical advantages for cost-sensitive and high-reliability applications:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.45em]
     \item \textbf{Topological Simplicity and Low Component Overhead:} Unlike tri-state buck-boost converters or active-clamp architectures that eliminate the RHPZ by introducing extra floating MOSFETs and isolated gate drivers, Dual ASHC preserves the classical single-switch buck-boost power stage. The entire dual-channel ramp modulator can be implemented using standard, low-cost analog components (operational amplifiers, discrete BJTs, and a TL494 PWM timer).
@@ -28,7 +28,7 @@ From a power-electronic design perspective, the proposed Dual ASHC scheme offers
     \item \textbf{Deterministic Analytical Synthesis Procedure:} The closed-form expressions derived in this work for modulator gain ($F_m$), feedforward gains ($K_{ff,v}, K_{ff,i}$), op-amp slew-rate bounds, and the upper stability limit on $\gamma$ provide engineers with a systematic design methodology rather than empirical trial-and-error tuning.
 \end{itemize}
 
-\section{Limitations of the Present Study}
+\section{Limitations Of The Present Study}
 The present study has the following technical limitations:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.45em]
     \item \textbf{Simulation-Based Validation Scope:} The dynamic and steady-state evaluations in this thesis were carried out entirely within the MATLAB/Simulink and Simscape Electrical simulation environments. Physical hardware fabrication, printed circuit board (PCB) parasitic layout characterization, and experimental oscilloscope verification remain to be performed.
@@ -36,7 +36,7 @@ The present study has the following technical limitations:
     \item \textbf{BJT Pedestal Offset and Non-Synchronous Conduction Losses:} In the discrete BJT-based variable sawtooth generator, the collector-emitter saturation voltage ($v_{CE(\text{sat})}$) of the NPN discharge switch ($Q_2$) introduces a small lower pedestal offset in the sawtooth carrier, slightly reducing the effective duty-cycle modulation range. Furthermore, employing a freewheeling Schottky diode ($D_{sw}$) rather than a synchronous MOSFET rectifier incurs forward conduction losses at $200\,\text{kHz}$.
 \end{enumerate}
 
-\section{Scope for Future Work}
+\section{Scope For Future Work}
 Building on the theoretical framework and simulation results of this thesis, six directions are recommended for future research:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.45em]
     \item \textbf{Hardware Prototyping with Wide-Bandgap (WBG) Semiconductors:} A physical laboratory prototype should be constructed to validate the Dual ASHC controller under real-world switching noise and thermal drift. Replacing the silicon MOSFET and Schottky diode with Silicon Carbide (SiC) or Gallium Nitride (GaN) devices alongside synchronous rectification will substantially reduce switching and conduction losses at frequencies exceeding $200\,\text{kHz}$~[20].

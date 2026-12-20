@@ -1,6 +1,6 @@
 
 \chapter{PROPOSED DUAL ASHC ARCHITECTURE AND CONTROLLER DESIGN}
-\section{Background and Motivation for Dual ASHC}
+\section{Background And Motivation For Dual ASHC}
 As established in Chapter~II, conventional fixed-frequency PWM DC-DC buck-boost converters operating in Continuous Conduction Mode (CCM) exhibit non-minimum phase dynamics due to a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function $G_{vd}(s)$. Because an RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag, closed-loop stability under linear Voltage-Mode Control (VMC) requires restricting the Type-III compensator crossover frequency well below $30\%$ of the worst-case RHPZ frequency. This tight bandwidth limit makes the error amplifier respond slowly, which leads to large output voltage overshoots, deep undershoots, and prolonged settling times during transient disturbances.
 
 The existing Single Adaptive Sawtooth Height Control (Single ASHC) scheme gets around this limit for input voltage transients by modulating the PWM sawtooth carrier peak amplitude inversely with $V_{in}$. However, it leaves load-side disturbances completely uncompensated. When a sudden load current step ($\Delta I_{out}$) occurs while $V_{in}$ remains constant, a Single ASHC circuit maintains a static sawtooth peak height. The slow, RHPZ-constrained Type-III feedback loop then has to adjust the switch duty cycle on its own. The result is noticeable output voltage dips or spikes and weaker load regulation.
@@ -54,12 +54,12 @@ Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U
 \end{equation}
 In the MATLAB/Simulink implementation, $\alpha = 1.0$ (\texttt{Gain3}, i.e., direct unity-gain line sensing, so that $V_x \le V_{in,\max} = 14\,\text{V} < V_{DD}$) is used for line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
 
-\section{Variable Sawtooth Height Generator and NPG Design}
+\section{Variable Sawtooth Height Generator And NPG Design}
 The core variable-amplitude sawtooth generator, shown in Figure~\ref{fig:ch3_ashc_circuit}, employs a high-speed operational amplifier $U_1$ (LT1213) and a PNP transistor $Q_1$ (2N2907) to form a precision voltage-controlled current source, while an NPN transistor $Q_2$ (2N2222) operates as a synchronous reset switch driven by a Narrow Pulse Generator (NPG).
 
 \input{figures/ch3/fig_3_3}
 
-\subsection{Charging Dynamics and Component Sizing}
+\subsection{Charging Dynamics And Component Sizing}
 Negative feedback through resistor $R_1$ forces the inverting terminal of $U_1$ (and hence the emitter potential of $Q_1$) to track $V_x$. Assuming high open-loop op-amp gain and negligible base current, the collector charging current $I_{charge}$ delivered to timing capacitor $C_{11}$ is governed by emitter resistor $R_2$:
 \begin{equation}
     I_{charge} = I_C \approx I_E = \frac{V_{DD} - V_x}{R_2} = \frac{V_{DD} - \alpha V_{in} + \gamma |I_{out}|}{R_2}
@@ -79,7 +79,7 @@ Each $5\,\mu\text{s}$ switching cycle comprises two distinct intervals controlle
 
 The output buffer RC network ($\tau_{buf} = R_4 C_{11}$) establishes the effective charging horizon $t_{charge} \approx 5 R_4 C_{11}$. Selecting $R_4 = 1\,\text{k}\Omega$ and $C_{11} = 1\,\text{nF}$ ($1000\,\text{pF}$) yields $t_{charge} = 5\,\mu\text{s}$, matching the converter switching frequency $f_s = 1/t_{charge} = 200\,\text{kHz}$.
 
-\subsection{Narrow Pulse Generator (NPG) and Op-Amp Slew Rate}
+\subsection{Narrow Pulse Generator (NPG) And Op-Amp Slew Rate}
 To trigger the reset switch $Q_2$ synchronously at $200\,\text{kHz}$, a TL494 PWM controller IC is configured as a fixed-frequency Narrow Pulse Generator (Figure~\ref{fig:ch3_npg}). Applying a $0.2\,\text{V}$ bias to Pin~4 (Dead-Time Control, DTC) produces periodic narrow reset pulses of duration $\approx 0.6\,\mu\text{s}$ at a frequency set by external timing elements $R_T$ and $C_T$:
 \begin{equation}
     f_{NPG} = \frac{1.1}{R_T C_T}
@@ -98,7 +98,7 @@ Figure~\ref{fig:ch3_transfer_char} plots the resulting analytical transfer chara
 
 \input{figures/ch3/fig_3_5}
 
-\section{Dual-Channel Modulation Law and Small-Signal Model}
+\section{Dual-Channel Modulation Law And Small-Signal Model}
 Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling factor $\beta$ (neglecting the small constant $v_{CE(\text{sat})}$ pedestal for AC perturbation analysis) yields the closed-form dual-variable sawtooth peak amplitude function:
 \begin{equation}
     V_{peak}(V_{in}, I_{out}) = \frac{\beta\, t_{charge}}{R_2 C_{11}} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right) = K_{saw} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right)
@@ -106,7 +106,7 @@ Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling fact
 \end{equation}
 where $K_{saw} = \frac{\beta\, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity coefficient. For $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, and $\beta = 1.83$, using the nominal full-period approximation $t_{charge} \approx T_s = 5\,\mu\text{s}$ ($5 R_4 C_{11}$) yields $K_{saw} = 3.05\,\text{V/V}$ (whereas accounting explicitly for the $0.6\,\mu\text{s}$ reset pulse gives $t_{charge} = 4.4\,\mu\text{s}$ and $K_{saw} = 2.68\,\text{V/V}$).
 
-\subsection{Small-Signal Linearization and Disturbance Cancellation}
+\subsection{Small-Signal Linearization And Disturbance Cancellation}
 In the PWM comparator stage, the active MOSFET gate pulse is asserted whenever the sawtooth carrier $v_{saw1}(t)$ exceeds the error amplifier output $E_{sign}$ ($E_{sign} \le v_{saw1}(t)$). For a linear ramp rising from zero to $V_{peak}(V_{in}, I_{out})$ over period $T_s$, the steady-state duty cycle $D$ is governed by:
 \begin{equation}
     D = 1 - \frac{E_{sign}}{V_{peak}(V_{in}, I_{out})}
@@ -142,7 +142,7 @@ where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Eq
     \item \textbf{Load Disturbance Cancellation ($Z_{out,\text{cl}}(0) \to 0$):} In Single ASHC ($\gamma = 0$), $K_{ff,i} = 0$, leaving the closed-loop output impedance purely equal to $Z_{out}(s)/(1+T_1(s))$. By introducing $\gamma > 0$, selecting $K_{ff,i} \approx Z_{out}(0)/G_{vd}(0)$ cancels the DC and low-frequency output impedance drop caused by parasitic resistances ($r_L, r_m, r_D$), accelerating load step recovery without increasing Type-III integrator gain.
 \end{itemize}
 
-\section{Type-III Compensator Synthesis via K-Factor Method}
+\section{Type-III Compensator Synthesis Via K-Factor Method}
 To ensure zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[7] (Figure~\ref{fig:ch3_type3}).
 
 \input{figures/ch3/fig_3_7}
@@ -178,7 +178,7 @@ Figure~\ref{fig:ch3_arch} shows the complete closed-loop architecture that integ
 
 \input{figures/ch3/fig_3_8}
 
-\section{Multi-Mode Stability Bounds on Load Gain (\texorpdfstring{$\gamma$}{γ}) and Design Workflow}
+\section{Multi-Mode Stability Bounds On Load Gain (\texorpdfstring{$\gamma$}{γ}) And Design Workflow}
 Across the $10\,\text{V}\text{--}14\,\text{V}$ input range, the buck-boost converter transitions through buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) modes. Increasing $\gamma$ strengthens load disturbance cancellation via $K_{ff,i}$, but an excessively large $\gamma$ amplifies current-sense switching ripple and can erode phase margin in boost mode.
 
 Across the operating envelope ($V_{in} \in [10\,\text{V}, 14\,\text{V}]$, $I_{out} \in [0.72\,\text{A}, 1.68\,\text{A}]$), the minimum sawtooth peak height $V_{peak(\min)}$ occurs at maximum input voltage and minimum load current:
