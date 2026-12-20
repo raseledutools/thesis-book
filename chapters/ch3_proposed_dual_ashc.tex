@@ -1,6 +1,7 @@
 
 \chapter{PROPOSED DUAL ASHC ARCHITECTURE AND CONTROLLER DESIGN}
-\section{Background And Motivation For Dual ASHC}
+\section{Design Approach And Motivation For Dual ASHC}
+\label{sec:ch3_approach}
 As discussed in Chapter~II, conventional fixed-frequency PWM DC-DC buck-boost converters operating in Continuous Conduction Mode (CCM) exhibit non-minimum phase dynamics due to a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function $G_{vd}(s)$. Because an RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag, closed-loop stability under linear Voltage-Mode Control (VMC) requires restricting the Type-III compensator crossover frequency well below $30\%$ of the worst-case RHPZ frequency. This tight bandwidth limit makes the error amplifier respond slowly, which leads to large output voltage overshoots, deep undershoots, and prolonged settling times during transient disturbances.
 
 The existing Single Adaptive Sawtooth Height Control (Single ASHC) scheme gets around this limit for input voltage transients by modulating the PWM sawtooth carrier peak amplitude inversely with $V_{in}$. However, it leaves load-side disturbances completely uncompensated. When a sudden load current step ($\Delta I_{out}$) occurs while $V_{in}$ remains constant, a Single ASHC circuit maintains a static sawtooth peak height. The slow, RHPZ-constrained Type-III feedback loop then has to adjust the switch duty cycle on its own. The result is noticeable output voltage dips or spikes and weaker load regulation.
@@ -17,32 +18,141 @@ Figure~\ref{fig:ch3_timing} illustrates the operating principle of the proposed 
     \item \textbf{Load Step-Down ($I_{out}\downarrow$):} When load demand drops suddenly, $V_x$ rises, lowering $V_{peak}$ and narrowing the duty cycle immediately so that excess energy stored in the inductor does not overcharge the output capacitor.
 \end{enumerate}
 
-Table~\ref{tab:ch3_qualitative} compares the qualitative transient response mechanisms of Classical VMC, Single ASHC, and the proposed Dual ASHC scheme.
+This chapter follows the design flow of Figure~\ref{fig:ch3_flowchart}. The requirements, constraints and assumptions of Chapter~I are first collected in Table~\ref{tab:ch3_requirements} (Section~\ref{sec:ch3_req}). The control scheme and the software tools are then selected from alternatives (Section~\ref{sec:ch3_alt}). The converter is modelled (Section~\ref{sec:ch3_model}), the Dual ASHC circuits are designed (Section~\ref{sec:ch3_ashc}), and the compensator and the bound on $\gamma$ are synthesised (Section~\ref{sec:ch3_comp}). The simulation set-up (Section~\ref{sec:ch3_simsetup}), the verification plan (Section~\ref{sec:ch3_verif}) and the quality, safety and risk review (Section~\ref{sec:ch3_risk}) close the chapter.
+
+\section{Design Requirements, Constraints And Assumptions}
+\label{sec:ch3_req}
+Table~\ref{tab:ch3_requirements} fixes the quantities that the design of this chapter has to meet and the limits within which it is carried out. Requirements are taken from the objectives and targets stated in Chapter~I; constraints are limits that the design may not cross; assumptions are conditions taken as true and checked or discussed where the text says so.
 
 \begin{table}[!htbp]
     \centering
-    \caption{Qualitative transient behavior comparison among Classical VMC, Single ASHC, and Proposed Dual ASHC.}
-    \label{tab:ch3_qualitative}
+    \caption{Design requirements, constraints and assumptions.}
+    \label{tab:ch3_requirements}
     \small
     \renewcommand{\arraystretch}{1.35}
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.15cm}|>{\raggedright\arraybackslash}p{3.35cm}|>{\raggedright\arraybackslash}p{3.95cm}|}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{2.7cm}|}
         \hline
-        \rowcolor{tblhead} \textbf{Disturbance Event} & \textbf{Classical BBC (Fixed $V_{saw}$)} & \textbf{Single ASHC ($V_{in}$ Only)} & \textbf{Proposed Dual ASHC ($V_{in}$ \& $I_{out}$)} \\
+        \rowcolor{tblhead} \textbf{ID} & \textbf{Item} & \textbf{Value or limit} & \textbf{Checked in} \\
         \hline
-        Line Step-Up ($V_{in}\uparrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; Slow recovery & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; Fast recovery & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; Fast recovery \\
+        \multicolumn{4}{|l|}{\cellcolor{tblsub}\textit{\textbf{Requirements}}} \\
         \hline
-        Line Step-Down ($V_{in}\downarrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; Slow recovery & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; Fast recovery & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; Fast recovery \\
+        R1 & Input voltage range & $10\,\text{V}$--$14\,\text{V}$ (nominal $12\,\text{V}$) & Section~\ref{sec:ch3_simsetup} \\
         \hline
-        Load Step-Up ($I_{out}\uparrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; Slow recovery & $V_{peak}$ unchanged; relies on $E_{sign}$; Slow recovery & $V_{peak}\uparrow$ instantly via $\gamma |I_{out}|$; $D\uparrow$ immediately; Fast recovery \\
+        R2 & Regulated output voltage & $V_{out} = -12\,\text{V}$ & Chapter~IV \\
         \hline
-        Load Step-Down ($I_{out}\downarrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; Slow recovery & $V_{peak}$ unchanged; relies on $E_{sign}$; Slow recovery & $V_{peak}\downarrow$ instantly via $\gamma |I_{out}|$; $D\downarrow$ immediately; Fast recovery \\
+        R3 & Nominal load and load step & $R = 10\,\Omega$ ($1.2\,\text{A}$); step $20\,\Omega \to 10\,\Omega$ & Chapter~IV \\
+        \hline
+        R4 & Phase margin at worst-case boost point, all modes stable & $\text{PM} \ge 45^\circ$ & Table~\ref{tab:ch4_stability_margins} \\
+        \hline
+        R5 & Peak line-step deviation relative to Classical VMC & at least $50\%$ lower & Table~\ref{tab:ch4_direct_comparison} \\
+        \hline
+        R6 & Peak load-step deviation relative to Classical VMC & at least $20\%$ lower & Table~\ref{tab:ch4_direct_comparison} \\
+        \hline
+        R7 & $\pm 2\%$ line-step settling time & shorter than Single ASHC & Table~\ref{tab:ch4_direct_comparison} \\
+        \hline
+        R8 & Load regulation & within $1\%$ & Table~\ref{tab:ch4_direct_comparison} \\
+        \hline
+        \multicolumn{4}{|l|}{\cellcolor{tblsub}\textit{\textbf{Constraints}}} \\
+        \hline
+        C1 & Power stage and switching frequency & one MOSFET, one diode, fixed $f_s = 200\,\text{kHz}$ & Section~\ref{sec:ch3_ashc} \\
+        \hline
+        C2 & Conduction mode & CCM over the whole envelope & Section~\ref{sec:ch3_model} \\
+        \hline
+        C3 & Feedback loop & analog voltage-mode Type-III compensator, crossover $f_c \le 0.3\,f_{z,\text{RHP}}$ & Section~\ref{sec:ch3_comp} \\
+        \hline
+        C4 & Carrier generator headroom & $V_x < V_{DD} = 15\,\text{V}$; $V_{peak(\max)} \le V_{\text{rail},\max}$ & Section~\ref{sec:ch3_comp} \\
+        \hline
+        C5 & Validation method & switching-level simulation only; no hardware & Section~\ref{sec:ch3_simsetup} \\
+        \hline
+        \multicolumn{4}{|l|}{\cellcolor{tblsub}\textit{\textbf{Assumptions}}} \\
+        \hline
+        A1 & CCM holds at the lightest load of the sweep & $L_{\text{crit}} \approx 7.24\,\mu\text{H} \ll L = 150\,\mu\text{H}$ & Section~\ref{sec:ch3_model} \\
+        \hline
+        A2 & Averaged model is valid for loop analysis & frequencies well below $f_s/2$ & Section~\ref{sec:ch3_model} \\
+        \hline
+        A3 & Parasitic resistances and $V_{fd}$ are constant & lumped, independent of temperature and current & Section~\ref{sec:ch3_model} \\
+        \hline
+        A4 & Current sensing is ideal & absolute-value stage $|I_{out}|$, no sensor delay or ripple pick-up & Section~\ref{sec:ch3_risk} \\
+        \hline
+        A5 & Auxiliary rail is stiff & $V_{DD} = 15\,\text{V}$ constant & Section~\ref{sec:ch3_ashc} \\
         \hline
     \end{tabular}
 \end{table}
 
-Before the proposed controller is introduced, this section group develops the small-signal model of the converter it acts on. The model is derived here, in the chapter on design, because every compensator and sawtooth parameter selected later is evaluated against it.
+\section{Design Alternatives And Tool Selection}
+\label{sec:ch3_alt}
+\subsection{Control-Scheme Alternatives}
+\label{sec:ch3_alt_ctrl}
+Six ways of improving the transient response of a CCM inverting buck-boost converter were considered. Classical voltage-mode control (VMC) with a Type-III compensator is the baseline. Current-mode control (CMC), Discontinuous Conduction Mode (DCM) operation and the tri-state topology are the remedies reviewed in Chapter~II~[8], [11], [13], [15], [16]. Single ASHC~[4] and the proposed Dual ASHC complete the list. Each was scored from $1$ (poor) to $5$ (best) against the five criteria of Table~\ref{tab:ch3_alternatives}, which are weighted by their importance for the requirements of Table~\ref{tab:ch3_requirements}:
+\begin{itemize}[leftmargin=0.8cm, itemsep=0.3em]
+    \item \textbf{Line-step suppression ($25\%$)}, from R5 and R7.
+    \item \textbf{Load-step suppression ($25\%$)}, from R6 and R8.
+    \item \textbf{Hardware simplicity ($20\%$)}, from C1: the fewer the added switches, drivers and sensing parts, the higher the score.
+    \item \textbf{Stability robustness ($15\%$)}, from R4: the score falls when the scheme needs extra compensation to stay stable in boost mode.
+    \item \textbf{Efficiency and device stress ($15\%$)}, which rewards low peak and RMS currents and low added loss.
+\end{itemize}
 
-\section{Operating Principle Of Classical Inverting Buck-Boost Converter}
+\begin{table}[!htbp]
+    \centering
+    \caption{Weighted scoring of the control-scheme alternatives (scale $1$--$5$, $5$ is best).}
+    \label{tab:ch3_alternatives}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.55cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{0.95cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Alternative} & \textbf{Line step ($25\%$)} & \textbf{Load step ($25\%$)} & \textbf{Simplicity ($20\%$)} & \textbf{Stability ($15\%$)} & \textbf{Efficiency ($15\%$)} & \textbf{Weighted score} & \textbf{Rank} \\
+        \hline
+        Classical VMC & 1 & 2 & 5 & 3 & 4 & 2.80 & 6 \\
+        \hline
+        Current-mode control & 3 & 3 & 4 & 2 & 4 & 3.20 & 4 \\
+        \hline
+        DCM operation & 3 & 3 & 3 & 5 & 2 & 3.15 & 5 \\
+        \hline
+        Tri-state topology & 4 & 4 & 2 & 4 & 3 & 3.45 & 2 \\
+        \hline
+        Single ASHC & 4 & 2 & 4 & 3 & 4 & 3.35 & 3 \\
+        \hline
+        \textbf{Dual ASHC (proposed)} & \textbf{5} & \textbf{4} & \textbf{4} & \textbf{3} & \textbf{4} & \textbf{4.10} & \textbf{1} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The scores for the three simulated schemes rest on the results of Chapter~IV. Classical VMC deviates by $6.66\,\text{V}$ under the line step and $0.68\,\text{V}$ under the load step, Single ASHC by $0.99\,\text{V}$ and $0.75\,\text{V}$, and Dual ASHC by $0.24\,\text{V}$ and $0.51\,\text{V}$ (Table~\ref{tab:ch4_direct_comparison}). Single ASHC therefore earns a high line score but a load score no better than the baseline, which is the gap stated in Chapter~I. The scores for current-mode control, DCM and the tri-state topology come from the literature of Chapter~II and are qualitative. Current-mode control needs a stabilising ramp above $D = 0.5$~[13], [16]. DCM removes the RHPZ at the price of higher peak and RMS currents~[2], [14]. The tri-state topology removes it with an auxiliary freewheeling switch and its gate driver~[8], [11]. Dual ASHC scores $3$ for stability because its worst-case boost-mode phase margin of $43.94^\circ$ is about $1^\circ$ below the $45^\circ$ target (Table~\ref{tab:ch4_stability_margins}).
+
+The weights and scores are the author's engineering judgement, so the ranking was tested against two other weightings. With equal weights of $20\%$, Dual ASHC scores $4.00$ and the next best schemes, the tri-state topology and Single ASHC, score $3.40$. With the hardware-related criteria raised to $30\%$ (simplicity), $20\%$ (stability) and $20\%$ (efficiency) and the two transient criteria lowered to $15\%$ each, Dual ASHC scores $3.95$ against $3.50$ for Single ASHC. Dual ASHC ranks first in all three cases, whereas the order of the other schemes changes. Dual ASHC is therefore selected.
+
+\subsection{Software Tools And Their Limitations}
+\label{sec:ch3_tools}
+The tools used in the study are listed in Table~\ref{tab:ch3_tools} together with the limit that each places on the conclusions that can be drawn.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Software tools, their use in the thesis and their limitations.}
+    \label{tab:ch3_tools}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{5.5cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Tool} & \textbf{Use in this thesis} & \textbf{Limitation} \\
+        \hline
+        MATLAB/Simulink with Simscape Electrical & Switching-level, closed-loop simulation of the Classical, Single ASHC and Dual ASHC converters (Chapter~IV) & Switch and diode are parasitic-resistance models; no thermal behaviour, inductor saturation, PCB parasitics or EMI; the Type-III compensator is continuous-time, so op-amp bandwidth limits are not seen \\
+        \hline
+        MATLAB scripts & Transfer functions, K-factor compensator design, Bode plots, crossover frequency and phase margin & Linear small-signal models; valid well below $f_s/2$ and blind to intra-cycle ripple and large-signal non-linearity~[1] \\
+        \hline
+        \LaTeX{} with TikZ, circuitikz and pgfplots & Typesetting, schematics, timing diagrams and plots of analytical curves & Schematics and analytical curves are drawn from the model equations and design values, so they are not measurements \\
+        \hline
+    \end{tabular}
+\end{table}
+
+No laboratory instrument was used, which is consistent with constraint C5 of Table~\ref{tab:ch3_requirements}. The limits in Table~\ref{tab:ch3_tools} are carried into the uncertainty and limitation discussion of Chapter~IV.
+
+\section{Mathematical Modelling}
+\label{sec:ch3_model}
+This section derives the model on which the compensator and the sawtooth parameters of the later sections are designed. It covers the operating principle of the classical converter, the non-ideal conversion ratio and efficiency, the parasitic-inclusive State-Space Averaging (SSA) model, the small-signal transfer functions and the multi-mode RHPZ dynamics. Assumptions A1 to A3 of Table~\ref{tab:ch3_requirements} apply throughout.
+\subsection{Operating Principle Of Classical Inverting Buck-Boost Converter}
 \label{sec:ch3_op_principle}
 Figure~\ref{fig:ch2_bbc_schematic} shows the complete circuit schematic of a classical fixed-frequency PWM inverting buck-boost converter operating in CCM with voltage-mode Type-III compensation. The power stage consists of an input DC supply $V_{in}$ with internal source resistance $r_{in}$, an active N-channel MOSFET switch $S_m$ with ON-state resistance $r_m$, an energy-storage inductor $L$ with equivalent series resistance (ESR) $r_L$, a freewheeling Schottky diode $D_{sw}$ characterized by forward voltage drop $V_{fd}$ and dynamic resistance $r_D$, an output filter capacitor $C$ with ESR $r_C$, and a resistive load $R$. Because the diode cathode connects to the switching node while its anode connects to the output terminal, the regulated output voltage $V_{out}$ is negative ($V_{out} < 0$) with respect to the common ground reference.
 
@@ -50,7 +160,7 @@ Figure~\ref{fig:ch2_bbc_schematic} shows the complete circuit schematic of a cla
 
 In steady-state CCM operation over one switching period $T_s = 1/f_s$, the inductor current remains strictly positive ($i_L(t) > 0$) and the converter alternates between two linear topological subintervals. To keep the algebra clear in the state-space equations that follow, let $v_C(t) > 0$ and $v_o(t) = |v_{out}(t)| > 0$ denote the positive voltage magnitudes across capacitor $C$ and load $R$ (measured from ground to the inverting output node, so that $v_{out}(t) = -v_o(t)$).
 
-\subsection{Subinterval 1: Switch-ON State (\texorpdfstring{$0 < t \le DT_s$}{0 < t ≤ DTs})}
+\subsubsection{Subinterval 1: Switch-ON State (\texorpdfstring{$0 < t \le DT_s$}{0 < t ≤ DTs})}
 During the active ON interval of duration $DT_s$, MOSFET $S_m$ is turned ON while Schottky diode $D_{sw}$ is reverse-biased by the sum of the input and output voltage magnitudes ($V_{in} + |V_{out}|$). As illustrated in Figure~\ref{fig:ch2_sub_on}, the input source energizes inductor $L$ directly, so $i_L(t)$ ramps upward linearly, while output capacitor $C$ discharges solely into load resistance $R$ to sustain $v_o(t)$. Applying Kirchhoff's voltage and current laws to the ON-state equivalent circuit yields:
 \begin{align}
     L \frac{di_L(t)}{dt} &= V_{in} - i_L(t)\left(r_{in} + r_m + r_L\right) \label{eq:ch2_on_iL} \\
@@ -60,7 +170,7 @@ where the instantaneous output voltage magnitude across the load is $v_o(t) = \f
 
 \input{figures/ch2/fig_2_3}
 
-\subsection{Subinterval 2: Switch-OFF State (\texorpdfstring{$DT_s < t \le T_s$}{DTs < t ≤ Ts})}
+\subsubsection{Subinterval 2: Switch-OFF State (\texorpdfstring{$DT_s < t \le T_s$}{DTs < t ≤ Ts})}
 During the OFF interval of duration $(1-D)T_s$, MOSFET $S_m$ is turned OFF and the inductive kickback forward-biases diode $D_{sw}$, creating a closed energy-transfer path from inductor $L$ through ground to output capacitor $C$ and load $R$ (Figure~\ref{fig:ch2_sub_off}). The inductor current ramps downward linearly as stored magnetic energy is delivered to the output stage. Applying Kirchhoff's laws yields:
 \begin{align}
     L \frac{di_L(t)}{dt} &= -v_C(t)\left(\frac{R}{R + r_C}\right) - i_L(t)\left(r_L + r_D + \frac{R r_C}{R + r_C}\right) - V_{fd} \label{eq:ch2_off_iL} \\
@@ -69,7 +179,7 @@ During the OFF interval of duration $(1-D)T_s$, MOSFET $S_m$ is turned OFF and t
 
 \input{figures/ch2/fig_2_4}
 
-\subsection{Ideal Conversion Ratio, Ripple Equations, And CCM Boundary}
+\subsubsection{Ideal Conversion Ratio, Ripple Equations, And CCM Boundary}
 Under ideal lossless conditions ($r_{in} = r_m = r_L = r_D = r_C = 0$ and $V_{fd} = 0$), applying inductor volt-second balance over one complete switching period ($V_{in} D T_s + V_{out}(1-D)T_s = 0$) yields the ideal static voltage conversion ratio:
 \begin{equation}
     M_{\text{ideal}}(D) = \frac{V_{out}}{V_{in}} = -\frac{D}{1-D}
@@ -95,7 +205,7 @@ For the design specifications of this thesis ($R = 10\,\Omega$, $f_s = 200\,\tex
 
 
 
-\section{Non-Ideal Conversion Ratio And Efficiency Analysis}
+\subsection{Non-Ideal Conversion Ratio And Efficiency Analysis}
 While the ideal static conversion ratio $M_{\text{ideal}}(D) = -D/(1-D)$ derived in Section~\ref{sec:ch3_op_principle} predicts an unbounded output voltage magnitude as $D \to 1$, practical buck-boost converters suffer significant conduction drops due to parasitic resistances ($r_{in}, r_m, r_L, r_D, r_C$) and the diode forward voltage drop ($V_{fd}$). Ignoring these non-idealities leads to inaccurate damping predictions and overly optimistic phase margin estimates during compensator synthesis.
 
 Applying inductor volt-second balance over one switching period $T_s$ to the non-ideal ON-state and OFF-state inductor equations (under the standard low-ESR condition $r_C \ll R$) yields:
@@ -118,7 +228,7 @@ Equations~\eqref{eq:ch2_m_nonideal} and~\eqref{eq:ch2_efficiency} reveal that as
 
 \input{figures/ch2/fig_2_7}
 
-\section{Parasitic-Inclusive State-Space Averaging (SSA) Model}
+\subsection{Parasitic-Inclusive State-Space Averaging (SSA) Model}
 To derive the small-signal transfer functions for controller synthesis, the State-Space Averaging (SSA) methodology~[1], [19] is applied to the non-ideal inverting buck-boost converter. Adopting the positive output-magnitude convention $y(t) = v_o(t) = |v_{out}(t)|$, the state vector $\mathbf{x}(t)$, input vector $\mathbf{u}(t)$, and scalar output $y(t)$ are defined as:
 \begin{equation}
     \mathbf{x}(t) = \begin{bmatrix} i_L(t) \\ v_C(t) \end{bmatrix}, \qquad
@@ -134,7 +244,7 @@ To keep the matrix notation compact, three equivalent parasitic resistance facto
     \label{eq:ch2_r_defs}
 \end{equation}
 
-\subsection{Subinterval State-Space Equations}
+\subsubsection{Subinterval State-Space Equations}
 During the Switch-ON subinterval ($0 < t \le DT_s$), the linear state equations take the form $\dot{\mathbf{x}}(t) = \mathbf{A}_1 \mathbf{x}(t) + \mathbf{B}_1 \mathbf{u}(t)$ and $y(t) = \mathbf{C}_1 \mathbf{x}(t)$, where:
 \begin{equation}
     \mathbf{A}_1 = \begin{bmatrix} -\dfrac{r_1}{L} & 0 \\[8pt] 0 & -\dfrac{1}{(R + r_C)C} \end{bmatrix}, \qquad
@@ -150,7 +260,7 @@ During the Switch-OFF subinterval ($DT_s < t \le T_s$), the linear state equatio
     \label{eq:ch2_mat_off}
 \end{equation}
 
-\subsection{Averaging, Perturbation, And Linearization}
+\subsubsection{Averaging, Perturbation, And Linearization}
 Weighting the ON-state and OFF-state matrices by duty ratio $d(t)$ and $d'(t) = 1 - d(t)$ over one switching period yields the continuous-time averaged state-space model:
 \begin{align}
     \dot{\mathbf{x}}(t) &= \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t) \label{eq:ch2_avg_state} \\
@@ -174,7 +284,7 @@ Figure~\ref{fig:ch2_avg_switch} depicts the equivalent linearized averaged small
 
 \input{figures/ch2/fig_2_8}
 
-\section{Small-Signal Transfer Functions (\texorpdfstring{$G_{vd}(s), G_{vg}(s), Z_{out}(s)$}{Gvd(s), Gvg(s), Zout(s)})}
+\subsection{Small-Signal Transfer Functions (\texorpdfstring{$G_{vd}(s), G_{vg}(s), Z_{out}(s)$}{Gvd(s), Gvg(s), Zout(s)})}
 Taking the Laplace transform of~\eqref{eq:ch2_ss_state}--\eqref{eq:ch2_ss_out} with zero initial conditions and incorporating an explicit small-signal load current perturbation $\tilde{i}_{out}(s)$ yields the complete open-loop small-signal output equation:
 \begin{equation}
     \tilde{v}_{out}(s) = G_{vd}(s)\tilde{d}(s) + G_{vg}(s)\tilde{v}_{in}(s) - Z_{out}(s)\tilde{i}_{out}(s)
@@ -186,7 +296,7 @@ where all three transfer functions share a common second-order characteristic de
     Q &= \frac{\omega_0 L C \,(R + r_C)}{L + C r_{\text{eq}}(R + r_C)} \label{eq:ch2_Q}
 \end{align}
 
-\subsection{Control-to-Output Transfer Function \texorpdfstring{$G_{vd}(s)$}{Gvd(s)}}
+\subsubsection{Control-to-Output Transfer Function \texorpdfstring{$G_{vd}(s)$}{Gvd(s)}}
 Setting $\tilde{v}_{in}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ in~\eqref{eq:ch2_open_loop_eq} gives the control-to-output transfer function:
 \begin{equation}
     G_{vd}(s) = \left.\frac{\tilde{v}_{out}(s)}{\tilde{d}(s)}\right|_{\tilde{v}_{in}=0,\,\tilde{i}_{out}=0} = G_{vd0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 - \dfrac{s}{\omega_{z,\text{RHP}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}
@@ -200,7 +310,7 @@ where the DC control-to-output gain $G_{vd0}$, the Left-Half-Plane (LHP) capacit
 \end{align}
 The minus sign in $(1 - s/\omega_{z,\text{RHP}})$ confirms that the zero lies in the right half of the complex $s$-plane, imparting $+20\,\text{dB/decade}$ magnitude boost alongside $-90^\circ$ phase lag.
 
-\subsection{Line-to-Output Transfer Function (Audio Susceptibility) \texorpdfstring{$G_{vg}(s)$}{Gvg(s)}}
+\subsubsection{Line-to-Output Transfer Function (Audio Susceptibility) \texorpdfstring{$G_{vg}(s)$}{Gvg(s)}}
 Setting $\tilde{d}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ yields the open-loop audio susceptibility transfer function:
 \begin{equation}
     G_{vg}(s) = \left.\frac{\tilde{v}_{out}(s)}{\tilde{v}_{in}(s)}\right|_{\tilde{d}=0,\,\tilde{i}_{out}=0} = G_{vg0} \frac{1 + \dfrac{s}{\omega_{z,\text{ESR}}}}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad G_{vg0} \approx \frac{D}{1-D}
@@ -208,7 +318,7 @@ Setting $\tilde{d}(s) = 0$ and $\tilde{i}_{out}(s) = 0$ yields the open-loop aud
 \end{equation}
 Equation~\eqref{eq:ch2_Gvg} indicates that any input voltage disturbance $\tilde{v}_{in}$ propagates directly to the output through the underdamped LC filter with a resonant peak near $\omega_0$.
 
-\subsection{Open-Loop Output Impedance \texorpdfstring{$Z_{out}(s)$}{Zout(s)}}
+\subsubsection{Open-Loop Output Impedance \texorpdfstring{$Z_{out}(s)$}{Zout(s)}}
 Setting $\tilde{d}(s) = 0$ and $\tilde{v}_{in}(s) = 0$ yields the open-loop output impedance transfer function:
 \begin{equation}
     Z_{out}(s) = -\left.\frac{\tilde{v}_{out}(s)}{\tilde{i}_{out}(s)}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0} = Z_{out0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 + \dfrac{s L}{r_{\text{eq}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad Z_{out0} \approx \frac{r_{\text{eq}}}{(1-D)^2}
@@ -220,7 +330,7 @@ Equation~\eqref{eq:ch2_Zout} shows why load transients are severe in CCM buck-bo
 
 \input{figures/ch2/fig_2_10}
 
-\section{Multi-Mode RHPZ Dynamics And Bandwidth Constraints}
+\subsection{Multi-Mode RHPZ Dynamics And Bandwidth Constraints}
 Because the converter must regulate $V_{out} = -12\,\text{V}$ across $V_{in} \in [10\,\text{V}, 14\,\text{V}]$, the operating duty cycle shifts continuously across Buck ($D < 0.5$), Nominal ($D = 0.5$), and Boost ($D > 0.5$) regimes. Differentiating~\eqref{eq:ch2_wzrhp} with respect to $D$ shows that $\omega_{z,\text{RHP}}$ decreases monotonically as $D$ increases:
 \begin{equation}
     \frac{d\omega_{z,\text{RHP}}}{dD} = -\frac{R(1-D^2)}{D^2 L} < 0
@@ -255,7 +365,33 @@ Table~\ref{tab:ch2_freq_summary} summarizes the calculated characteristic freque
 
 As verified in Table~\ref{tab:ch2_freq_summary}, a design guideline for worst-case boost stability is to keep the linear Type-III crossover frequency below about $30\%$ of the worst-case RHPZ frequency ($f_{z,\text{RHP}} = 4.24\,\text{kHz}$ in the hardware design of~[4] and $2.83\,\text{kHz}$ in the simulation model, both from the worst-case boost row), which caps the closed-loop bandwidth near $1\text{--}2\,\text{kHz}$. This limit motivates the Dual Adaptive Sawtooth Height Control (Dual ASHC) architecture developed in the remaining sections of this chapter, which works around the RHPZ bandwidth bottleneck by injecting simultaneous line ($V_{in}$) and load ($I_{out}$) feedforward directly into the PWM carrier ramp.
 
-\section{Dual-Channel Analog Signal Conditioning Stage}
+
+\section{Dual ASHC Circuit And Modulation Design}
+\label{sec:ch3_ashc}
+The RHPZ limit derived in Section~\ref{sec:ch3_model} motivates the circuits of this section. Table~\ref{tab:ch3_qualitative} compares how Classical VMC, Single ASHC and the proposed Dual ASHC scheme respond to each of the four disturbance events of Figure~\ref{fig:ch3_timing}.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Qualitative transient behavior comparison among Classical VMC, Single ASHC, and Proposed Dual ASHC.}
+    \label{tab:ch3_qualitative}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.15cm}|>{\raggedright\arraybackslash}p{3.35cm}|>{\raggedright\arraybackslash}p{3.95cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Disturbance Event} & \textbf{Classical BBC (Fixed $V_{saw}$)} & \textbf{Single ASHC ($V_{in}$ Only)} & \textbf{Proposed Dual ASHC ($V_{in}$ \& $I_{out}$)} \\
+        \hline
+        Line Step-Up ($V_{in}\uparrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; Slow recovery & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; Fast recovery & $V_{peak}\downarrow$ instantly; $D\downarrow$ immediately; Fast recovery \\
+        \hline
+        Line Step-Down ($V_{in}\downarrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; Slow recovery & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; Fast recovery & $V_{peak}\uparrow$ instantly; $D\uparrow$ immediately; Fast recovery \\
+        \hline
+        Load Step-Up ($I_{out}\uparrow$) & $E_{sign}\uparrow$ slowly; $D\uparrow$ slowly; Slow recovery & $V_{peak}$ unchanged; relies on $E_{sign}$; Slow recovery & $V_{peak}\uparrow$ instantly via $\gamma |I_{out}|$; $D\uparrow$ immediately; Fast recovery \\
+        \hline
+        Load Step-Down ($I_{out}\downarrow$) & $E_{sign}\downarrow$ slowly; $D\downarrow$ slowly; Slow recovery & $V_{peak}$ unchanged; relies on $E_{sign}$; Slow recovery & $V_{peak}\downarrow$ instantly via $\gamma |I_{out}|$; $D\downarrow$ immediately; Fast recovery \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Dual-Channel Analog Signal Conditioning Stage}
 The first stage of the proposed Dual ASHC subsystem is a precision dual-channel analog conditioning circuit that forms the composite control potential $V_x$ from both input voltage and output load current. As shown in Figure~\ref{fig:ch3_conditioning}, the input supply voltage $V_{in}$ is scaled by a resistive divider factor $\alpha = R_{b1}/(R_{a1}+R_{b1})$ to maintain $V_x$ strictly below the auxiliary supply rail $V_{DD}$ for linear current-source operation.
 
 Because the classical inverting buck-boost converter produces a negative output voltage ($V_{out} = -12\,\text{V}$), the load current flows from ground through the load resistance toward the negative output bus. The output load current is therefore sensed across a low-value shunt resistor $R_{sh}$ (or current sensor) and conditioned through a polarity-rectifying differential sense amplifier of gain $A_{cs}$ (represented by an absolute-value magnitude stage $|I_{out}|$ in simulation), ensuring a strictly positive unipolar voltage $\gamma |I_{out}|$, where $\gamma = R_{sh} A_{cs}$.
@@ -269,12 +405,12 @@ Using matched unity-ratio resistors ($R_f = R_s$) around difference amplifier $U
 \end{equation}
 In the MATLAB/Simulink implementation, $\alpha = 1.0$ (\texttt{Gain3}, i.e., direct unity-gain line sensing, so that $V_x \le V_{in,\max} = 14\,\text{V} < V_{DD}$) is used for line sensing across the $10\,\text{V}\text{--}14\,\text{V}$ input range, while $\gamma$ corresponds directly to the tunable load-channel gain block (\texttt{Gain4}).
 
-\section{Variable Sawtooth Height Generator And NPG Design}
+\subsection{Variable Sawtooth Height Generator And NPG Design}
 The core variable-amplitude sawtooth generator, shown in Figure~\ref{fig:ch3_ashc_circuit}, employs a high-speed operational amplifier $U_1$ (LT1213) and a PNP transistor $Q_1$ (2N2907) to form a precision voltage-controlled current source, while an NPN transistor $Q_2$ (2N2222) operates as a synchronous reset switch driven by a Narrow Pulse Generator (NPG).
 
 \input{figures/ch3/fig_3_3}
 
-\subsection{Charging Dynamics And Component Sizing}
+\subsubsection{Charging Dynamics And Component Sizing}
 Negative feedback through resistor $R_1$ forces the inverting terminal of $U_1$ (and hence the emitter potential of $Q_1$) to track $V_x$. Assuming high open-loop op-amp gain and negligible base current, the collector charging current $I_{charge}$ delivered to timing capacitor $C_{11}$ is governed by emitter resistor $R_2$:
 \begin{equation}
     I_{charge} = I_C \approx I_E = \frac{V_{DD} - V_x}{R_2} = \frac{V_{DD} - \alpha V_{in} + \gamma |I_{out}|}{R_2}
@@ -294,7 +430,7 @@ Each $5\,\mu\text{s}$ switching cycle comprises two distinct intervals controlle
 
 The output buffer RC network ($\tau_{buf} = R_4 C_{11}$) establishes the effective charging horizon $t_{charge} \approx 5 R_4 C_{11}$. Selecting $R_4 = 1\,\text{k}\Omega$ and $C_{11} = 1\,\text{nF}$ ($1000\,\text{pF}$) yields $t_{charge} = 5\,\mu\text{s}$, matching the converter switching frequency $f_s = 1/t_{charge} = 200\,\text{kHz}$.
 
-\subsection{Narrow Pulse Generator (NPG) And Op-Amp Slew Rate}
+\subsubsection{Narrow Pulse Generator (NPG) And Op-Amp Slew Rate}
 To trigger the reset switch $Q_2$ synchronously at $200\,\text{kHz}$, a TL494 PWM controller IC is configured as a fixed-frequency Narrow Pulse Generator (Figure~\ref{fig:ch3_npg}). Applying a $0.2\,\text{V}$ bias to Pin~4 (Dead-Time Control, DTC) produces periodic narrow reset pulses of duration $\approx 0.6\,\mu\text{s}$ at a frequency set by external timing elements $R_T$ and $C_T$:
 \begin{equation}
     f_{NPG} = \frac{1.1}{R_T C_T}
@@ -313,7 +449,7 @@ Figure~\ref{fig:ch3_transfer_char} plots the resulting analytical transfer chara
 
 \input{figures/ch3/fig_3_5}
 
-\section{Dual-Channel Modulation Law And Small-Signal Model}
+\subsection{Dual-Channel Modulation Law And Small-Signal Model}
 Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling factor $\beta$ (neglecting the small constant $v_{CE(\text{sat})}$ pedestal for AC perturbation analysis) yields the closed-form dual-variable sawtooth peak amplitude function:
 \begin{equation}
     V_{peak}(V_{in}, I_{out}) = \frac{\beta\, t_{charge}}{R_2 C_{11}} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right) = K_{saw} \left( V_{DD} - \alpha V_{in} + \gamma |I_{out}| \right)
@@ -321,7 +457,7 @@ Combining~\eqref{eq:ch3_icharge}, \eqref{eq:ch3_vpeak_c11}, and the scaling fact
 \end{equation}
 where $K_{saw} = \frac{\beta\, t_{charge}}{R_2 C_{11}}$ is the constant ramp sensitivity coefficient. For $R_2 = 3\,\text{k}\Omega$, $C_{11} = 1\,\text{nF}$, and $\beta = 1.83$, using the nominal full-period approximation $t_{charge} \approx T_s = 5\,\mu\text{s}$ ($5 R_4 C_{11}$) yields $K_{saw} = 3.05\,\text{V/V}$ (whereas accounting explicitly for the $0.6\,\mu\text{s}$ reset pulse gives $t_{charge} = 4.4\,\mu\text{s}$ and $K_{saw} = 2.68\,\text{V/V}$).
 
-\subsection{Small-Signal Linearization And Disturbance Cancellation}
+\subsubsection{Small-Signal Linearization And Disturbance Cancellation}
 In the PWM comparator stage, the active MOSFET gate pulse is asserted whenever the sawtooth carrier $v_{saw1}(t)$ exceeds the error amplifier output $E_{sign}$ ($E_{sign} \le v_{saw1}(t)$). For a linear ramp rising from zero to $V_{peak}(V_{in}, I_{out})$ over period $T_s$, the steady-state duty cycle $D$ is governed by:
 \begin{equation}
     D = 1 - \frac{E_{sign}}{V_{peak}(V_{in}, I_{out})}
@@ -357,7 +493,12 @@ where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Eq
     \item \textbf{Load Disturbance Cancellation ($Z_{out,\text{cl}}(0) \to 0$):} In Single ASHC ($\gamma = 0$), $K_{ff,i} = 0$, leaving the closed-loop output impedance purely equal to $Z_{out}(s)/(1+T_1(s))$. By introducing $\gamma > 0$, selecting $K_{ff,i} \approx Z_{out}(0)/G_{vd}(0)$ cancels the DC and low-frequency output impedance drop caused by parasitic resistances ($r_L, r_m, r_D$), accelerating load step recovery without increasing Type-III integrator gain.
 \end{itemize}
 
-\section{Type-III Compensator Synthesis Via K-Factor Method}
+
+\section{Compensator Design And Stability Bounds}
+\label{sec:ch3_comp}
+The Type-III compensator is designed on the model of Section~\ref{sec:ch3_model}, and the load-channel gain $\gamma$ of Section~\ref{sec:ch3_ashc} is then bounded so that the phase-margin and rail-headroom limits (R4 and C4 of Table~\ref{tab:ch3_requirements}) hold in all three operating modes.
+
+\subsection{Type-III Compensator Synthesis Via K-Factor Method}
 To ensure zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[7] (Figure~\ref{fig:ch3_type3}).
 
 \input{figures/ch3/fig_3_7}
@@ -393,7 +534,7 @@ Figure~\ref{fig:ch3_arch} shows the complete closed-loop architecture that integ
 
 \input{figures/ch3/fig_3_8}
 
-\section{Multi-Mode Stability Bounds On Load Gain (\texorpdfstring{$\gamma$}{γ}) And Design Workflow}
+\subsection{Multi-Mode Stability Bounds On Load Gain (\texorpdfstring{$\gamma$}{γ}) And Design Workflow}
 Across the $10\,\text{V}\text{--}14\,\text{V}$ input range, the buck-boost converter transitions through buck ($D < 0.5$), unity ($D = 0.5$), and boost ($D > 0.5$) modes. Increasing $\gamma$ strengthens load disturbance cancellation via $K_{ff,i}$, but an excessively large $\gamma$ amplifies current-sense switching ripple and can erode phase margin in boost mode.
 
 Across the operating envelope ($V_{in} \in [10\,\text{V}, 14\,\text{V}]$, $I_{out} \in [0.72\,\text{A}, 1.68\,\text{A}]$), the minimum sawtooth peak height $V_{peak(\min)}$ occurs at maximum input voltage and minimum load current:
@@ -470,7 +611,110 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
     \end{tabular}
 \end{table}
 
+
+\section{Simulation Setup And Performance Evaluation Criteria}
+\label{sec:ch3_simsetup}
+To validate the theoretical design and dynamic performance of the proposed Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme, switching-level simulations are carried out in MATLAB/Simulink using Simscape Electrical physical modelling blocks. All converter configurations are evaluated under identical power-stage operating conditions at a constant switching frequency of $f_s = 200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$). Each time-domain simulation runs over a total duration of $40\,\text{ms}$, allowing the converter to reach steady-state regulation at $V_{out} = -12\,\text{V}$ before controlled line or load step perturbations are injected at $t_{\text{step}} = 20\,\text{ms}$.
+
+For a fair comparison, three closed-loop control strategies are implemented and tested under identical disturbance profiles:
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
+    \item \textbf{Classical Buck-Boost Converter (VMC + Type-III):} Conventional voltage-mode control employing a fixed-amplitude sawtooth carrier and a linear Type-III error amplifier compensator.
+    \item \textbf{Single ASHC Buck-Boost Converter:} The existing single-channel adaptive ramp scheme where the sawtooth peak height is modulated exclusively by the input voltage ($V_{in}$), corresponding to $\gamma = 0$.
+    \item \textbf{Proposed Dual ASHC Buck-Boost Converter:} The complete dual-channel adaptive ramp scheme where the sawtooth peak amplitude responds simultaneously to input voltage variations ($\alpha V_{in}$) and output load current disturbances ($\gamma |I_{out}|$).
+\end{enumerate}
+
+The dynamic and steady-state performance of each controller is measured in five categories, covering six standard power-electronic metrics:
+\begin{itemize}[leftmargin=0.8cm, itemsep=0.4em]
+    \item \textbf{Peak Voltage Deviation ($\Delta V_{\text{peak}}$) and Percentage Excursion:} The maximum instantaneous deviation of the output voltage from its pre-step value ($V_{out,\text{pre}}$, measured immediately before $t_{\text{step}}$) following the disturbance, with the percentage expressed relative to the nominal regulated value ($V_{out(\text{nom})} = -12\,\text{V}$):
+    \begin{equation}
+        \Delta V_{\text{peak}} = \max_{t \ge t_{\text{step}}} \left| V_{out}(t) - V_{out,\text{pre}} \right|, \qquad \%\text{Deviation} = \frac{\Delta V_{\text{peak}}}{\left|V_{out(\text{nom})}\right|} \times 100\%
+        \label{eq:ch4_peak_dev}
+    \end{equation}
+
+    \item \textbf{Transient Settling Time ($t_s$):} The elapsed time after $t_{\text{step}}$ required for the output voltage to enter and remain within a $\pm 2\%$ tolerance band ($\pm 0.24\,\text{V}$, i.e., $-11.76\,\text{V}$ to $-12.24\,\text{V}$):
+    \begin{equation}
+        t_s = t_{\text{settle}} - t_{\text{step}}, \quad \text{such that } \left|V_{out}(t) - V_{out(\text{nom})}\right| \le 0.02\left|V_{out(\text{nom})}\right| \;\;\forall\, t \ge t_{\text{settle}}
+        \label{eq:ch4_settling_time}
+    \end{equation}
+
+    \item \textbf{Steady-State Line Regulation:} The output voltage sensitivity across the full input voltage envelope ($V_{in} \in [10\,\text{V}, 14\,\text{V}]$) at fixed nominal load ($R = 10\,\Omega$, $I_{out} = 1.2\,\text{A}$):
+    \begin{equation}
+        \text{Line Regulation (mV/V)} = \frac{\left|V_{out}(V_{in,\max}) - V_{out}(V_{in,\min})\right|}{V_{in,\max} - V_{in,\min}} \times 1000
+        \label{eq:ch4_line_reg}
+    \end{equation}
+
+    \item \textbf{Steady-State Load Regulation:} The output voltage variation across the load current sweep ($I_{out} \in [0.6\,\text{A}, 1.2\,\text{A}]$, i.e., $R: 20\,\Omega \to 10\,\Omega$) at nominal input voltage ($V_{in} = 12\,\text{V}$):
+    \begin{align}
+        \text{Load Regulation (\%)} &= \frac{\left|V_{out,\text{light}} - V_{out,\text{heavy}}\right|}{\left|V_{out(\text{nom})}\right|} \times 100\% \label{eq:ch4_load_reg_pct} \\
+        \text{Load Regulation (mV/A)} &= \frac{\left|V_{out,\text{light}} - V_{out,\text{heavy}}\right|}{\left|I_{\text{heavy}} - I_{\text{light}}\right|} \times 1000 \label{eq:ch4_load_reg}
+    \end{align}
+
+    \item \textbf{Frequency-Domain Stability Margins ($f_c$ and $\text{PM}$):} The gain crossover frequency $f_c$ (where $|T_1(j2\pi f_c)| = 1$) and phase margin $\text{PM} = 180^\circ + \angle T_1(j2\pi f_c)$ evaluated across buck, nominal, and boost duty-cycle regimes.
+\end{itemize}
+
+Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and disturbance scenarios used in Chapter~IV.
+
+\begin{table}[htbp]
+    \centering
+    \caption{MATLAB/Simulink testbed parameters and disturbance test scenarios.}
+    \label{tab:ch4_sim_setup}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}p{7.5cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Simulation Parameter / Test Case} & \textbf{Configured Value / Profile} \\
+        \hline
+        Nominal Input / Output Voltage & $V_{in} = 12\,\text{V}$ ($10\,\text{V}\text{--}14\,\text{V}$ range), $V_{out} = -12\,\text{V}$ \\
+        \hline
+        Switching Frequency ($f_s$) & $200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$) \\
+        \hline
+        Power Stage Passive Elements & $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$ \\
+        \hline
+        Nominal Load Resistance ($R$) & $10\,\Omega$ ($I_{out} = 1.2\,\text{A}$, $P_{out} = 14.4\,\text{W}$) \\
+        \hline
+        ASHC Timing Capacitor ($C_{11}$) & $1\,\text{nF}$, Auxiliary Supply $V_{DD} = 15\,\text{V}$, Scaling $\beta = 1.83$ \\
+        \hline
+        Line Step-Up Test & $10\,\text{V} \to 14\,\text{V}$ ($+40\%$) at $t = 20\,\text{ms}$, $R = 10\,\Omega$ \\
+        \hline
+        Load Step-Up Test & $+100\%$ load step ($R: 20\,\Omega \to 10\,\Omega$, $0.6\,\text{A} \to 1.2\,\text{A}$) at $t = 20\,\text{ms}$, $V_{in} = 12\,\text{V}$ \\
+        \hline
+        Total Simulation Horizon & $40\,\text{ms}$ (Variable-step stiff solver) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Verification Plan}
+\label{sec:ch3_verif}
+Each requirement of Table~\ref{tab:ch3_requirements} is tested by a named measurement on the simulation set-up of Section~\ref{sec:ch3_simsetup}. The tests are run on the Classical, Single ASHC and Dual ASHC models under identical power-stage conditions, so that any difference in a result comes from the controller alone:
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
+    \item \textbf{Model check (Objective~1):} the characteristic frequencies $f_0$ and $f_{z,\text{RHP}}$ of Table~\ref{tab:ch2_freq_summary} are compared with the frequency response read from the simulation, and the difference is reported as a percentage error.
+    \item \textbf{Stability (R4):} the loop gain $T_1(s)$ is plotted for the buck ($V_{in} = 14\,\text{V}$), nominal ($12\,\text{V}$) and boost ($10\,\text{V}$) points, and the crossover frequency and phase margin are read from each plot.
+    \item \textbf{Line and load steps (R5 to R7):} the $10\,\text{V} \to 14\,\text{V}$ and $20\,\Omega \to 10\,\Omega$ steps are applied at $t_{\text{step}} = 20\,\text{ms}$, and the peak deviation and the $\pm 2\%$ settling time are measured with Equations~\eqref{eq:ch4_peak_dev} and~\eqref{eq:ch4_settling_time}.
+    \item \textbf{Regulation (R8):} line and load regulation are computed from the sweeps with Equations~\eqref{eq:ch4_line_reg} to~\eqref{eq:ch4_load_reg}.
+    \item \textbf{Constraint check (C4):} the simulated carrier peak $V_p$ is compared with the rail limit of Equation~\eqref{eq:ch3_gamma_bound}.
+\end{enumerate}
+A requirement that is not met is reported as such in Chapter~IV, with the margin by which it is missed.
+
+\section{Quality, Safety And Risk}
+\label{sec:ch3_risk}
+\subsection{Quality Measures}
+Four measures keep the results of this thesis consistent. First, all three controllers share one power stage, one disturbance profile and one set of evaluation formulas (Section~\ref{sec:ch3_simsetup}). Second, every design value is listed once, in Table~\ref{tab:ch3_params}. Third, the analytical results are compared with the simulated ones (Section~\ref{sec:ch3_verif}) instead of being accepted on the strength of the derivation alone. Fourth, results that depend on the observation window are labelled as such: the regulation figures of Chapter~IV are finite-horizon values over $20\,\text{ms}$, not true steady-state limits.
+
+\subsection{Safety}
+The work is a simulation study, so no person or equipment is exposed to a hazard in the course of it. A hardware version would operate at $10\text{--}14\,\text{V}$ and about $1.2\,\text{A}$, far below the voltage ceilings of the standards in Table~\ref{tab:ch2_standards}, and would be subject to the checks described in Section~\ref{sec:ch2_std}. Two points specific to this converter would need attention in hardware. The output is negative with respect to ground, so a load that shares the ground needs level shifting. The output capacitor and the inductor store energy that remains after the supply is removed.
+
+\subsection{Technical Risks}
+The risks found during the design, and what was done about each, are:
+\begin{itemize}[leftmargin=0.8cm, itemsep=0.35em]
+    \item \textbf{Boost-mode phase margin below target.} Raising $\gamma$ erodes the margin where the RHPZ is closest to the origin. $\gamma$ is bounded analytically by Equations~\eqref{eq:ch3_loop_bound} and~\eqref{eq:ch3_gamma_bound} and checked by Bode plots in all three modes. The residual shortfall is about $1^\circ$ (Table~\ref{tab:ch4_stability_margins}).
+    \item \textbf{Current-sense ripple.} A large $\gamma$ couples switching ripple from the current sensor into the PWM comparator. The chosen $\gamma = 0.10$ lies inside the analytical bound, but assumption A4 (an ideal sensor) hides this effect in simulation, so it is listed as a limitation to be tested in hardware.
+    \item \textbf{Carrier saturation.} The carrier peak must stay below the op-amp rail. Equation~\eqref{eq:ch3_gamma_bound} sets the upper limit on $\gamma$ for this reason.
+    \item \textbf{Model-to-hardware mismatch.} Parasitics, sensor delay and temperature effects are absent from the simulation. The results are therefore compared with the measured values of~[4] only qualitatively (Chapter~IV), and the claims of the thesis are confined to the simulated power stage.
+\end{itemize}
+
 \section{Conclusion}
-This chapter presented the proposed Dual ASHC architecture for the inverting buck-boost converter. A dual-channel analog conditioning network was introduced to combine the input-voltage and load-current signals, and a variable sawtooth generator synchronized by a TL494-based Narrow Pulse Generator was designed so that the PWM ramp height follows the composite law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$. Small-signal linearization of this law showed that the input-voltage and load-current feedforward paths act directly on the duty cycle and therefore bypass the slow error-amplifier loop.
+This chapter fixed the design requirements (Table~\ref{tab:ch3_requirements}), selected Dual ASHC from six alternatives by weighted scoring (Table~\ref{tab:ch3_alternatives}) and listed the tools and their limits (Table~\ref{tab:ch3_tools}). It then presented the proposed Dual ASHC architecture for the inverting buck-boost converter. A dual-channel analog conditioning network was introduced to combine the input-voltage and load-current signals, and a variable sawtooth generator synchronized by a TL494-based Narrow Pulse Generator was designed so that the PWM ramp height follows the composite law $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$. Small-signal linearization of this law showed that the input-voltage and load-current feedforward paths act directly on the duty cycle and therefore bypass the slow error-amplifier loop.
 
 A Type-III compensator was synthesized using the K-factor method, and an analytical upper bound on the load-channel gain $\gamma$ was derived from the phase-margin and op-amp saturation limits across the buck, nominal, and boost modes. These design equations, together with the parameters listed in Table~\ref{tab:ch3_params}, form the basis of the MATLAB/Simulink models whose performance is evaluated in Chapter~IV.
+
+The simulation set-up, the verification plan and the quality, safety and risk review of Sections~\ref{sec:ch3_simsetup}, \ref{sec:ch3_verif} and~\ref{sec:ch3_risk} define how the design is tested in Chapter~IV.
