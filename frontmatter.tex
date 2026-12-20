@@ -90,7 +90,7 @@
 \clearpage
 
 % ---- 4. DECLARATION (page iv) ----
-\fmheading{DECLARATION}{Declaration}
+\fmheading{DECLARATION}{DECLARATION}
 
 We hereby declare that the thesis titled ``\thesistitlecase'' is the result of our own work carried out under the supervision of \supervisorname. Neither this thesis nor any part of it has been submitted elsewhere for the award of any degree or diploma. All data, figures, text and ideas taken from other sources have been acknowledged and cited.
 
@@ -104,207 +104,163 @@ We hereby declare that the thesis titled ``\thesistitlecase'' is the result of o
     Session 2021--2022 & & Session 2021--2022\\
 \end{tabular}}
 
-\clearpage
-
-\fmheading{ACKNOWLEDGEMENT}{Acknowledgement}
-
-All praises are due to the Almighty Allah for His infinite blessings, mercy, and guidance, which have enabled us to pursue and successfully complete this research work.
-
-We would like to express our profound gratitude and sincere appreciation to our respected supervisor, \textbf{Prof. Dr. Md. Raju Ahmed}, Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, for his continuous guidance, insightful technical feedback, and unwavering support throughout the course of this thesis. His deep expertise in power electronics, patience, and commitment to academic excellence have been instrumental in shaping the analytical rigor and quality of this dissertation.
-
-We would also like to convey our heartfelt thanks to \textbf{Prof. Dr. Mohammad Jakir Hossain}, Head of the Department of Electrical and Electronic Engineering, DUET, Gazipur, for his kind guidance, encouragement, and continuous administrative support throughout our academic journey. His leadership and inspiration have been a source of great motivation.
-
-Our sincere appreciation extends to all the esteemed faculty members and laboratory staff of the Department of Electrical and Electronic Engineering, DUET, for their constructive suggestions, academic guidance, and kind cooperation during our study period.
-
-Finally, we express our deepest gratitude to our parents, family members, and friends for their unconditional love, prayers, sacrifices, and constant moral support, which have been the true foundation of our academic and personal achievements.
 
 \clearpage
 
+% ---- 5. ACKNOWLEDGEMENT (template: 150-250 words, starts with the supervisor, no religious statement) ----
+\fmheading{ACKNOWLEDGEMENT}{ACKNOWLEDGEMENT}
+
+We express our sincere gratitude to our supervisor, \textbf{Prof. Dr. Md. Raju Ahmed}, Department of Electrical and Electronic Engineering, Dhaka University of Engineering \& Technology (DUET), Gazipur, for his continuous guidance, insightful technical feedback and unwavering support throughout this thesis. His expertise in power electronics, his patience and his commitment to academic excellence have shaped the rigour and quality of this work.
+
+We are also thankful to \textbf{Prof. Dr. Mohammad Jakir Hossain}, Head of the Department of Electrical and Electronic Engineering, DUET, Gazipur, for his kind guidance, encouragement and continuous administrative support throughout our academic journey. His leadership and inspiration have been a source of great motivation.
+
+Our sincere appreciation extends to all the esteemed faculty members and laboratory staff of the Department of Electrical and Electronic Engineering, DUET, for their constructive suggestions, academic guidance and kind cooperation during our study period.
+
+Finally, we are deeply grateful to our parents, family members and friends for their unconditional love, sacrifices and constant moral support, which have been the true foundation of our academic and personal achievements.
+
 \clearpage
 
-% Dedication page is not part of the DUET format -- disabled (kept for reference)
-% % =========================================================================
-% % 6. DEDICATION
-% % =========================================================================
-% \phantomsection\addcontentsline{toc}{chapter}{Dedication}
-% \vspace*{\fill}
-% \begin{center}
-%     {\Large \textit{\textbf{Dedicated to the Almighty Allah and Our Beloved Parents}}}
-% \end{center}
-% \vspace*{\fill}
-% 
-% \clearpage
-
-\fmheading{ABSTRACT}{Abstract}
+% ---- 6. ABSTRACT (template: ONE paragraph, 200-300 words, no equations or citations, then 3-6 keywords) ----
+\fmheading{ABSTRACT}{ABSTRACT}
 {% 1.5 spacing like the body text, one page
-Continuous Conduction Mode (CCM) DC-DC buck-boost converters provide both step-down and step-up voltage regulation with a single active switch. However, CCM operation introduces a Right-Half-Plane Zero (RHPZ) in the control-to-output transfer function. Consequently, conventional Voltage-Mode Control (VMC) using linear Type-III compensators must restrict the loop crossover frequency well below the worst-case RHPZ frequency, causing large voltage excursions and slow transient settling. While existing Single Adaptive Sawtooth Height Control (Single ASHC) accelerates line-transient recovery by modulating the PWM carrier height inversely with the input voltage ($V_{in}$), sudden load-current disturbances ($\Delta I_{out}$) remain uncompensated and depend entirely on the bandwidth-limited feedback loop.
-
-To address both disturbances without modifying the single-switch power stage or increasing the fixed $200\,\text{kHz}$ switching frequency, this thesis develops a \textbf{Dual Adaptive Sawtooth Height Control (Dual ASHC)} scheme. First, a parasitic-inclusive averaged small-signal state-space model of the inverting buck-boost converter is formulated to characterize $G_{vd}(s)$, $G_{vg}(s)$, and $Z_{out}(s)$ across buck ($D < 0.5$), nominal ($D = 0.5$), and boost ($D > 0.5$) modes. Second, a dual-channel analog conditioning network is designed to modulate the sawtooth peak amplitude cycle-by-cycle according to $V_{peak}(V_{in}, I_{out}) = K_{saw}(V_{DD} - \alpha V_{in} + \gamma |I_{out}|)$. Analytical closed-loop stability bounds on the load-channel gain ($\gamma$) are then derived targeting a $45^\circ$ phase margin in boost mode.
-
-The complete system is implemented and benchmarked in MATLAB/Simulink against Classical VMC and Single ASHC under a $10\,\text{V} \to 14\,\text{V}$ line step, a $20\,\Omega \to 10\,\Omega$ ($0.6\,\text{A} \to 1.2\,\text{A}$) load step, and steady-state regulation sweeps. Compared with Classical BBC, the proposed Dual ASHC reduces peak voltage deviation by $96.4\%$ during the line step ($6.66\,\text{V} \to 0.24\,\text{V}$) and by $24.3\%$ during the load step ($0.68\,\text{V} \to 0.51\,\text{V}$), while shortening the $\pm 2\%$ line-step settling time from $13.70\,\text{ms}$ (Single ASHC) to $2.07\,\text{ms}$. Over the $20\,\text{ms}$ post-step window, line regulation improves to $0.71\,\text{mV/V}$ (versus $525.30\,\text{mV/V}$ for Classical BBC and $54.91\,\text{mV/V}$ for Single ASHC) with $0.61\%$ load regulation, maintaining phase margins of $50.32^\circ$, $50.58^\circ$, and $43.94^\circ$ across buck ($D = 0.49$), nominal ($D = 0.52$), and boost ($D = 0.57$) operating modes, respectively.\par
+Continuous Conduction Mode (CCM) DC-DC buck-boost converters provide step-down and step-up regulation with a single switch, but their control-to-output transfer function contains a Right-Half-Plane Zero (RHPZ). The RHPZ forces conventional voltage-mode control with a Type-III compensator to keep its crossover frequency well below the zero, which causes large voltage excursions and slow settling. Single Adaptive Sawtooth Height Control (ASHC) speeds up line-transient recovery by varying the carrier height with the input voltage, yet load-current steps remain uncompensated. This thesis proposes a Dual ASHC scheme that adds a load-current channel to the input-voltage channel, so that the sawtooth peak is adjusted cycle by cycle against both disturbances without changing the single-switch power stage or the 200~kHz switching frequency. A parasitic-inclusive small-signal model and an analog conditioning network are developed, and an analytical bound on the load-channel gain is derived for a 45\textdegree{} phase-margin target in boost mode. The scheme is benchmarked in MATLAB/Simulink against classical voltage-mode control and Single ASHC for a 10~V to 14~V line step and a 20~$\Omega$ to 10~$\Omega$ load step. Relative to the classical converter, Dual ASHC lowers the peak line-step deviation by 96.4\% (6.66~V to 0.24~V) and the peak load-step deviation by 24.3\% (0.68~V to 0.51~V), and shortens the line-step settling time from 13.70~ms with Single ASHC to 2.07~ms. Over the 20~ms post-step window, line regulation is 0.71~mV/V, against 525.30~mV/V and 54.91~mV/V for the classical and Single ASHC designs. The phase margins are 50.32\textdegree, 50.58\textdegree{} and 43.94\textdegree{} in buck, nominal and boost modes; the boost-mode value is about 1\textdegree{} below the target.\par
+\vspace{6pt}
+\noindent\textbf{Keywords:} Buck-boost converter; Adaptive sawtooth height control; Right-half-plane zero; Voltage-mode control; Transient response; Line and load regulation.
 }
 
 \clearpage
 
-% ---- CONTENTS, LIST OF FIGURES, LIST OF TABLES (automatic) ----
-\clearpage
-\phantomsection\addcontentsline{toc}{section}{Contents}
+% ---- CONTENTS, LIST OF FIGURES, LIST OF TABLES (automatic; Contents itself is not listed) ----
 {\hyphenpenalty=10000\exhyphenpenalty=10000 \tableofcontents}
 \clearpage
-\phantomsection\addcontentsline{toc}{section}{List of Figures}
+\phantomsection\addcontentsline{toc}{section}{LIST OF FIGURES}
 \listoffigures
 \clearpage
-\phantomsection\addcontentsline{toc}{section}{List of Tables}
+\phantomsection\addcontentsline{toc}{section}{LIST OF TABLES}
 \listoftables
 \clearpage
 
-\fmheading{ACRONYMS AND ABBREVIATIONS}{Acronyms and Abbreviations}
+% ---- 7. NOTATION: one heading, Abbreviations table + Symbols table (Symbol / Description / Unit) ----
+\fmheading{NOTATION}{NOTATION}
 
-{\setstretch{1.15}
-\renewcommand{\arraystretch}{1.35}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{10.2cm}|}
-    \hline
-    \rowcolor{tblhead} \textbf{Abbreviation} & \textbf{Complete Meaning} \\
-    \hline
-    \endfirsthead
-    \hline
-    \rowcolor{tblhead} \textbf{Abbreviation} & \textbf{Complete Meaning} \\
-    \hline
-    \endhead
-    ASHC & Adaptive Sawtooth Height Control \\
-    \hline
-    BBC & Buck-Boost Converter \\
-    \hline
-    BJT & Bipolar Junction Transistor \\
-    \hline
-    CCM & Continuous Conduction Mode \\
-    \hline
-    CMC & Current-Mode Control \\
-    \hline
-    DCM & Discontinuous Conduction Mode \\
-    \hline
-    DPWM & Digital Pulse-Width Modulator \\
-    \hline
-    DSP & Digital Signal Processor \\
-    \hline
-    DTC & Dead-Time Control \\
-    \hline
-    EMI & Electromagnetic Interference \\
-    \hline
-    ESR & Equivalent Series Resistance \\
-    \hline
-    EV & Electric Vehicle \\
-    \hline
-    FOPID & Fractional-Order Proportional-Integral-Derivative \\
-    \hline
-    FPGA & Field-Programmable Gate Array \\
-    \hline
-    FSBB & Four-Switch Buck-Boost \\
-    \hline
-    GA & Genetic Algorithm \\
-    \hline
-    GaN & Gallium Nitride \\
-    \hline
-    GM & Gain Margin \\
-    \hline
-    ITAE & Integral of Time-weighted Absolute Error \\
-    \hline
-    LHP & Left-Half-Plane \\
-    \hline
-    MOSFET & Metal-Oxide-Semiconductor Field-Effect Transistor \\
-    \hline
-    NPG & Narrow Pulse Generator \\
-    \hline
-    PCB & Printed Circuit Board \\
-    \hline
-    PM & Phase Margin \\
-    \hline
-    PSO & Particle Swarm Optimization \\
-    \hline
-    PV & Photovoltaic \\
-    \hline
-    PWM & Pulse-Width Modulation \\
-    \hline
-    RHPZ & Right-Half-Plane Zero \\
-    \hline
-    SiC & Silicon Carbide \\
-    \hline
-    SMC & Sliding-Mode Control \\
-    \hline
-    SMPC & Switch-Mode Power Converter \\
-    \hline
-    SSA & State-Space Averaging \\
-    \hline
-    VMC & Voltage-Mode Control \\
-    \hline
-    WBG & Wide-Bandgap \\
-    \hline
-\end{longtable}
-}
-
-\clearpage
-
-\clearpage
-
-\fmheading{LIST OF SYMBOLS}{List of Symbols}
-
-{\setstretch{1.0}
+\noindent\textbf{Abbreviations}\par\vspace{4pt}
+{\setstretch{1.0}\setlength{\parskip}{0pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{10.2cm}|}
     \hline
-    \rowcolor{tblhead} \textbf{Symbol} & \textbf{Meaning} \\
+    \rowcolor{tblhead} \textbf{Abbreviation} & \textbf{Complete Meaning} \\
     \hline
     \endfirsthead
     \hline
-    \rowcolor{tblhead} \textbf{Symbol} & \textbf{Meaning} \\
+    \rowcolor{tblhead} \textbf{Abbreviation} & \textbf{Complete Meaning} \\
     \hline
     \endhead
-    $V_{in}, V_{out}$ & Input DC supply voltage and regulated output voltage \\
-    \hline
-    $I_{out}, I_L$ & Output load current and average inductor current \\
-    \hline
-    $D, D'$ & Active switch duty cycle and complementary duty ratio ($1 - D$) \\
-    \hline
-    $f_s, T_s$ & Converter switching frequency ($200\,\text{kHz}$) and period ($5\,\mu\text{s}$) \\
-    \hline
-    $L, C, R$ & Filter inductance, output filter capacitance, and load resistance \\
-    \hline
-    $r_{in}, r_m, r_L$ & Source, MOSFET ON-state, and inductor series parasitic resistances \\
-    \hline
-    $r_D, r_C, V_{fd}$ & Diode dynamic resistance, capacitor ESR, and diode forward drop \\
-    \hline
-    $V_x$ & Dual-conditioned control voltage ($\alpha V_{in} - \gamma |I_{out}|$) \\
-    \hline
-    $V_{peak}, V_{saw1}$ & Adaptive sawtooth peak amplitude and scaled carrier waveform \\
-    \hline
-    $V_{DD}$ & Auxiliary DC supply rail for the variable sawtooth generator \\
-    \hline
-    $\alpha, \beta, \gamma$ & Input scaling factor, ramp buffer gain, and load-channel adaptive gain \\
-    \hline
-    $K_{saw}$ & Constant sawtooth ramp sensitivity coefficient ($\beta t_{charge} / R_2 C_{11}$) \\
-    \hline
-    $F_m$ & PWM modulator small-signal gain ($1/V_{peak0}$) \\
-    \hline
-    $K_{ff,v}, K_{ff,i}$ & Line-voltage and load-current small-signal feedforward gains \\
-    \hline
-    $G_{vd}(s)$ & Open-loop control-to-output transfer function \\
-    \hline
-    $G_{vg}(s), Z_{out}(s)$ & Open-loop audio susceptibility and output impedance \\
-    \hline
-    $G_c(s), H(s)$ & Type-III compensator transfer function and feedback sensor gain \\
-    \hline
-    $T_1(s)$ & Compensated open-loop gain ($F_m G_c(s) G_{vd}(s) H(s)$) \\
-    \hline
-    $\omega_0, Q$ & Natural resonant angular frequency and quality factor \\
-    \hline
-    $\omega_{z,\text{RHP}}, \omega_{z,\text{ESR}}$ & Right-Half-Plane Zero and capacitor ESR zero frequencies \\
-    \hline
-    $f_c, \text{PM}$ & Loop gain crossover frequency and phase margin \\
-    \hline
-    $\Delta V_{\text{peak}}, t_s$ & Peak transient voltage deviation and $\pm 2\%$ settling time \\
-    \hline
+    AC & Alternating Current \\ \hline
+    ASHC & Adaptive Sawtooth Height Control \\ \hline
+    BBC & Buck-Boost Converter \\ \hline
+    BJT & Bipolar Junction Transistor \\ \hline
+    CCM & Continuous Conduction Mode \\ \hline
+    CMC & Current-Mode Control \\ \hline
+    DC & Direct Current \\ \hline
+    DCM & Discontinuous Conduction Mode \\ \hline
+    DPWM & Digital Pulse-Width Modulator \\ \hline
+    DSP & Digital Signal Processor \\ \hline
+    DTC & Dead-Time Control \\ \hline
+    EMI & Electromagnetic Interference \\ \hline
+    ESR & Equivalent Series Resistance \\ \hline
+    EV & Electric Vehicle \\ \hline
+    FOPID & Fractional-Order Proportional-Integral-Derivative \\ \hline
+    FPGA & Field-Programmable Gate Array \\ \hline
+    FSBB & Four-Switch Buck-Boost \\ \hline
+    GA & Genetic Algorithm \\ \hline
+    GaN & Gallium Nitride \\ \hline
+    GM & Gain Margin \\ \hline
+    ITAE & Integral of Time-weighted Absolute Error \\ \hline
+    LC & Inductor-Capacitor \\ \hline
+    LHP & Left-Half-Plane \\ \hline
+    MOSFET & Metal-Oxide-Semiconductor Field-Effect Transistor \\ \hline
+    NPG & Narrow Pulse Generator \\ \hline
+    NPN & Negative-Positive-Negative (transistor) \\ \hline
+    PCB & Printed Circuit Board \\ \hline
+    PID & Proportional-Integral-Derivative \\ \hline
+    PM & Phase Margin \\ \hline
+    PNP & Positive-Negative-Positive (transistor) \\ \hline
+    PSO & Particle Swarm Optimization \\ \hline
+    PV & Photovoltaic \\ \hline
+    PWM & Pulse-Width Modulation \\ \hline
+    RHP & Right-Half-Plane \\ \hline
+    RHPZ & Right-Half-Plane Zero \\ \hline
+    RMS & Root Mean Square \\ \hline
+    SiC & Silicon Carbide \\ \hline
+    SMC & Sliding-Mode Control \\ \hline
+    SMPC & Switch-Mode Power Converter \\ \hline
+    SSA & State-Space Averaging \\ \hline
+    VMC & Voltage-Mode Control \\ \hline
+    WBG & Wide-Bandgap \\ \hline
 \end{longtable}
 }
 
-\clearpage
+\vspace{10pt}
+\noindent\textbf{Symbols}\par\vspace{4pt}
+{\setstretch{1.0}\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{7.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|}
+    \hline
+    \rowcolor{tblhead} \textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+    \hline
+    \endfirsthead
+    \hline
+    \rowcolor{tblhead} \textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+    \hline
+    \endhead
+    \rowcolor{tblsub} \multicolumn{3}{|l|}{\textit{Power stage}} \\ \hline
+    $V_{in}, V_{out}$ & Input DC supply voltage and regulated output voltage & V \\ \hline
+    $V_{in,\min}, V_{in,\max}$ & Minimum and maximum input voltage & V \\ \hline
+    $I_{out}, I_L$ & Output load current and average inductor current & A \\ \hline
+    $D, D'$ & Active switch duty cycle and complementary duty ratio ($1 - D$) & -- \\ \hline
+    $D_0$ & Quiescent (steady-state) duty cycle & -- \\ \hline
+    $f_s, T_s$ & Switching frequency ($200\,\text{kHz}$) and switching period ($5\,\mu\text{s}$) & Hz, s \\ \hline
+    $L, C, R$ & Filter inductance, output capacitance and load resistance & H, F, $\Omega$ \\ \hline
+    $L_{\text{crit}}$ & Critical inductance at the CCM/DCM boundary & H \\ \hline
+    $r_{in}, r_m, r_L$ & Source, MOSFET ON-state and inductor series parasitic resistances & $\Omega$ \\ \hline
+    $r_D, r_C, r_{\text{eq}}$ & Diode dynamic resistance, capacitor ESR and effective series parasitic resistance & $\Omega$ \\ \hline
+    $V_{fd}$ & Diode forward voltage drop & V \\ \hline
+    $\eta$ & Steady-state conduction efficiency & -- \\ \hline
+    \rowcolor{tblsub} \multicolumn{3}{|l|}{\textit{Control circuit and sawtooth generator}} \\ \hline
+    $V_{ref}$ & Reference voltage of the error amplifier & V \\ \hline
+    $E_{sign}$ & Error-amplifier output compared with the sawtooth carrier & V \\ \hline
+    $V_x$ & Dual-conditioned control voltage ($\alpha V_{in} - \gamma |I_{out}|$) & V \\ \hline
+    $V_{DD}$ & Auxiliary DC supply rail of the variable sawtooth generator & V \\ \hline
+    $V_{peak}, V_{peak0}$ & Adaptive sawtooth peak amplitude and its quiescent value & V \\ \hline
+    $V_{saw1}, V_p$ & Scaled sawtooth carrier waveform and its simulated peak at an operating point & V \\ \hline
+    $\alpha, \beta$ & Input-voltage scaling factor and ramp buffer gain & -- \\ \hline
+    $\gamma$ & Load-channel adaptive gain & V/A \\ \hline
+    $K_{saw}$ & Constant sawtooth ramp sensitivity coefficient ($\beta t_{charge} / R_2 C_{11}$) & V/V \\ \hline
+    $I_{charge}, C_{11}$ & Charging current and timing capacitor of the sawtooth generator & A, F \\ \hline
+    $t_{charge}, t_{reset}$ & Ramp charging interval and capacitor reset interval & s \\ \hline
+    $f_{NPG}$ & Switching frequency set by the Narrow Pulse Generator & Hz \\ \hline
+    $SR$ & Slew rate of the scaling operational amplifier & V/$\mu$s \\ \hline
+    $R_1, R_2, \dots, C_1, C_2, \dots$ & Resistors and capacitors of the sawtooth generator and of the Type-III compensator (designators are reused in the two circuits and defined where used) & $\Omega$, F \\ \hline
+    \rowcolor{tblsub} \multicolumn{3}{|l|}{\textit{Small-signal model and stability}} \\ \hline
+    $\tilde{x}$ & Small-signal perturbation of a quantity $x$ about its operating point & unit of $x$ \\ \hline
+    $F_m$ & PWM modulator small-signal gain ($1/V_{peak0}$) & V$^{-1}$ \\ \hline
+    $K_{ff,v}, K_{ff,i}$ & Line-voltage and load-current small-signal feedforward gains & V$^{-1}$, A$^{-1}$ \\ \hline
+    $G_{vd}(s), G_{vd0}$ & Open-loop control-to-output transfer function and its DC gain & V \\ \hline
+    $G_{vg}(s)$ & Open-loop audio susceptibility (line-to-output transfer function) & -- \\ \hline
+    $Z_{out}(s), Z_{out0}$ & Open-loop output impedance and its DC value & $\Omega$ \\ \hline
+    $G_c(s), H(s)$ & Type-III compensator transfer function and feedback sensor gain & -- \\ \hline
+    $T_1(s)$ & Compensated open-loop gain ($F_m G_c(s) G_{vd}(s) H(s)$) & -- \\ \hline
+    $\omega_{z1}, \omega_{z2}, \omega_{p1}, \omega_{p2}$ & Zero and pole angular frequencies of the Type-III compensator & rad/s \\ \hline
+    $\omega_0, Q$ & Natural resonant angular frequency and quality factor & rad/s, -- \\ \hline
+    $\omega_{z,\text{RHP}}, \omega_{z,\text{ESR}}$ & Right-Half-Plane Zero and capacitor ESR zero angular frequencies & rad/s \\ \hline
+    $f_{z,\text{RHP}}$ & Right-Half-Plane Zero frequency & Hz \\ \hline
+    $f_c$ & Loop gain crossover frequency & Hz \\ \hline
+    $\text{PM}$ & Phase margin & degree \\ \hline
+    $\phi_{\text{boost}}$ & Phase boost required from the compensator & degree \\ \hline
+    $V_{out(\text{nom})}$ & Nominal regulated output voltage ($-12\,\text{V}$) & V \\ \hline
+    $\Delta V_{\text{peak}}, t_s$ & Peak transient voltage deviation and $\pm 2\%$ settling time & V, s \\ \hline
+\end{longtable}
+\noindent\small A dash (--) in the Unit column denotes a dimensionless quantity.
+}
 
+\clearpage
