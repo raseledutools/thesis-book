@@ -1,0 +1,143 @@
+
+\chapter{BACKGROUND AND LITERATURE REVIEW}
+\section{Overview Of Transient Control In Non-Minimum Phase Converters}
+Switch-mode DC-DC power converters (SMPCs) are central to modern renewable energy interfaces, battery management systems, electric vehicle (EV) auxiliary power rails, and portable electronic instrumentation. Among non-isolated single-switch topologies, the classical inverting DC-DC buck-boost converter (BBC) operating in Continuous Conduction Mode (CCM) is widely preferred because it can both step down (buck) and step up (boost) the voltage with few components and reduced inductor current ripple~[1], [2], [6].
+
+These advantages come with a drawback. CCM buck-boost converters have inherent non-minimum phase dynamics caused by a Right-Half-Plane Zero (RHPZ) in their control-to-output transfer function $G_{vd}(s)$~[1], [3]. Physically, when a sudden load increase demands a higher duty cycle, the active switch remains ON for a longer duration ($DT_s$), temporarily shortening the diode energy-transfer interval ($(1-D)T_s$). As a result, the output voltage first dips further, and only later does the rising inductor current replenish the output capacitor. In the frequency domain, the RHPZ introduces a $+20\,\text{dB/decade}$ magnitude boost accompanied by a $-90^\circ$ phase lag, which forces conventional linear Type-III voltage-mode controllers~[1], [7] to restrict the loop crossover frequency ($f_c$) to less than $30\%$ of the worst-case RHPZ frequency. Over several decades, researchers have tried both topological and control-level methods to relax the RHPZ limit and speed up transient recovery~[3], [8]--[13], as classified in Figure~\ref{fig:ch2_classification}. The same problem is still being addressed in recent work, through inductor-current feedback, magnetically coupled power stages, and feedforward schemes~[21], [22], [23], [24].
+
+\input{figures/ch2/fig_2_1}
+
+This chapter is organised as follows. Section~\ref{sec:ch2_review} reviews the techniques of Figure~\ref{fig:ch2_classification}, including the developments of the last five years. Section~\ref{sec:ch2_tech} summarises the device, topology and control technologies on which the present work builds, and Section~\ref{sec:ch2_std} lists the standards that frame its design constraints. Section~\ref{sec:ch2_compare} compares the reviewed methods, and Section~\ref{sec:ch2_position} states where the proposed work sits among them. The small-signal model of the converter is derived in Chapter~III, together with the controller that uses it.
+
+\section{Review Of Transient-Enhancement Techniques}
+\label{sec:ch2_review}
+\subsection{Discontinuous Conduction Mode (DCM) Operation}
+Operating a buck-boost converter in Discontinuous Conduction Mode (DCM) removes the RHPZ, because the inductor current falls to zero before each switching cycle ends. Without an RHPZ, the control-to-output plant behaves predominantly as a first-order single-pole system, which permits a much wider closed-loop crossover bandwidth and quick transient settling. The electrical cost, however, is high: peak and RMS currents through the MOSFET, diode, and inductor increase substantially for a given output power, leading to higher conduction losses, larger magnetic core volumes, elevated output voltage ripple, and severe electromagnetic interference (EMI). For this reason, DCM is generally restricted to low-power applications~[2], [14].
+
+DCM nevertheless remains an active design choice. Gonz{\'a}lez et al.~[25] pair a PI outer loop with a sliding-mode inner loop for a unidirectional buck-boost converter in DCM that interfaces solar panels with a 24~V DC bus in an electric vehicle application, and Murillo-Yarce et al.~[26] analyse SEPIC, {\'C}uk and Zeta converters with an added diode that creates several discontinuous modes, deriving their conversion ratios and mode boundaries. Both works show that DCM design remains relevant.
+
+\subsection{Tri-State Buck-Boost Topologies}
+To remove the RHPZ while keeping the low-ripple benefits of CCM, Viswanathan et al.~[11] and Rana et al.~[8] developed tri-state converter architectures by introducing an auxiliary freewheeling switch across the energy-storage inductor. A controlled freewheeling subinterval placed between the inductor charging and discharging states decouples the average inductor current from the duty cycle. This effectively removes the RHPZ and allows an optimized Type-III compensator to achieve wide bandwidth and fast dynamic recovery. The drawback is that tri-state converters need extra active power switches, isolated gate drivers, and complex digital timing logic, all of which increase system cost, conduction losses, and circuit footprint.
+
+\subsection{Solid-Duty-Control And Current-Mode Control Schemes}
+Peak and average current-mode control (CMC) techniques simplify loop compensation by transforming the underdamped LC double pole into two widely separated real poles~[15]. However, at duty cycles exceeding $0.5$ (boost mode), peak current-mode control suffers from subharmonic oscillations unless an artificial stabilizing ramp is injected~[13], [16], which in turn degrades current-loop bandwidth and audio susceptibility. To reduce the RHPZ phase lag without modifying the power stage, Huang et al.~[9] proposed a solid-duty-control technique for CCM boost converters that clamps transient duty-cycle excursions during load steps. The method does limit severe load dips, but it does not increase small-signal loop bandwidth and leaves input line disturbances uncompensated. Nonlinear alternatives such as sliding-mode control~[17] and fractional-order control~[18] can also improve transient response, but they demand high-bandwidth sensing and either variable-frequency or computation-heavy implementations, which complicates practical analog realization.
+
+Recent surveys confirm that this trade-off persists. Aravind et al.~[27] list PID, sliding-mode, model predictive and fuzzy-logic control among the methods applied to non-isolated converters for renewable energy, and Korompili and Monti~[28] compare modern voltage-regulation methods for the DC/DC converters of DC microgrids and identify disturbance and uncertainty estimation and attenuation as the most promising of them. Da Silva et al.~[29] study three min-type switching controllers for a synchronous buck-boost converter against a conventional PI-PWM controller and examine how the switching frequency then varies with the output voltage, which illustrates the variable-frequency cost noted above.
+
+\subsection{Hybrid Feedforward And Adaptive Sawtooth Height Control (Single ASHC)}
+Feedforward compensation injects disturbance measurements directly into the pulse-width modulator (PWM), bypassing the propagation delay of the slow LC output filter and error amplifier. Redl and Sokal~[12] established the theoretical foundation for near-optimum dynamic regulation using combined input-voltage and output-current feedforward in current-mode converters. More recently, Li et al.~[10] demonstrated a hybrid feedforward and feedback voltage-mode buck converter with fast line transient suppression, and Amer et al.~[24] combined input-voltage feedforward with voltage-mode feedback in a buck converter, choosing the control parameters with a stability boundary locus and using optimization to shrink the passive components of the compensator. However, buck converters are minimum-phase systems without an RHPZ, which limits the direct applicability of~[10] and~[24] to buck-boost topologies.
+
+To deal with RHPZ-constrained inverting buck-boost converters at fixed switching frequency ($200\,\text{kHz}$), Daimary and Jana~[4], [5] introduced an Adaptive Sawtooth Height Control (Single ASHC) circuit. By dynamically varying the peak amplitude of the PWM sawtooth carrier inversely with the input supply voltage ($V_{in}$), Single ASHC reduces line-step settling time from $240\text{--}260\,\mu\text{s}$ (Classical VMC) down to $80\,\mu\text{s}$ and cuts peak voltage overshoot from $4.0\,\text{V}$ to $1.8\,\text{V}$ ($\approx 55\%$ reduction), while improving line regulation from $1.81\,\text{mV/V}$ to $0.60\,\text{mV/V}$.
+
+\subsection{RHPZ Elimination Through Current Feedback, Magnetics And Pole-Zero Cancellation}
+A further group of recent studies removes or neutralises the RHPZ itself, mostly in boost converters, which share the same non-minimum phase behaviour. Leoncini et al.~[21] add a scaled inductor current to the feedback of a CCM boost converter. The zero then moves to the left half-plane and the loop bandwidth can be raised, at the price of a static output voltage error. Goudarzian~[22] proposes a boost topology in which a transformer provides two current paths that cancel the RHPZ while also raising the voltage gain. Liu et al.~[23] integrate the input, output and auxiliary inductors of a coupled-inductor boost converter on one magnetic core and add an RL parallel damping network, which eliminates the RHPZ and improves the dynamic response. You et al.~[30] take a control-side route, a cascade output-voltage regulator that cancels poles and zeros through active damping, giving first-order inner and outer loops that remain robust to parameter and load changes (validated on a 3~kW boost converter).
+
+These methods succeed in raising bandwidth, but each moves the burden elsewhere: a static error, an additional magnetic component, or a specific boost-converter structure. Of the works reviewed here, none acts on the PWM carrier, and none treats line and load disturbances together in a single-switch inverting buck-boost converter.
+
+\section{Technology Overview}
+\label{sec:ch2_tech}
+\subsection{Power-Stage Devices}
+The power stage of the converter studied in this thesis uses an N-channel MOSFET and a Schottky freewheeling diode, whose on-state resistance and forward drop enter the loss model of Chapter~III. Wide-band-gap (SiC and GaN) devices are the main alternative: reviews report that they allow faster switching, lower losses and higher power density than silicon~[20], [31]. Faster devices allow a higher switching frequency and a smaller inductance, which raises the RHPZ frequency (it varies as $1/L$ in the model of Chapter~III), but the zero itself remains because it follows from the duty cycle, the inductance and the load, not from the device material. The control problem addressed here therefore carries over to wide-band-gap implementations, with different parasitic values in the model.
+
+\subsection{Converter Topology Families}
+Single-switch buck-boost-type converters differ in component count, output polarity and the number of energy-storage elements. Table~\ref{tab:ch2_topologies} compares the four standard members; all of them have a right-half-plane zero in their CCM control-to-output response~[1], [6].
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Single-switch buck-boost-type topologies considered for the present work.}
+    \label{tab:ch2_topologies}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\centering\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.9cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Topology} & \textbf{Active and passive elements} & \textbf{Output polarity} & \textbf{Remark} \\
+        \hline
+        Inverting buck-boost & 1 switch, 1 diode, 1 inductor, 1 capacitor & Negative & Fewest components; baseline of~[4] \\
+        \hline
+        SEPIC & 1 switch, 1 diode, 2 inductors, 2 capacitors & Positive & Continuous input current \\
+        \hline
+        {\'C}uk & 1 switch, 1 diode, 2 inductors, 2 capacitors & Negative & Continuous input and output current \\
+        \hline
+        Zeta & 1 switch, 1 diode, 2 inductors, 2 capacitors & Positive & Continuous output current \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The SEPIC, {\'C}uk and Zeta converters trade a second inductor and capacitor for lower input or output current ripple. Zakzouk et al.~[32] model and assess converters with continuous input and output currents for renewable energy applications, and Murillo-Yarce et al.~[26] derive the conversion ratios of the same family in several discontinuous modes. Reviews of non-isolated high-gain converters for EV fast charging~[33] and of multi-port non-isolated converters~[27] show that these topologies are used in the very applications named in Section~\ref{sec:ch2_review}. The inverting buck-boost converter is retained here because it has the fewest components and because the Single ASHC baseline~[4] that the thesis extends is built on it. Its negative output is handled by working with the output magnitude, as explained in Chapter~III.
+
+\subsection{Control Implementation Technologies}
+Voltage-mode control with a Type-III compensator is the analog baseline of this work. The compensator can be placed by the K-factor method~[7] or by pole and zero placement on the plant model; Huang and Lian~[34], for instance, derive a Type-III compensator for non-ideal buck converters from a state-space averaged model, place its poles and zeros with Sisotool, and compare the result with the K-factor and pole/zero methods in simulation and experiment. Digital and advanced controllers (model predictive, sliding-mode, fuzzy and disturbance-observer based)~[27], [28] offer more flexibility but typically need fast sampling and computation hardware. The proposed scheme stays analog and extends the PWM carrier generation, so that its bandwidth is not limited by a sampling delay.
+
+\subsection{Modelling And Simulation Basis}
+The converter is represented by a parasitic-inclusive state-space averaged model~[1], [19], derived in Chapter~III, and the controllers are compared in MATLAB/Simulink. Averaged models are valid well below half the switching frequency~[1], so they describe the loop behaviour below the $200\,\text{kHz}$ carrier but not the intra-cycle ripple; the latter is read from the switching simulations.
+
+\section{Standards, Codes And Safety}
+\label{sec:ch2_std}
+The work in this thesis is a simulation study; no hardware has been built, so no compliance with any standard is claimed. The standards in Table~\ref{tab:ch2_standards} are listed because they fix the safety, electromagnetic-compatibility and design-practice constraints that a hardware version of the converter would have to meet. The scope column paraphrases the published scope of each document.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Standards relevant to a hardware realization of the proposed converter.}
+    \label{tab:ch2_standards}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Standard} & \textbf{Scope (as published)} & \textbf{Relevance to this work} \\
+        \hline
+        IEC 62477-1:2022~[35] & Safety requirements for power electronic converter systems and equipment rated up to $1000\,\text{V}$ AC or $1500\,\text{V}$ DC; covers fire, electric shock, thermal, energy and mechanical hazards & Reference framework for safety of any hardware power converter; the $10\text{--}14\,\text{V}$ input and $12\,\text{V}$ output here lie far below its voltage ceiling \\
+        \hline
+        IEC 62368-1:2018~[36] & Safety of audio/video, information and communication technology equipment rated up to $600\,\text{V}$ & Applies where the converter supplies a low-voltage rail inside ICT or instrumentation equipment \\
+        \hline
+        IEC 61000-6-3:2020~[37] & Generic electromagnetic emission standard for equipment in residential environments, used when no product-family standard exists & Governs conducted and radiated emission of the $200\,\text{kHz}$ switching harmonics; fixed-frequency CCM operation keeps the spectrum predictable \\
+        \hline
+        IEEE Std 1662-2023~[38] & Recommended practice for the design and application of power electronics in electrical power systems & General design-practice reference for selecting and applying power-electronic equipment \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Three design consequences follow for the present work. First, the safety standards address hazards that are driven by voltage and stored energy. The converter here operates at $10\text{--}14\,\text{V}$ and delivers about $1.2\,\text{A}$ at $R = 10\,\Omega$, far below the ceilings of those standards, but thermal hazards would still have to be assessed for a hardware version. Second, the emission standard is the reason for keeping the switching frequency fixed: DCM operation raises EMI (Section~\ref{sec:ch2_review}) and variable-frequency operation spreads the emission spectrum, whereas the proposed scheme leaves $f_s$ untouched. Third, the adaptive sawtooth circuit adds analog sensing and an op-amp stage, so its saturation limit has to be respected; the load-gain bound derived in Chapter~III includes that limit. Requirements of national codes and local certification bodies will apply only if a product is built, and are outside the scope of this study.
+
+\section{Comparative Literature Summary}
+\label{sec:ch2_compare}
+Table~\ref{tab:ch2_lit_summary} summarizes the method, main advantage, and limitation of each key transient-enhancement technique reviewed above.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Comparative summary of existing transient response enhancement techniques for DC-DC converters.}
+    \label{tab:ch2_lit_summary}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.25cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.1cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Reference} & \textbf{Topology \& Method} & \textbf{Key Advantage} & \textbf{Identified Limitation} \\
+        \hline
+        Huang et al.~[9] & CCM Boost with Solid-Duty Control & Alleviates RHPZ phase lag during load steps without extra power switches & Small-signal bandwidth remains unchanged; line transients are uncompensated \\
+        \hline
+        Rana et al.~[8] & Tri-State Buck-Boost with Optimized Type-III & Eliminates RHPZ in CCM via freewheeling interval; fast transient recovery & Requires auxiliary MOSFET, isolated gate driver, and complex switching logic \\
+        \hline
+        Li et al.~[10] & Voltage-Mode Buck with Hybrid FF + FB & Rapid line disturbance rejection using simple analog ramp modulation & Validated only for minimum-phase buck topology; lacks RHPZ mitigation \\
+        \hline
+        Daimary \& Jana~[4] & CCM Buck-Boost with Single ASHC & Cuts line-step settling time to $80\,\mu\text{s}$ and overshoot by $55\%$ at fixed $f_s$ & Sawtooth adapts exclusively to $V_{in}$; sudden load transients remain uncompensated \\
+        \hline
+        Leoncini et al.~[21] & CCM Boost with inductor-current sensing in the feedback path & Moves the RHPZ to the left half-plane, so the loop bandwidth can be raised & Introduces a static output voltage error; boost topology \\
+        \hline
+        Goudarzian~[22] & Boost with a transformer providing two current paths & Cancels the RHPZ, raises voltage gain and improves dynamic response & Needs a coupled magnetic component; not a single-inductor stage \\
+        \hline
+        Amer et al.~[24] & Buck with input-voltage feedforward and voltage-mode feedback & Enhanced dynamic regulation; compensator passives reduced by optimization & Minimum-phase buck converter; no load-current adaptation \\
+        \hline
+        \textbf{Proposed Work} & \textbf{CCM Buck-Boost with Dual ASHC} & \textbf{Simultaneously adapts sawtooth height for both $V_{in}$ and $I_{out}$ disturbances} & \textbf{Requires analytical tuning of load gain $\gamma$ to preserve boost-mode phase margin} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The research gaps that follow from this comparison are stated, with the quantities that expose them, in Section~\ref{sec:ch1_gap}.
+
+\section{Positioning Of The Present Work}
+\label{sec:ch2_position}
+The reviewed literature falls into three groups. The first removes the RHPZ by changing the operating mode or the power stage (DCM, tri-state, coupled-inductor and transformer-based converters). The second reshapes the feedback loop (current feedback, pole-zero cancellation, nonlinear and predictive control). The third adds feedforward so that disturbances act on the modulator before the slow loop responds (feedforward with voltage-mode feedback, Single ASHC). The proposed Dual ASHC belongs to the third group and extends Single ASHC~[4] by adding a load-current channel to the input-voltage channel, on a single-switch CCM inverting buck-boost converter at a fixed $200\,\text{kHz}$ switching frequency. It keeps the power stage of the baseline, so none of the extra magnetics or switches of the first group is required, and it keeps a conventional Type-III loop, so no estimator or online optimization is required.
+
+\section{Conclusion}
+This chapter reviewed the principal techniques proposed to improve the transient response of CCM buck-boost converters, namely DCM operation, tri-state topologies, current-mode control, current-feedback and magnetic RHPZ elimination, and feedforward-based schemes including Single ASHC, and compared their advantages and limitations. It also summarized the device, topology and control technologies behind the work and the standards that would constrain a hardware version.
+
+The review shows that, for the conventional voltage-mode controlled (VMC) single-switch CCM buck-boost converter at fixed switching frequency, simultaneous line and load disturbance compensation through analog sawtooth modulation alone has not been addressed, which defines the research gap stated in Section~\ref{sec:ch1_gap}. The next chapter develops the small-signal model of the converter, from which the RHPZ limit on the feedback bandwidth is quantified, and then the Dual ASHC scheme that works around it.

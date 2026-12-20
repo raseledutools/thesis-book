@@ -102,7 +102,7 @@ To overcome the RHPZ bandwidth constraint and resolve the uncompensated load-tra
 \section{Expected Outcomes And Deliverables}
 The work is expected to deliver the following, each in the chapter named in brackets:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.4em]
-    \item a closed-form, parasitic-inclusive small-signal model of the inverting buck-boost converter, with the characteristic frequencies of the three operating modes tabulated (Chapter~II);
+    \item a closed-form, parasitic-inclusive small-signal model of the inverting buck-boost converter, with the characteristic frequencies of the three operating modes tabulated (Chapter~III);
     \item the circuit design of the dual-channel conditioning stage, the variable sawtooth generator and the Narrow Pulse Generator, with the design equations for $F_m$, $K_{ff,v}$, $K_{ff,i}$ and the slew-rate bound (Chapter~III);
     \item a Type-III compensator and the analytical upper bound on $\gamma$ that preserves the boost-mode phase margin (Chapter~III);
     \item MATLAB/Simulink models of the Classical, Single ASHC and Dual ASHC converters, together with Bode, line-step, load-step and regulation results (Chapter~IV);
@@ -151,9 +151,9 @@ This thesis is organized into five chapters that move from theoretical modelling
 
 \textbf{Chapter I} introduces the motivation for high-performance DC-DC buck-boost power conversion, states the research gap and the problem, lists the objectives with their targets, and defines the scope, contributions and limitations.
 
-\textbf{Chapter II} presents a literature review of RHPZ mitigation techniques and derives the parasitic-inclusive State-Space Averaging (SSA) model and small-signal transfer functions ($G_{vd}(s)$, $G_{vg}(s)$, and $Z_{out}(s)$) of the CCM inverting buck-boost converter.
+\textbf{Chapter II} presents the background and a literature review of RHPZ mitigation techniques, including recent work, summarizes the device, topology and control technologies behind the study, lists the standards that frame a hardware realization, and positions the proposed work against the reviewed methods.
 
-\textbf{Chapter III} details the circuit architecture and mathematical design of the proposed Dual ASHC scheme, including the dual-channel signal conditioning stage, variable sawtooth height generator, TL494 Narrow Pulse Generator (NPG), Type-III compensator synthesis, and analytical stability bounds on the load-channel gain $\gamma$.
+\textbf{Chapter III} derives the parasitic-inclusive State-Space Averaging (SSA) model and the small-signal transfer functions ($G_{vd}(s)$, $G_{vg}(s)$, and $Z_{out}(s)$) of the CCM inverting buck-boost converter, and then details the circuit architecture and mathematical design of the proposed Dual ASHC scheme, including the dual-channel signal conditioning stage, variable sawtooth height generator, TL494 Narrow Pulse Generator (NPG), Type-III compensator synthesis, and analytical stability bounds on the load-channel gain $\gamma$.
 
 \textbf{Chapter IV} describes the MATLAB/Simulink testbed and presents frequency-domain (Bode) and time-domain simulation results, benchmarking Classical BBC, Single ASHC, and Proposed Dual ASHC across line transients, load transients, and steady-state regulation.
 
