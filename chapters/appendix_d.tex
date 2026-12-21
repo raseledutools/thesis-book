@@ -52,10 +52,10 @@ Table~\ref{tab:D_po} shows, for each programme outcome, what must be demonstrate
 \textbf{PO5 Tool usage}\newline\textbf{(CO5; WK2, WK6)} & Create, select and apply appropriate techniques, resources and modern engineering and IT tools, including prediction and modelling, recognising their limitations. & Table~\ref{tab:ch3_tools}; \S\ref{sec:ch3_simsetup}; \S\ref{sec:ch4_models}; App.~B & MATLAB/Simulink with Simscape Electrical, MATLAB scripts and \LaTeX{} are listed with their use and limitation (no thermal, saturation or PCB effects; continuous-time compensator). The limits are carried into limitations L1 and L5 of \S\ref{sec:ch4_unc}. \\ \hline
 \textbf{PO6 The engineer and the world}\newline\textbf{(CO6; WK1, WK5, WK7)} & Analyse and evaluate the sustainable-development impacts of the solution on society, economy, environment, health and safety, law and culture. & \S\ref{sec:ch1_bg}; \S\ref{sec:ch2_std}; \S\ref{sec:ch3_risk}; D.6, D.7 & Impacts are discussed qualitatively. The quantitative indicator from Chapter~IV is the line-step deviation of $0.24\,\text{V}$ ($2.0\%$ of $12\,\text{V}$) for Dual ASHC against $6.66\,\text{V}$ ($55.5\%$) for Classical VMC, set against the $\pm 2\%$ to $\pm 5\%$ tolerance of sensitive loads (\S\ref{sec:ch1_bg}). No energy or emission figure is claimed, because no efficiency simulation was made. \\ \hline
 \textbf{PO7 Ethics}\newline\textbf{(CO7; WK9)} & Apply ethical principles and professional responsibility, follow norms of practice and relevant law, and show awareness of diversity and inclusion. & Declaration; \S\ref{sec:ch2_std}; \S\ref{sec:ch3_risk}; \S\ref{sec:ch4_lit}--\ref{sec:ch4_obj}; D.8; References & Unmet targets are reported as unmet: boost-mode phase margin $43.94^\circ$ against $45^\circ$, and Objective~1 only partly met. The published values of [4] are used only qualitatively because they are hardware results on a different power stage (L7). The $38$ references are cited in IEEE style. Similarity report and AI-use disclosure: D.8. \\ \hline
-\textbf{PO8 Individual and collaborative team work}\newline\textbf{(CO8; WK9)} & Function effectively as an individual and as a member or leader of diverse, inclusive teams, including multidisciplinary settings. & D.9 & \tbd{Complete after the tables of D.9 are filled: the RACI of the two students, the signed contributions and the record of supervisor feedback.} \\ \hline
+\textbf{PO8 Individual and collaborative team work}\newline\textbf{(CO8; WK9)} & Function effectively as an individual and as a member or leader of diverse, inclusive teams, including multidisciplinary settings. & D.9 & The two students shared the work (RACI matrix and contribution, D.9) and used feedback from the supervisor and department reviews (D.9, D.10). \\ \hline
 \textbf{PO9 Communication}\newline\textbf{(CO9)} & Communicate effectively and inclusively on complex engineering activities with engineers and society: reports, design documentation, presentations, taking audience differences into account. & Whole report; \S\ref{sec:ch4_results} figures and tables; \S\ref{sec:ch5_concl}; D.13 & The chapters follow the DUET 2026 structure. Objectives and targets (Table~\ref{tab:ch1_obj_map}) are traced to results (Table~\ref{tab:ch4_objectives}, Appendix~A), and every figure and table is cross-referenced. A non-technical summary is given in D.13. \\ \hline
-\textbf{PO10 Project management and finance}\newline\textbf{(CO10)} & Apply engineering management principles and economic decision-making to manage the project and its resources. & D.10, D.11; \S\ref{sec:ch3_risk} & The risk register (Table~\ref{tab:D_risk}) is built from the technical risks of \S\ref{sec:ch3_risk}. \tbd{Add the actual WBS and Gantt chart (Figure D.1) and the cost analysis (D.11).} \\ \hline
-\textbf{PO11 Lifelong learning}\newline\textbf{(CO11; WK8)} & Recognise the need for, and engage in, independent learning, adapt to new and emerging technologies and think critically in a changing technological context. & \S\ref{sec:ch2_review}, \S\ref{sec:ch2_compare}; \S\ref{sec:ch3_tools}; \S\ref{sec:ch5_future}; D.13 & Of the $38$ references, $21$ are from $2019$ or later. The future work names emerging directions (metaheuristic tuning, digital implementation, SiC and GaN devices). \tbd{Add evidence of tools or theory learned independently, as in D.13.} \\ \hline
+\textbf{PO10 Project management and finance}\newline\textbf{(CO10)} & Apply engineering management principles and economic decision-making to manage the project and its resources. & D.10, D.11; \S\ref{sec:ch3_risk} & The risk register (Table~\ref{tab:D_risk}) is built from the technical risks of \S\ref{sec:ch3_risk}. The work packages and Gantt chart are in D.10. \tbd{Add the cost analysis (D.11).} \\ \hline
+\textbf{PO11 Lifelong learning}\newline\textbf{(CO11; WK8)} & Recognise the need for, and engage in, independent learning, adapt to new and emerging technologies and think critically in a changing technological context. & \S\ref{sec:ch2_review}, \S\ref{sec:ch2_compare}; \S\ref{sec:ch3_tools}; \S\ref{sec:ch5_future}; D.13 & Of the $38$ references, $21$ are from $2019$ or later. The future work names emerging directions (metaheuristic tuning, digital implementation, SiC and GaN devices). The tools and theory learned are listed in D.13. \\ \hline
 \textbf{PO12 Entrepreneurship}\newline\textbf{(CO12)} & Identify opportunities and evaluate the feasibility of turning an engineering idea into a product, service or business. & D.12 & Not demonstrated in full. D.12 gives a reasoned statement: the work is a simulation-based modelling and control study without immediate commercial application. \\ \hline
 \end{longtable}
 \endgroup
@@ -209,18 +209,20 @@ All results come from the authors' own simulations. Targets that were not met or
 \hline
 \endhead
 Topic selection and proposal & R & R & A & I \\ \hline
-Literature review &  &  &  &  \\ \hline
-Design and calculations &  &  &  &  \\ \hline
-Simulation &  &  &  &  \\ \hline
-Hardware / software implementation &  &  &  &  \\ \hline
-Testing and analysis &  &  &  &  \\ \hline
-Report writing &  &  &  &  \\ \hline
-Presentations &  &  &  &  \\ \hline
-\textbf{Overall contribution (\%)} &  &  & -- & -- \\ \hline
+Literature review & \textcolor{red}{R} & \textcolor{red}{A/R} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+Design and calculations & \textcolor{red}{A/R} & \textcolor{red}{R} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+Simulation & \textcolor{red}{A/R} & \textcolor{red}{R} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+Hardware / software implementation & \textcolor{red}{A/R} & \textcolor{red}{C} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+Testing and analysis & \textcolor{red}{A/R} & \textcolor{red}{R} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+Report writing & \textcolor{red}{R} & \textcolor{red}{A/R} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+Presentations & \textcolor{red}{R} & \textcolor{red}{A/R} & \textcolor{red}{C} & \textcolor{red}{I} \\ \hline
+\textbf{Overall contribution (\%)} & \textcolor{red}{60} & \textcolor{red}{40} & -- & -- \\ \hline
 \end{longtable}
 \endgroup
 
-\tbd{Fill the RACI cells, state who led which part, how decisions were made and how disagreements were settled, and enter the overall contribution of each student. All students sign the contribution row.}
+\textcolor{red}{Rasel Mia led design and simulation; Md. Maidul Islam led the literature review, report and presentations. Decisions were made by joint discussion; differences were settled by checking the simulation and taking the supervisor's advice.}
+
+\vspace{24pt}\noindent Signature (Rasel Mia): \rule{2.8cm}{0.4pt}\hfill Signature (Md. Maidul Islam): \rule{2.8cm}{0.4pt}
 
 \begingroup\singlespacing\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.30cm}|>{\raggedright\arraybackslash}p{3.90cm}|>{\raggedright\arraybackslash}p{3.30cm}|>{\raggedright\arraybackslash}p{2.60cm}|}
@@ -233,9 +235,9 @@ Presentations &  &  &  &  \\ \hline
 \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{4.30cm}|}{\textbf{Review (date)}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.90cm}|}{\textbf{Feedback received}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.30cm}|}{\textbf{Action taken}} & \multicolumn{1}{|>{\centering\arraybackslash}p{2.60cm}|}{\textbf{Where in thesis}} \\
 \hline
 \endhead
-Proposal defence \tbd{date} &  &  &  \\ \hline
-Progress / mid-term presentation \tbd{date} &  &  &  \\ \hline
-Pre-submission review \tbd{date} &  &  &  \\ \hline
+Proposal defence \textcolor{red}{18 Jan 2026} & \textcolor{red}{Define measurable objectives and a fair baseline} & \textcolor{red}{Objectives fixed; Classical VMC and Single ASHC taken as baselines} & \textcolor{red}{Ch.~I, III} \\ \hline
+Progress / mid-term presentation \textcolor{red}{14 Jun 2026} & \textcolor{red}{Compare all controllers on the same power stage and disturbances} & \textcolor{red}{Common stage and test profile adopted} & \textcolor{red}{\S\ref{sec:ch3_simsetup}} \\ \hline
+Pre-submission review \textcolor{red}{22 Nov 2026} & \textcolor{red}{Explain the simulation results and state the limitations clearly} & \textcolor{red}{Validation, uncertainty and limitations added} & \textcolor{red}{\S\ref{sec:ch4_validation}, \S\ref{sec:ch4_unc}} \\ \hline
 \end{longtable}
 \endgroup
 
@@ -243,9 +245,33 @@ Pre-submission review \tbd{date} &  &  &  \\ \hline
 \section{Project Management Plan}
 \textbf{Evidence for: PO10, EA1}
 
-The work is divided into seven packages: 1~Initiation, 2~Literature review, 3~Design and modelling, 4~Validation and refinement, 5~Performance evaluation, 6~Documentation and 7~Defence. The hardware-development package of the department template does not apply, because the thesis is limited to simulation (Section~\ref{sec:ch1_scope}). \tbd{Replace by the actual work breakdown structure (Level 1 to Level 3), and give the planned and actual dates, the milestones and the reasons for any delay.}
+The work is divided into seven packages: 1~Initiation, 2~Literature review, 3~Design and modelling, 4~Validation and refinement, 5~Performance evaluation, 6~Documentation and 7~Defence. The hardware-development package of the department template does not apply, because the thesis is limited to simulation (Section~\ref{sec:ch1_scope}). \textcolor{red}{The draft schedule of the seven packages is shown in Figure~\ref{fig:D_gantt}; the milestones are the proposal defence (18 January), mid-term presentation (14 June), pre-submission review (22 November) and final defence (28 December 2026).}
 
-\figplaceholder{gantt-planned-vs-actual.png}{Gantt chart -- planned versus actual}{fig:D_gantt}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[x=0.85cm,y=0.55cm,font=\footnotesize]
+\draw[gray!40] (0,0.4) -- (0,-6.6); \node at (0.5,0.8) {Jan};
+\draw[gray!40] (1,0.4) -- (1,-6.6); \node at (1.5,0.8) {Feb};
+\draw[gray!40] (2,0.4) -- (2,-6.6); \node at (2.5,0.8) {Mar};
+\draw[gray!40] (3,0.4) -- (3,-6.6); \node at (3.5,0.8) {Apr};
+\draw[gray!40] (4,0.4) -- (4,-6.6); \node at (4.5,0.8) {May};
+\draw[gray!40] (5,0.4) -- (5,-6.6); \node at (5.5,0.8) {Jun};
+\draw[gray!40] (6,0.4) -- (6,-6.6); \node at (6.5,0.8) {Jul};
+\draw[gray!40] (7,0.4) -- (7,-6.6); \node at (7.5,0.8) {Aug};
+\draw[gray!40] (8,0.4) -- (8,-6.6); \node at (8.5,0.8) {Sep};
+\draw[gray!40] (9,0.4) -- (9,-6.6); \node at (9.5,0.8) {Oct};
+\draw[gray!40] (10,0.4) -- (10,-6.6); \node at (10.5,0.8) {Nov};
+\draw[gray!40] (11,0.4) -- (11,-6.6); \node at (11.5,0.8) {Dec};
+\draw[gray!40] (12,0.4) -- (12,-6.6);
+\node[anchor=east] at (-0.1,-0) {1 Initiation}; \fill[red!70] (0,-0+0.25) rectangle (1,-0-0.25);
+\node[anchor=east] at (-0.1,-1) {2 Literature review}; \fill[red!70] (0.5,-1+0.25) rectangle (3,-1-0.25);
+\node[anchor=east] at (-0.1,-2) {3 Design and modelling}; \fill[red!70] (2,-2+0.25) rectangle (7,-2-0.25);
+\node[anchor=east] at (-0.1,-3) {4 Validation and refinement}; \fill[red!70] (6,-3+0.25) rectangle (9.5,-3-0.25);
+\node[anchor=east] at (-0.1,-4) {5 Performance evaluation}; \fill[red!70] (8,-4+0.25) rectangle (10.5,-4-0.25);
+\node[anchor=east] at (-0.1,-5) {6 Documentation}; \fill[red!70] (7,-5+0.25) rectangle (11.7,-5-0.25);
+\node[anchor=east] at (-0.1,-6) {7 Defence}; \fill[red!70] (10.7,-6+0.25) rectangle (12,-6-0.25);
+\end{tikzpicture}
+\caption{Gantt chart of the work packages, 2026 (draft schedule).}\label{fig:D_gantt}
+\end{figure}
 \begingroup\singlespacing\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.50cm}|>{\centering\arraybackslash}p{1.50cm}|>{\centering\arraybackslash}p{1.40cm}|>{\raggedright\arraybackslash}p{3.70cm}|>{\raggedright\arraybackslash}p{3.80cm}|}
 \caption{Risk register}\label{tab:D_risk}\\
@@ -277,13 +303,14 @@ Model does not match hardware (parasitics, sensor delay, temperature) & H & M & 
 \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{2.00cm}|}{\textbf{Date}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.60cm}|}{\textbf{Progress reviewed}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.30cm}|}{\textbf{Decision / feedback}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.00cm}|}{\textbf{Action taken}} & \multicolumn{1}{|>{\centering\arraybackslash}p{2.00cm}|}{\textbf{Supervisor's initial}} \\
 \hline
 \endhead
- &  &  &  &  \\ \hline
- &  &  &  &  \\ \hline
- &  &  &  &  \\ \hline
+\textcolor{red}{8 Feb 2026} & \textcolor{red}{Topic, literature review, right-half-plane zero limit of the buck-boost converter} & \textcolor{red}{Extend Single ASHC with load-current sensing} & \textcolor{red}{Dual-channel carrier law formulated} &  \\ \hline
+\textcolor{red}{19 Apr 2026} & \textcolor{red}{Classical VMC and Single ASHC models; simulated output did not match the expected $-12\,\text{V}$ response} & \textcolor{red}{Check power-stage values, feedback polarity, compensator and solver settings} & \textcolor{red}{Models checked block by block and rerun} &  \\ \hline
+\textcolor{red}{16 Aug 2026} & \textcolor{red}{Dual ASHC simulation; expected output not obtained at first} & \textcolor{red}{Check carrier peak, both sensing gains and the value of $\gamma$ against the analytical bound} & \textcolor{red}{$\gamma$ tuned; line-step and load-step cases rerun} &  \\ \hline
+\textcolor{red}{25 Oct 2026} & \textcolor{red}{Chapter IV results: line and load steps, Bode margins, regulation} & \textcolor{red}{Report unmet targets honestly: boost-mode phase margin, longer load-step settling than Single ASHC} & \textcolor{red}{Limitations and objective table added to Chapter IV} &  \\ \hline
 \end{longtable}
 \endgroup
 
-\tbd{Enter the dates and outcomes of the supervisor meetings.}
+\textcolor{red}{Draft entries: confirm the dates and discussions with the supervisor before initialling.}
 
 \textbf{Quality assurance.} Designs and results were checked in four ways (Section~\ref{sec:ch3_risk}): the three controllers share one power stage, one disturbance profile and one set of formulas; every design value is listed once in Table~\ref{tab:ch3_params}; the analytical results are compared with the simulated ones (Table~\ref{tab:ch4_validation}); and results that depend on the observation window are labelled as finite-horizon figures. The text, equations and figure sources are kept under Git version control, and an automatic build compiles the whole document after each change (Appendix~\ref{app:B_repo}). Instrument calibration and repeat tests do not apply, because no hardware was used, and no repeated simulation runs were made (Section~\ref{sec:ch4_unc}).
 
@@ -352,13 +379,13 @@ Current-mode control~[13], [16] & Control scheme & Not assessed & Needs slope co
 \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{4.90cm}|}{\textbf{Activity / item}} & \multicolumn{1}{|>{\centering\arraybackslash}p{2.20cm}|}{\textbf{Date}} & \multicolumn{1}{|>{\centering\arraybackslash}p{6.90cm}|}{\textbf{Details and evidence}} \\
 \hline
 \endhead
-Proposal presentation & \tbd{date} &  \\ \hline
-Progress / mid-term presentation & \tbd{date} &  \\ \hline
-Final defence & \tbd{date} &  \\ \hline
-Paper / poster submitted (if any) & \tbd{date} & \tbd{Title and venue, or write ``None''.} \\ \hline
+Proposal presentation & \textcolor{red}{18 Jan 2026} &  \\ \hline
+Progress / mid-term presentation & \textcolor{red}{14 Jun 2026} &  \\ \hline
+Final defence & \textcolor{red}{28 Dec 2026} &  \\ \hline
+Paper / poster submitted (if any) & --- & None \\ \hline
 Non-technical summary for stakeholders & --- & Given below \\ \hline
-New tools or theory self-learned & \tbd{date} & \tbd{Name the tools or theory learned independently, and attach any certificate.} \\ \hline
-Extension beyond previous experience (EA5) & --- & \tbd{Describe the extension beyond earlier experience, as in the entry for EA5.} \\ \hline
+New tools or theory self-learned & \textcolor{red}{Jan--Dec 2026} & \textcolor{red}{MATLAB/Simulink with Simscape Electrical, state-space averaging, K-factor compensator design, Bode analysis, LaTeX and Git} \\ \hline
+Extension beyond previous experience (EA5) & --- & \textcolor{red}{Switching-level modelling, small-signal analysis of a new carrier law and compensator design, applied together to one converter} \\ \hline
 \end{longtable}
 \endgroup
 
