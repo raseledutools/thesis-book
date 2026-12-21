@@ -16,11 +16,38 @@ thesis-book/
   chapters/             ch1 to ch5 and appendix_a to appendix_d
   figures/ch2, ch3/     TikZ and pgfplots sources of the schematics and curves
   figures/ch4/          figures exported from the MATLAB/Simulink simulations
+  models/               Simulink models (.slx), saved in MATLAB R2016b format
   fonts/                Times New Roman and Liberation Serif font files
   .github/workflows/    automatic PDF build (LuaLaTeX through latexmk)
 \end{verbatim}}
 
-The Simulink models (Figures~\ref{fig:ch4_classical_simulink} to~\ref{fig:ch4_dual_ashc_simulink}) and the MATLAB scripts for the transfer functions and Bode plots are not stored in this repository. \tbd{Add the link or the deposit location of the .slx and .m files}
+The Simulink models (Figures~\ref{fig:ch4_classical_simulink} to~\ref{fig:ch4_dual_ashc_simulink}) are stored in the \texttt{models/} folder of the same repository. Each converter has one model for the line-step test and one for the load-step test (Table~\ref{tab:B_models}). All six files were saved in MATLAB R2016b. The MATLAB scripts for the transfer functions and Bode plots are not stored in this repository. \tbd{Add the link or the deposit location of the .m files}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Simulink models in the \texttt{models/} folder.}
+    \label{tab:B_models}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{5.4cm}|}{\textbf{File}} & \multicolumn{1}{|>{\centering\arraybackslash}p{4.0cm}|}{\textbf{Converter}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.6cm}|}{\textbf{Test}} \\
+        \hline
+        \texttt{model\_classical\_bbc.slx} & Classical BBC & Line step $10 \to 14\,\text{V}$ \\
+        \hline
+        \texttt{load\_classical.slx} & Classical BBC & Load step $20 \to 10\,\Omega$ \\
+        \hline
+        \texttt{model\_single\_ashc.slx} & Single ASHC & Line step $10 \to 14\,\text{V}$ \\
+        \hline
+        \texttt{load\_single.slx} & Single ASHC & Load step $20 \to 10\,\Omega$ \\
+        \hline
+        \texttt{model\_dual\_ashc.slx} & Dual ASHC & Line step $10 \to 14\,\text{V}$ \\
+        \hline
+        \texttt{load\_dual.slx} & Dual ASHC & Load step $20 \to 10\,\Omega$ \\
+        \hline
+    \end{tabular}
+\end{table}
 
 \section{Software And Versions}
 \label{app:B_soft}
@@ -54,7 +81,7 @@ The results of Chapter~IV are obtained as follows.
     \item Build the three converter models of Figures~\ref{fig:ch4_classical_simulink}, \ref{fig:ch4_single_ashc_simulink} and~\ref{fig:ch4_dual_ashc_simulink} with the parameters of Table~\ref{tab:ch3_params}: $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$, $f_s = 200\,\text{kHz}$, $V_{DD} = 15\,\text{V}$, $C_{11} = 1\,\text{nF}$ and $\beta = 1.83$.
     \item For the Dual ASHC model use the carrier-peak law of Equation~\eqref{eq:ch3_vpeak_dual} with $K_{saw} = 2.68\,\text{V/V}$, $\alpha = 1.0$ and $\gamma = 0.10$. Single ASHC is the same model with $\gamma = 0$.
     \item Use the Type-III compensator of Equation~\eqref{eq:ch3_sim_tf}, the feedback gain $H = 0.2083$ and $V_{ref} = 2.5\,\text{V}$ (Table~\ref{tab:ch3_params}).
-    \item Run each simulation for $40\,\text{ms}$ with the variable-step solver set to automatic selection and apply the disturbance at $t = 20\,\text{ms}$ (Table~\ref{tab:ch4_sim_setup}): the line step $10\,\text{V} \to 14\,\text{V}$ at $R = 10\,\Omega$, and the load step $20\,\Omega \to 10\,\Omega$ at $V_{in} = 12\,\text{V}$. The settings in the Dual ASHC model are: relative tolerance $10^{-3}$ and automatic absolute tolerance and maximum step size (Simulink); relative tolerance $10^{-3}$, absolute tolerance $10^{-6}$ and minimum step $10^{-9}$ (Simscape solver configuration).
+    \item Run each simulation for $40\,\text{ms}$ with the variable-step solver set to automatic selection and apply the disturbance at $t = 20\,\text{ms}$ (Table~\ref{tab:ch4_sim_setup}): the line step $10\,\text{V} \to 14\,\text{V}$ at $R = 10\,\Omega$, and the load step $20\,\Omega \to 10\,\Omega$ at $V_{in} = 12\,\text{V}$. The settings read from the saved model files are the same in all six models: Simulink variable-step solver with automatic selection, relative tolerance $10^{-3}$, automatic absolute tolerance and automatic minimum step, stop time $40\,\text{ms}$; Simscape solver configuration with relative tolerance $10^{-3}$, absolute tolerance $10^{-6}$ and minimum step $10^{-9}$. The only difference is the maximum step size: it is automatic in the Single ASHC and Dual ASHC models and $10^{-6}\,\text{s}$ in the two Classical BBC models.
     \item Read the peak deviation and the $\pm 2\%$ settling time with Equations~\eqref{eq:ch4_peak_dev} and~\eqref{eq:ch4_settling_time}, and the regulation figures with Equations~\eqref{eq:ch4_line_reg} to~\eqref{eq:ch4_load_reg}, from the $V_{in}$ sweep of $10$ to $14\,\text{V}$ in $1\,\text{V}$ steps and the load sweep of $0.6$ to $1.2\,\text{A}$.
     \item Compute the loop gain $T_1(s)$ at $V_{in} = 14$, $12$ and $10\,\text{V}$ from the small-signal model and read the crossover frequency and phase margin (Table~\ref{tab:ch4_stability_margins}).
     \item Compare the model values of $D$ and $V_p$ with the simulated values as in Table~\ref{tab:ch4_validation} and Appendix~\ref{app:A_check}.
