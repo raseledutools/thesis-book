@@ -21,7 +21,7 @@ thesis-book/
   .github/workflows/    automatic PDF build (LuaLaTeX through latexmk)
 \end{verbatim}}
 
-The Simulink models (Figures~\ref{fig:ch4_classical_simulink} to~\ref{fig:ch4_dual_ashc_simulink}) are stored in the \texttt{models/} folder of the same repository. Each converter has one model for the line-step test and one for the load-step test (Table~\ref{tab:B_models}). All six files were saved in MATLAB R2016b. The MATLAB scripts for the transfer functions and Bode plots are not stored in this repository. \tbd{Add the link or the deposit location of the .m files}
+The Simulink models (Figures~\ref{fig:ch4_classical_simulink} to~\ref{fig:ch4_dual_ashc_simulink}) are stored in the \texttt{models/} folder of the same repository. Each converter has one model for the line-step test and one for the load-step test (Table~\ref{tab:B_models}). All six files were saved in MATLAB R2016b. The MATLAB scripts for the transfer functions and Bode plots are not stored in this repository. They can be obtained from the authors on request.
 
 \begin{table}[!htbp]
     \centering
@@ -65,7 +65,7 @@ The Simulink models (Figures~\ref{fig:ch4_classical_simulink} to~\ref{fig:ch4_du
         \hline
         MATLAB 9.1, Simulink 8.8, Simscape 4.1, Simscape Electronics 2.10 and Simscape Power Systems 6.6 & R2016b & Switching-level models of the three converters, transfer functions, K-factor design, Bode plots (Section~\ref{sec:ch3_tools}) \\
         \hline
-        LuaLaTeX through latexmk & \tbd{TeX Live year} & Typesetting; built automatically by the workflow in \texttt{.github/workflows} \\
+        LuaLaTeX through latexmk & TeX Live (latest release available to the workflow; the version is printed in the build log) & Typesetting; built automatically by the workflow in \texttt{.github/workflows} \\
         \hline
         TikZ, circuitikz and pgfplots & pgfplots compatibility level 1.18 & Schematics, timing diagrams and analytical curves \\
         \hline
