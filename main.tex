@@ -41,7 +41,8 @@
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage[table]{xcolor}
-\definecolor{tblhead}{HTML}{D9E2F3}% light blue-grey table header
+\definecolor{tblhead}{HTML}{D9D9D9}% grey table header (DUET template)
+\setlength{\arrayrulewidth}{0.6pt}% darker table grid as in the template
 \definecolor{tblsub}{HTML}{F2F4F8}% very light sub-header row
 \setlength{\extrarowheight}{2.5pt}
 \usepackage[expansion=false]{microtype}% no per-line font-size stretching: every line stays exactly 12pt
@@ -57,7 +58,7 @@
 \usepackage{adjustbox}
 \usepackage{rotating}
 \usepackage{fancyhdr}
-\usepackage[font=normalsize,labelfont=rm,justification=centering,labelsep=colon]{caption}
+\usepackage[font={normalsize,bf},labelfont=bf,justification=centering,labelsep=colon]{caption}
 \usepackage[titles]{tocloft}
 \usepackage[hidelinks]{hyperref}
 
@@ -86,12 +87,14 @@
 \renewcommand{\cftlottitlefont}{\hfill\fontsize{16}{19}\selectfont\bfseries}
 \renewcommand{\cftafterlottitle}{\hfill}
 \renewcommand{\cftchappresnum}{CHAPTER }
-\setlength{\cftchapnumwidth}{7.2em}
-\renewcommand{\cftchapfont}{\normalfont\fontsize{14}{17}\selectfont}
+\setlength{\cftchapnumwidth}{6.9em}
+\renewcommand{\cftchapfont}{\normalfont\fontsize{12}{15}\selectfont}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-\renewcommand{\cftchappagefont}{\normalfont\fontsize{14}{17}\selectfont}
-\setlength{\cftsecindent}{0pt}\setlength{\cftsecnumwidth}{3em}
-\setlength{\cftsubsecindent}{3em}\setlength{\cftsubsecnumwidth}{3.5em}
+\renewcommand{\cftchappagefont}{\normalfont\fontsize{12}{15}\selectfont}
+\setlength{\cftsecindent}{1.3em}\setlength{\cftsecnumwidth}{2.4em}
+\setlength{\cftsubsecindent}{3.7em}\setlength{\cftsubsecnumwidth}{3.0em}
+\renewcommand{\cftdotsep}{1.2}\renewcommand{\cftchapdotsep}{\cftdotsep}\renewcommand{\cftsecdotsep}{\cftdotsep}\renewcommand{\cftsubsecdotsep}{\cftdotsep}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftsecdotsep}}\renewcommand{\cftsubsecleader}{\cftdotfill{\cftsubsecdotsep}}
 \renewcommand{\cftfigpresnum}{Figure }\renewcommand{\cftfigaftersnum}{:}
 \setlength{\cftfignumwidth}{6em}\setlength{\cftfigindent}{0pt}
 \setlength{\cftbeforefigskip}{2pt}
