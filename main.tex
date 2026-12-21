@@ -185,4 +185,23 @@
 \addcontentsline{toc}{chapter}{References}
 \input{reference}
 
+% --- Appendices (DUET 2026 format): APPENDIX A ... D, 16 pt bold centred CAPITAL heading,
+%     sections numbered A.1, D.1 ..., floats numbered Figure A.1, Table D.1 ... ---
+\clearpage
+\appendix
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\fontsize{16}{20}\selectfont APPENDIX \thechapter}{-6pt}{\fontsize{16}{20}\selectfont}
+% Contents: "APPENDIX A" instead of "CHAPTER " for the entries that follow
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{APPENDIX }}
+
+\include{chapters/appendix_a}
+\include{chapters/appendix_b}
+\include{chapters/appendix_c}
+\include{chapters/appendix_d}
+
 \end{document}

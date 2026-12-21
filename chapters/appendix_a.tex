@@ -1,0 +1,103 @@
+
+\chapter{ADDITIONAL RESULTS, FIGURES AND TABLES}
+\label{app:A}
+This appendix holds derived values and worked checks that support Chapter~IV but are too detailed for the main text. No new simulation was run for it. Every value below is either taken from a table of Chapters~II to~IV or computed from those tables by the arithmetic shown, and a percentage computed here uses the rounded values printed in the source table.
+
+\section{Relative Performance Of Dual ASHC}
+\label{app:A_rel}
+Table~\ref{tab:A_relative} expresses the metrics of Table~\ref{tab:ch4_direct_comparison} as differences between the proposed Dual ASHC and the other two controllers. The two entries in which Dual ASHC is not the best of the three are kept in the table: its load-step settling time is longer than that of Single ASHC, and its load regulation in mV/A is slightly worse than that of Classical VMC.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Dual ASHC compared with Classical VMC and Single ASHC (derived from Table~\ref{tab:ch4_direct_comparison}).}
+    \label{tab:A_relative}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{2.35cm}|>{\centering\arraybackslash}p{2.35cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Metric} & \textbf{Classical VMC} & \textbf{Single ASHC} & \textbf{Dual ASHC} & \textbf{Dual vs Classical} & \textbf{Dual vs Single} \\
+        \hline
+        Peak line-step deviation, $10 \to 14\,\text{V}$ (V) & $6.66$ & $0.99$ & $0.24$ & $96.4\%$ lower & $75.8\%$ lower \\
+        \hline
+        Same, as a share of $12\,\text{V}$ & $55.50\%$ & $8.25\%$ & $2.00\%$ & --- & --- \\
+        \hline
+        $\pm 2\%$ line-step settling time (ms) & $>20$ & $13.70$ & $2.07$ & not computable & $84.9\%$ shorter \\
+        \hline
+        Peak load-step deviation, $20 \to 10\,\Omega$ (V) & $0.68$ & $0.75$ & $0.51$ & $24.3\%$ lower$^{\dagger}$ & $32.0\%$ lower \\
+        \hline
+        $\pm 2\%$ load-step settling time (ms) & $8.32$ & $3.20$ & $7.35$ & $11.7\%$ shorter & $129.7\%$ longer \\
+        \hline
+        Line regulation (mV/V) & $525.30$ & $54.91$ & $0.71$ & $99.9\%$ lower & $98.7\%$ lower \\
+        \hline
+        Load regulation (mV/A) & $114.5$ & $526.4$ & $121.3$ & $5.9\%$ higher & $77.0\%$ lower \\
+        \hline
+    \end{tabular}
+
+    \vspace{4pt}
+    \footnotesize $^{\dagger}$ Value reported in Section~\ref{sec:ch4_obj}. The rounded entries printed here ($0.68\,\text{V}$ and $0.51\,\text{V}$) give $25.0\%$.
+\end{table}
+
+\section{Worked Check Of The Duty-Cycle And Carrier-Peak Values}
+\label{app:A_check}
+Table~\ref{tab:A_worked} repeats, with the arithmetic shown, the analytical entries of Table~\ref{tab:ch4_validation}. The ideal duty cycle follows from Equation~\eqref{eq:ch2_ideal_ratio} with $|V_{out}| = 12\,\text{V}$, that is $D = |V_{out}|/(|V_{out}| + V_{in})$. The carrier peak follows from Equation~\eqref{eq:ch3_vpeak_dual} with $K_{saw} = 2.68\,\text{V/V}$, $V_{DD} = 15\,\text{V}$, $\alpha = 1.0$, $\gamma = 0.10$ and $|I_{out}| = 1.2\,\text{A}$, so that $\gamma |I_{out}| = 0.12\,\text{V}$.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Arithmetic behind the analytical values of Table~\ref{tab:ch4_validation}.}
+    \label{tab:A_worked}
+    \small
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\centering\arraybackslash}p{3.1cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{1.7cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Operating point} & \textbf{Ideal $D$} & \textbf{$D$} & \textbf{Carrier peak $V_p$} & \textbf{$V_p$} \\
+        \hline
+        Buck, $V_{in} = 14\,\text{V}$ & $\dfrac{12}{12 + 14}$ & $0.462$ & $2.68\,(15 - 14 + 0.12)$ & $3.00\,\text{V}$ \\
+        \hline
+        Nominal, $V_{in} = 12\,\text{V}$ & $\dfrac{12}{12 + 12}$ & $0.500$ & $2.68\,(15 - 12 + 0.12)$ & $8.36\,\text{V}$ \\
+        \hline
+        Boost, $V_{in} = 10\,\text{V}$ & $\dfrac{12}{12 + 10}$ & $0.545$ & $2.68\,(15 - 10 + 0.12)$ & $13.72\,\text{V}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The sensitivity figures of Section~\ref{sec:ch4_unc} use the same equation. The derivative with respect to the load-channel gain is $\partial V_p/\partial\gamma = K_{saw}|I_{out}| = 2.68 \times 1.2 = 3.2\,\text{V}$ per unit of $\gamma$. A change of $\pm 0.02$ in $\gamma$ therefore moves $V_p$ by $\pm 0.064\,\text{V}$, which is $\pm 2.1\%$ of the buck-mode peak ($3.00\,\text{V}$) and $\pm 0.5\%$ of the boost-mode peak ($13.72\,\text{V}$).
+
+\section{Traceability Of Requirements To Results}
+\label{app:A_trace}
+Table~\ref{tab:A_trace} links each requirement and the two constraints that Chapter~IV tests to the result that tests it. Requirement R4 is shown as not met in the boost mode, as it is in Table~\ref{tab:ch4_objectives}.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Requirements of Table~\ref{tab:ch3_requirements} and the results that test them.}
+    \label{tab:A_trace}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{5.9cm}|>{\centering\arraybackslash}p{1.9cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{ID} & \textbf{Requirement} & \textbf{Result} & \textbf{Status} \\
+        \hline
+        R1 & Input range $10$--$14\,\text{V}$ & Operating points at $14$, $12$ and $10\,\text{V}$ (Table~\ref{tab:ch4_stability_margins}); regulation sweep from $10$ to $14\,\text{V}$ (Section~\ref{sec:ch4_reg}) & Covered \\
+        \hline
+        R2 & Output $-12\,\text{V}$ & Line regulation of Dual ASHC $0.71\,\text{mV/V}$ (Table~\ref{tab:ch4_direct_comparison}) & Covered \\
+        \hline
+        R3 & Nominal load and $20 \to 10\,\Omega$ step & Load step applied at $20\,\text{ms}$ (Section~\ref{sec:ch4_load}) & Covered \\
+        \hline
+        R4 & $\text{PM} \ge 45^\circ$, all modes stable & $50.32^\circ$ (buck), $50.58^\circ$ (nominal), $43.94^\circ$ (boost); all three modes stable (Table~\ref{tab:ch4_stability_margins}) & Boost: not met, short by $1.06^\circ$ \\
+        \hline
+        R5 & Line-step peak at least $50\%$ below Classical VMC & $0.24\,\text{V}$ against $6.66\,\text{V}$ ($96.4\%$ lower) & Met \\
+        \hline
+        R6 & Load-step peak at least $20\%$ below Classical VMC & $0.51\,\text{V}$ against $0.68\,\text{V}$ ($24.3\%$ lower) & Met \\
+        \hline
+        R7 & Line-step settling shorter than Single ASHC & $2.07\,\text{ms}$ against $13.70\,\text{ms}$ & Met \\
+        \hline
+        R8 & Load regulation within $1\%$ & $0.61\%$ over a $20\,\text{ms}$ window & Met \\
+        \hline
+        C1 & One MOSFET, one diode, $f_s = 200\,\text{kHz}$ & Kept in all three models (Table~\ref{tab:ch4_objectives}) & Met \\
+        \hline
+        C5 & Simulation only, no hardware & No prototype built (Section~\ref{sec:ch4_exp}) & Met \\
+        \hline
+    \end{tabular}
+\end{table}

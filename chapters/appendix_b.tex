@@ -1,0 +1,98 @@
+
+\chapter{SOURCE CODE AND REPRODUCIBILITY NOTES}
+\label{app:B}
+This appendix states where the sources of the thesis are kept, which software was used, how the simulations of Chapter~IV are set up again, and where each design equation is found. The thesis is a simulation study, so the reproducible items are the Simulink models, the MATLAB scripts and the parameter values. No datasheet is reproduced.
+
+\section{Repository And Folder Structure}
+\label{app:B_repo}
+The text, schematics and figures of the thesis are kept in a Git repository at \href{https://github.com/raseledutools/thesis-book}{github.com/raseledutools/thesis-book}. The folder structure is:
+
+{\small\singlespacing
+\begin{verbatim}
+thesis-book/
+  main.tex              main file: page set-up, headings, chapter list
+  frontmatter.tex       cover, title page, declaration, abstract, contents
+  reference.tex         references (IEEE style, numbered)
+  chapters/             ch1 to ch5 and appendix_a to appendix_d
+  figures/ch2, ch3/     TikZ and pgfplots sources of the schematics and curves
+  figures/ch4/          figures exported from the MATLAB/Simulink simulations
+  fonts/                Times New Roman and Liberation Serif font files
+  .github/workflows/    automatic PDF build (LuaLaTeX through latexmk)
+\end{verbatim}}
+
+The Simulink models (Figures~\ref{fig:ch4_classical_simulink} to~\ref{fig:ch4_dual_ashc_simulink}) and the MATLAB scripts for the transfer functions and Bode plots are not stored in this repository. \tbd{Add the link or the deposit location of the .slx and .m files}
+
+\section{Software And Versions}
+\label{app:B_soft}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Software used and its role.}
+    \label{tab:B_software}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Software} & \textbf{Version} & \textbf{Role} \\
+        \hline
+        MATLAB, Simulink and Simscape Electrical & \tbd{release} & Switching-level models of the three converters, transfer functions, K-factor design, Bode plots (Section~\ref{sec:ch3_tools}) \\
+        \hline
+        LuaLaTeX through latexmk & \tbd{TeX Live year} & Typesetting; built automatically by the workflow in \texttt{.github/workflows} \\
+        \hline
+        TikZ, circuitikz and pgfplots & pgfplots compatibility level 1.18 & Schematics, timing diagrams and analytical curves \\
+        \hline
+        Times New Roman font files (Liberation Serif if absent) & as bundled in \texttt{fonts/} & Text font required by the DUET template \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Steps To Reproduce The Key Results}
+\label{app:B_steps}
+The results of Chapter~IV are obtained as follows.
+\begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
+    \item Build the three converter models of Figures~\ref{fig:ch4_classical_simulink}, \ref{fig:ch4_single_ashc_simulink} and~\ref{fig:ch4_dual_ashc_simulink} with the parameters of Table~\ref{tab:ch3_params}: $L = 150\,\mu\text{H}$, $C = 470\,\mu\text{F}$, $f_s = 200\,\text{kHz}$, $V_{DD} = 15\,\text{V}$, $C_{11} = 1\,\text{nF}$ and $\beta = 1.83$.
+    \item For the Dual ASHC model use the carrier-peak law of Equation~\eqref{eq:ch3_vpeak_dual} with $K_{saw} = 2.68\,\text{V/V}$, $\alpha = 1.0$ and $\gamma = 0.10$. Single ASHC is the same model with $\gamma = 0$.
+    \item Use the Type-III compensator of Equation~\eqref{eq:ch3_sim_tf}, the feedback gain $H = 0.2083$ and $V_{ref} = 2.5\,\text{V}$ (Table~\ref{tab:ch3_params}).
+    \item Run each simulation for $40\,\text{ms}$ with the variable-step stiff solver and apply the disturbance at $t = 20\,\text{ms}$ (Table~\ref{tab:ch4_sim_setup}): the line step $10\,\text{V} \to 14\,\text{V}$ at $R = 10\,\Omega$, and the load step $20\,\Omega \to 10\,\Omega$ at $V_{in} = 12\,\text{V}$. \tbd{State the solver name and tolerances}
+    \item Read the peak deviation and the $\pm 2\%$ settling time with Equations~\eqref{eq:ch4_peak_dev} and~\eqref{eq:ch4_settling_time}, and the regulation figures with Equations~\eqref{eq:ch4_line_reg} to~\eqref{eq:ch4_load_reg}, from the $V_{in}$ sweep of $10$ to $14\,\text{V}$ in $1\,\text{V}$ steps and the load sweep of $0.6$ to $1.2\,\text{A}$.
+    \item Compute the loop gain $T_1(s)$ at $V_{in} = 14$, $12$ and $10\,\text{V}$ from the small-signal model and read the crossover frequency and phase margin (Table~\ref{tab:ch4_stability_margins}).
+    \item Compare the model values of $D$ and $V_p$ with the simulated values as in Table~\ref{tab:ch4_validation} and Appendix~\ref{app:A_check}.
+\end{enumerate}
+To rebuild this document, run \texttt{latexmk -lualatex main.tex} in the repository folder.
+
+\section{Design-Equation Index}
+\label{app:B_eq}
+No code listing is reproduced, because the design is defined by the equations of Chapters~II and~III. Table~\ref{tab:B_equations} shows where each design equation is found.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Index of the design equations.}
+    \label{tab:B_equations}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{7.2cm}|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.6cm}|}
+        \hline
+        \rowcolor{tblhead} \textbf{Quantity} & \textbf{Equation} & \textbf{Section} \\
+        \hline
+        Ideal conversion ratio and non-ideal ratio & \eqref{eq:ch2_ideal_ratio}, \eqref{eq:ch2_m_nonideal} & \ref{sec:ch3_model} \\
+        \hline
+        Control-to-output transfer function $G_{vd}(s)$ and RHP zero & \eqref{eq:ch2_Gvd}, \eqref{eq:ch2_wzrhp} & \ref{sec:ch3_model} \\
+        \hline
+        Line-to-output $G_{vg}(s)$ and output impedance $Z_{out}(s)$ & \eqref{eq:ch2_Gvg}, \eqref{eq:ch2_Zout} & \ref{sec:ch3_model} \\
+        \hline
+        Carrier-peak law of Dual ASHC & \eqref{eq:ch3_vpeak_dual} & \ref{sec:ch3_ashc} \\
+        \hline
+        Slew-rate bound of the carrier generator & \eqref{eq:ch3_sr} & \ref{sec:ch3_ashc} \\
+        \hline
+        Modulator gain and feedforward gains $F_m$, $K_{ff,v}$, $K_{ff,i}$ & \eqref{eq:ch3_Fm}, \eqref{eq:ch3_Kffv}, \eqref{eq:ch3_Kffi} & \ref{sec:ch3_ashc} \\
+        \hline
+        Type-III compensator and K-factor method & \eqref{eq:ch3_Gcs}, \eqref{eq:ch3_kfactor} & \ref{sec:ch3_comp} \\
+        \hline
+        Bounds on the load-channel gain $\gamma$ & \eqref{eq:ch3_loop_bound}, \eqref{eq:ch3_gamma_bound} & \ref{sec:ch3_comp} \\
+        \hline
+        Performance metrics & \eqref{eq:ch4_peak_dev}, \eqref{eq:ch4_settling_time}, \eqref{eq:ch4_line_reg}, \eqref{eq:ch4_load_reg_pct} & \ref{sec:ch3_simsetup} \\
+        \hline
+    \end{tabular}
+\end{table}

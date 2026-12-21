@@ -652,7 +652,7 @@ The dynamic and steady-state performance of each controller is measured in five 
     \item \textbf{Frequency-Domain Stability Margins ($f_c$ and $\text{PM}$):} The gain crossover frequency $f_c$ (where $|T_1(j2\pi f_c)| = 1$) and phase margin $\text{PM} = 180^\circ + \angle T_1(j2\pi f_c)$ evaluated across buck, nominal, and boost duty-cycle regimes.
 \end{itemize}
 
-Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and disturbance scenarios used in Chapter~IV.
+Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and disturbance scenarios used in Chapter~IV. The software, the folder structure and the steps needed to reproduce the runs are given in Appendix~B.
 
 \begin{table}[htbp]
     \centering
@@ -693,7 +693,7 @@ Each requirement of Table~\ref{tab:ch3_requirements} is tested by a named measur
     \item \textbf{Regulation (R8):} line and load regulation are computed from the sweeps with Equations~\eqref{eq:ch4_line_reg} to~\eqref{eq:ch4_load_reg}.
     \item \textbf{Constraint check (C4):} the simulated carrier peak $V_p$ is compared with the rail limit of Equation~\eqref{eq:ch3_gamma_bound}.
 \end{enumerate}
-A requirement that is not met is reported as such in Chapter~IV, with the margin by which it is missed.
+A requirement that is not met is reported as such in Chapter~IV, with the margin by which it is missed. Appendix~A (Table~\ref{tab:A_trace}) lists each requirement with the result that tests it.
 
 \section{Quality, Safety And Risk}
 \label{sec:ch3_risk}

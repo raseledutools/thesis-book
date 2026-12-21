@@ -56,6 +56,7 @@ To overcome this bandwidth limit without modifying the single-switch power stage
 \end{figure}
 
 \section{Background And Present State Of The Problem}
+\label{sec:ch1_bg}
 In a fixed-frequency voltage-mode controlled (VMC) CCM buck-boost converter, a linear Type-III error amplifier compensator is traditionally used to regulate the output voltage ($V_{out} = -12\,\text{V}$). Because the RHPZ introduces a $+20\,\text{dB/decade}$ magnitude slope coupled with an additional $-90^\circ$ phase lag, standard stability criteria require that the loop gain crossover frequency ($f_c$) must be restricted to less than $30\%$ of the worst-case RHPZ frequency. Under this tight bandwidth limit, the error amplifier responds slowly to abrupt disturbances, which causes large output voltage overshoots, deep undershoots, and prolonged settling times.
 
 The literature proposes several topological and control-level strategies to reduce RHPZ limitations. Operating in DCM removes the RHPZ entirely but incurs high switching stress and poor efficiency. Tri-state buck-boost topologies eliminate the RHPZ in CCM by inserting an auxiliary freewheeling switch across the inductor, yet they increase circuit complexity, gate-driver overhead, and cost. Current-mode control (CMC) simplifies loop compensation but suffers from subharmonic instability at duty cycles above $0.5$ (boost mode), requiring slope compensation that degrades transient speed.
@@ -80,11 +81,13 @@ The techniques reviewed in Chapter~II (Table~\ref{tab:ch2_lit_summary}) leave th
 Therefore, there is a need for a control scheme that rejects line and load disturbances within the switching cycle instead of through the RHPZ-limited feedback loop, that keeps the single-switch power stage and the fixed $200\,\text{kHz}$ switching frequency, and that retains a phase margin of about $45^\circ$ at the worst-case boost operating point, where the RHPZ is closest to the imaginary axis.
 
 \section{Problem Statement}
+\label{sec:ch1_prob}
 The problem addressed in this thesis is stated for a CCM inverting buck-boost converter with a single MOSFET and a freewheeling diode, a fixed switching frequency $f_s = 200\,\text{kHz}$, an input voltage $V_{in} = 10\text{--}14\,\text{V}$, a regulated output $V_{out} = -12\,\text{V}$, and a nominal load of $R = 10\,\Omega$ ($I_{out} = 1.2\,\text{A}$). The output is regulated by a Type-III voltage-mode loop. The task is to make the peak amplitude of the PWM carrier a function of both $V_{in}$ and $|I_{out}|$, and to choose the load-channel gain $\gamma$, so that the output-voltage deviation caused by a line step and by a load step is reduced without raising the switching frequency, adding a power switch, or sacrificing stability in the buck, nominal and boost modes.
 
 Two questions follow from this statement. First, can the load current be added to the carrier height without pushing the worst-case boost-mode phase margin below the design target of $45^\circ$? Second, how much of the improvement in peak deviation and settling time comes from the load channel, as opposed to the line channel already present in Single ASHC? The second question is answered by comparing Dual ASHC with Single ASHC, which is the special case $\gamma = 0$.
 
 \section{Objectives Of The Thesis}
+\label{sec:ch1_obj}
 To overcome the RHPZ bandwidth constraint and resolve the uncompensated load-transient limitation of existing Single ASHC converters, the specific objectives of this thesis are formulated as follows. Each objective carries a target that can be checked against the results of Chapter~IV:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.4em]
     \item To formulate a parasitic-inclusive averaged small-signal state-space model of the CCM inverting DC-DC buck-boost converter and derive its control-to-output ($G_{vd}$), audio susceptibility ($G_{vg}$), and output impedance ($Z_{out}$) transfer functions for the buck, nominal, and boost operating modes. \textit{Target:} report $f_0$ and $f_{z,\text{RHP}}$ for every mode and quantify the agreement with the simulated frequency response as a percentage error.
@@ -132,6 +135,7 @@ Table~\ref{tab:ch1_obj_map} links each objective to the result that tests it.
 \end{table}
 
 \section{Scope, Contributions And Limitations}
+\label{sec:ch1_scope}
 \subsection{Scope}
 The study covers a CCM inverting buck-boost converter with a single MOSFET and Schottky diode at a fixed $200\,\text{kHz}$, an input range of $10\text{--}14\,\text{V}$, a $-12\,\text{V}$ output, and load steps between $20\,\Omega$ and $10\,\Omega$. The controller is an analog, voltage-mode scheme with a Type-III compensator. Validation is by switching-level simulation in MATLAB/Simulink with Simscape Electrical blocks, supported by small-signal Bode analysis in the buck, nominal and boost modes. Hardware fabrication, DCM operation and non-inverting topologies are outside the scope.
 
@@ -158,3 +162,5 @@ This thesis is organized into five chapters that move from theoretical modelling
 \textbf{Chapter IV} presents the MATLAB/Simulink models and the frequency-domain (Bode) and time-domain simulation results, benchmarking Classical BBC, Single ASHC, and Proposed Dual ASHC across line transients, load transients, and steady-state regulation.
 
 \textbf{Chapter V} summarizes the key findings and engineering contributions of the research, acknowledges the limitations of the present simulation-based study, and recommends promising directions for future hardware prototyping and digital control extensions.
+
+\textbf{The appendices} give supporting material. Appendix~A collects derived results and the traceability of each requirement to its result, Appendix~B lists the software, the repository structure and the steps to reproduce the simulations, and Appendix~C states that no dataset was used. Appendix~D is the professional-practice and graduate-attribute evidence: it maps the thesis to the course outcomes of EEE~4000, the BAETE programme outcomes, the knowledge profile and the complex-problem and complex-activity attributes, and records the sustainability, ethics, teamwork, project-management, cost and communication aspects of the work.
