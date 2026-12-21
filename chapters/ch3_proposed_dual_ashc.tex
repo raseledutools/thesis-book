@@ -138,7 +138,7 @@ The tools used in the study are listed in Table~\ref{tab:ch3_tools} together wit
         \hline
         \rowcolor{tblhead} \textbf{Tool} & \textbf{Use in this thesis} & \textbf{Limitation} \\
         \hline
-        MATLAB/Simulink with Simscape Electrical & Switching-level, closed-loop simulation of the Classical, Single ASHC and Dual ASHC converters (Chapter~IV) & Switch and diode are parasitic-resistance models; no thermal behaviour, inductor saturation, PCB parasitics or EMI; the Type-III compensator is continuous-time, so op-amp bandwidth limits are not seen \\
+        MATLAB/Simulink with Simscape & Switching-level, closed-loop simulation of the Classical, Single ASHC and Dual ASHC converters (Chapter~IV) & Switch and diode are parasitic-resistance models; no thermal behaviour, inductor saturation, PCB parasitics or EMI; the Type-III compensator is continuous-time, so op-amp bandwidth limits are not seen \\
         \hline
         MATLAB scripts & Transfer functions, K-factor compensator design, Bode plots, crossover frequency and phase margin & Linear small-signal models; valid well below $f_s/2$ and blind to intra-cycle ripple and large-signal non-linearity~[1] \\
         \hline
@@ -614,7 +614,7 @@ Figure~\ref{fig:ch3_flowchart} summarizes the complete design workflow, and Tabl
 
 \section{Simulation Setup And Performance Evaluation Criteria}
 \label{sec:ch3_simsetup}
-To validate the theoretical design and dynamic performance of the proposed Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme, switching-level simulations are carried out in MATLAB/Simulink using Simscape Electrical physical modelling blocks. All converter configurations are evaluated under identical power-stage operating conditions at a constant switching frequency of $f_s = 200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$). Each time-domain simulation runs over a total duration of $40\,\text{ms}$, allowing the converter to reach steady-state regulation at $V_{out} = -12\,\text{V}$ before controlled line or load step perturbations are injected at $t_{\text{step}} = 20\,\text{ms}$.
+To validate the theoretical design and dynamic performance of the proposed Dual Adaptive Sawtooth Height Control (Dual ASHC) scheme, switching-level simulations are carried out in MATLAB/Simulink using Simscape physical modelling blocks. All converter configurations are evaluated under identical power-stage operating conditions at a constant switching frequency of $f_s = 200\,\text{kHz}$ ($T_s = 5\,\mu\text{s}$). Each time-domain simulation runs over a total duration of $40\,\text{ms}$, allowing the converter to reach steady-state regulation at $V_{out} = -12\,\text{V}$ before controlled line or load step perturbations are injected at $t_{\text{step}} = 20\,\text{ms}$.
 
 For a fair comparison, three closed-loop control strategies are implemented and tested under identical disturbance profiles:
 \begin{enumerate}[leftmargin=0.8cm, itemsep=0.35em]
@@ -678,7 +678,7 @@ Table~\ref{tab:ch4_sim_setup} summarizes the simulation testbed parameters and d
         \hline
         Load Step-Up Test & $+100\%$ load step ($R: 20\,\Omega \to 10\,\Omega$, $0.6\,\text{A} \to 1.2\,\text{A}$) at $t = 20\,\text{ms}$, $V_{in} = 12\,\text{V}$ \\
         \hline
-        Total Simulation Horizon & $40\,\text{ms}$ (Variable-step stiff solver) \\
+        Total Simulation Horizon & $40\,\text{ms}$ (Variable-step solver, automatic selection) \\
         \hline
     \end{tabular}
 \end{table}

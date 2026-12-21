@@ -37,7 +37,7 @@ Figure~\ref{fig:ch4_dual_ashc_simulink} illustrates the complete closed-loop MAT
 \end{figure}
 
 \subsection{Variable Sawtooth Generator And NPG Subsystem}
-Figure~\ref{fig:ch4_ashc_subsystem} details the internal Simscape Electrical circuit of the variable sawtooth height generator subsystem. An operational amplifier and PNP transistor form a voltage-controlled current source powered by a $15\,\text{V}$ auxiliary DC rail, linearly charging timing capacitor $C_{11} = 1\,\text{nF}$ during each $5\,\mu\text{s}$ switching period. A $200\,\text{kHz}$ Narrow Pulse Generator ($5\,\text{V}$ pulse amplitude) drives the NPN discharge transistor to reset $C_{11}$ synchronously at the end of every cycle, and an output buffer amplifier ($\beta = 1.83$) scales the ramp to match the PWM comparator window.
+Figure~\ref{fig:ch4_ashc_subsystem} details the internal Simscape circuit of the variable sawtooth height generator subsystem. An operational amplifier and PNP transistor form a voltage-controlled current source powered by a $15\,\text{V}$ auxiliary DC rail, linearly charging timing capacitor $C_{11} = 1\,\text{nF}$ during each $5\,\mu\text{s}$ switching period. A $200\,\text{kHz}$ Narrow Pulse Generator ($5\,\text{V}$ pulse amplitude) drives the NPN discharge transistor to reset $C_{11}$ synchronously at the end of every cycle, and an output buffer amplifier ($\beta = 1.83$) scales the ramp to match the PWM comparator window.
 
 \begin{figure}[htbp]
     \centering
@@ -329,7 +329,7 @@ The numbers of this chapter carry four kinds of uncertainty.
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.35em]
     \item \textbf{Metric definition.} Settling time depends on the $\pm 2\%$ band ($\pm 0.24\,\text{V}$) and peak deviation on the pre-step value, both fixed in Section~\ref{sec:ch3_simsetup}. A different band would change the settling times of Table~\ref{tab:ch4_direct_comparison}, especially for Classical BBC, which does not enter the band within the $20\,\text{ms}$ window.
     \item \textbf{Observation window.} The regulation values are finite-horizon figures over $20\,\text{ms}$. Classical BBC and Single ASHC had not converged by $40\,\text{ms}$, so their regulation figures are not steady-state limits.
-    \item \textbf{Solver.} A variable-step stiff solver was used. The solver tolerances were not varied, so the sensitivity of the readings to them was not measured.
+    \item \textbf{Solver.} A variable-step solver with automatic selection was used. The solver tolerances were not varied, so the sensitivity of the readings to them was not measured.
     \item \textbf{Single run.} Each scenario was simulated once with nominal parameter values. No repeated runs or parameter sampling were carried out, so no confidence interval can be given.
 \end{itemize}
 
