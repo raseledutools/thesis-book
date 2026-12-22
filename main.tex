@@ -188,6 +188,8 @@
 \addcontentsline{toc}{chapter}{References}
 \input{reference}
 
+% Contents: "APPENDIX A" instead of "CHAPTER A". Written BEFORE the page break so it precedes the first appendix entry in the .toc file.
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{APPENDIX }}
 % --- Appendices (DUET 2026 format): APPENDIX A ... D, 16 pt bold centred CAPITAL heading,
 %     sections numbered A.1, D.1 ..., floats numbered Figure A.1, Table D.1 ... ---
 \clearpage
@@ -199,8 +201,6 @@
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\centering}
   {\fontsize{16}{20}\selectfont APPENDIX \thechapter}{-6pt}{\fontsize{16}{20}\selectfont}
-% Contents: "APPENDIX A" instead of "CHAPTER " for the entries that follow
-\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{APPENDIX }}
 
 \include{chapters/appendix_a}
 \include{chapters/appendix_b}
