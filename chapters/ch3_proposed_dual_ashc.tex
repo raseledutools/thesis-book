@@ -224,7 +224,7 @@ Accordingly, the steady-state conduction efficiency $\eta(D)$ of the power stage
     \label{eq:ch2_efficiency}
 \end{equation}
 
-Equations~\eqref{eq:ch2_m_nonideal} and~\eqref{eq:ch2_efficiency} reveal that as duty cycle $D$ increases in boost mode ($D > 0.5$), the parasitic loss term in the denominator scales inversely with $(1-D)^2$. Both the achievable output voltage and the conversion efficiency therefore fall off sharply at high duty cycles, so a slightly larger steady-state duty cycle ($D \approx 0.55\text{--}0.60$ at $V_{in} = 10\,\text{V}$) than the ideal value ($0.545$) is needed to maintain $|V_{out}| = 12\,\text{V}$.
+Equations~\eqref{eq:ch2_m_nonideal} and~\eqref{eq:ch2_efficiency} reveal that as duty cycle $D$ increases in boost mode ($D > 0.5$), the parasitic loss term in the denominator scales inversely with $(1-D)^2$. Both the achievable output voltage and the conversion efficiency therefore fall off sharply at high duty cycles, so a slightly larger steady-state duty cycle ($D \approx 0.55\text{--}0.60$ at $V_{in} = 10\,\text{V}$) than the ideal value ($0.545$) is needed to maintain $|V_{out}| = 12\,\text{V}$. Figure~\ref{fig:ch2_nonideal_curve} shows these trends.
 
 \input{figures/ch2/fig_2_7}
 
@@ -324,7 +324,7 @@ Setting $\tilde{d}(s) = 0$ and $\tilde{v}_{in}(s) = 0$ yields the open-loop outp
     Z_{out}(s) = -\left.\frac{\tilde{v}_{out}(s)}{\tilde{i}_{out}(s)}\right|_{\tilde{d}=0,\,\tilde{v}_{in}=0} = Z_{out0} \frac{\left(1 + \dfrac{s}{\omega_{z,\text{ESR}}}\right)\left(1 + \dfrac{s L}{r_{\text{eq}}}\right)}{1 + \dfrac{s}{Q\omega_0} + \dfrac{s^2}{\omega_0^2}}, \qquad Z_{out0} \approx \frac{r_{\text{eq}}}{(1-D)^2}
     \label{eq:ch2_Zout}
 \end{equation}
-Equation~\eqref{eq:ch2_Zout} shows why load transients are severe in CCM buck-boost converters: the DC output impedance $Z_{out0}$ is magnified by $1/(1-D)^2$, and the inductive zero ($sL/r_{\text{eq}}$) causes $|Z_{out}(j\omega)|$ to peak sharply around $\omega_0$.
+Equation~\eqref{eq:ch2_Zout} shows why load transients are severe in CCM buck-boost converters: the DC output impedance $Z_{out0}$ is magnified by $1/(1-D)^2$, and the inductive zero ($sL/r_{\text{eq}}$) causes $|Z_{out}(j\omega)|$ to peak sharply around $\omega_0$. Figure~\ref{fig:ch2_ol_block} shows how the control, line and load paths combine, and Figure~\ref{fig:ch2_gvd_bode} plots the corresponding open-loop Bode responses.
 
 \input{figures/ch2/fig_2_9}
 
@@ -336,7 +336,7 @@ Because the converter must regulate $V_{out} = -12\,\text{V}$ across $V_{in} \in
     \frac{d\omega_{z,\text{RHP}}}{dD} = -\frac{R(1-D^2)}{D^2 L} < 0
     \label{eq:ch2_dwz_dD}
 \end{equation}
-Consequently, the worst-case dynamic stability condition always occurs at minimum input voltage ($V_{in,\min} = 10\,\text{V}$) and heavy load ($R_{\min}$), where $D$ is maximum and the RHPZ migrates closest to the imaginary axis.
+Consequently, the worst-case dynamic stability condition always occurs at minimum input voltage ($V_{in,\min} = 10\,\text{V}$) and heavy load ($R_{\min}$), where $D$ is maximum and the RHPZ migrates closest to the imaginary axis. Figure~\ref{fig:ch2_audio_zout} compares the audio susceptibility and output impedance across the three operating modes.
 
 \input{figures/ch2/fig_2_12}
 
