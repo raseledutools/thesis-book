@@ -56,8 +56,8 @@ jobs:
           cp error.txt build-logs/error.txt
           git add -f build-logs/error.txt
           git commit -m "ci: add build error log [skip ci]" || true
-          git pull --rebase origin main || true
-          git push origin HEAD:main || true
+          git pull --rebase origin "$GITHUB_REF_NAME" || true
+          git push origin HEAD:"$GITHUB_REF_NAME" || true
 
       - name: Fail job if LaTeX failed
         if: steps.latex.outcome == 'failure'
@@ -69,15 +69,21 @@ jobs:
           name: thesis-pdf
           path: main.pdf
 
-      # Every successful build on main replaces the "latest" release with the fresh PDF
-      - name: Publish PDF to Release
+      - name: Make Word files from the PDF
+        id: docx
+        run: |
+          pip install pymupdf python-docx pdf2docx
+          python scripts/make_docx.py
+
+      # Each successful build on main adds a new release; older releases are kept
+      - name: Publish PDF and Word files to Release
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp main.pdf thesis.pdf
-          gh release delete latest --cleanup-tag --yes || true
-          gh release create latest thesis.pdf \
+          gh release create "build-${{ github.run_number }}" thesis.pdf thesis-exact.docx thesis-editable.docx \
             --target "${{ github.sha }}" \
-            --title "Thesis PDF (build #${{ github.run_number }})" \
+            --latest \
+            --title "Thesis (build #${{ github.run_number }})" \
             --notes "Auto-built from commit ${{ github.sha }} on $(date -u +'%Y-%m-%d %H:%M UTC')."
