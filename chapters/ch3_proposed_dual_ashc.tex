@@ -84,7 +84,7 @@ Table~\ref{tab:ch3_requirements} fixes the quantities that the design of this ch
 \label{sec:ch3_alt}
 \subsection{Control-Scheme Alternatives}
 \label{sec:ch3_alt_ctrl}
-Six ways of improving the transient response of a CCM inverting buck-boost converter were considered. Classical voltage-mode control (VMC) with a Type-III compensator is the baseline. Current-mode control (CMC), Discontinuous Conduction Mode (DCM) operation and the tri-state topology are the remedies reviewed in Chapter~II~[8], [11], [13], [15], [16]. Single ASHC~[4] and the proposed Dual ASHC complete the list. Each was scored from $1$ (poor) to $5$ (best) against the five criteria of Table~\ref{tab:ch3_alternatives}, which are weighted by their importance for the requirements of Table~\ref{tab:ch3_requirements}:
+Six ways of improving the transient response of a CCM inverting buck-boost converter were considered. Classical voltage-mode control (VMC) with a Type-III compensator is the baseline. Current-mode control (CMC), Discontinuous Conduction Mode (DCM) operation and the tri-state topology are the remedies reviewed in Chapter~II~[7], [8], [14], [20], [21]. Single ASHC~[4] and the proposed Dual ASHC complete the list. Each was scored from $1$ (poor) to $5$ (best) against the five criteria of Table~\ref{tab:ch3_alternatives}, which are weighted by their importance for the requirements of Table~\ref{tab:ch3_requirements}:
 \begin{itemize}[leftmargin=0.8cm, itemsep=0.3em]
     \item \textbf{Line-step suppression ($25\%$)}, from R5 and R7.
     \item \textbf{Load-step suppression ($25\%$)}, from R6 and R8.
@@ -119,7 +119,7 @@ Six ways of improving the transient response of a CCM inverting buck-boost conve
     \end{tabular}
 \end{table}
 
-The scores for the three simulated schemes rest on the results of Chapter~IV. Classical VMC deviates by $6.66\,\text{V}$ under the line step and $0.68\,\text{V}$ under the load step, Single ASHC by $0.99\,\text{V}$ and $0.75\,\text{V}$, and Dual ASHC by $0.24\,\text{V}$ and $0.51\,\text{V}$ (Table~\ref{tab:ch4_direct_comparison}). Single ASHC therefore earns a high line score but a load score no better than the baseline, which is the gap stated in Chapter~I. The scores for current-mode control, DCM and the tri-state topology come from the literature of Chapter~II and are qualitative. Current-mode control needs a stabilising ramp above $D = 0.5$~[13], [16]. DCM removes the RHPZ at the price of higher peak and RMS currents~[2], [14]. The tri-state topology removes it with an auxiliary freewheeling switch and its gate driver~[8], [11]. Dual ASHC scores $3$ for stability because its worst-case boost-mode phase margin of $43.94^\circ$ is about $1^\circ$ below the $45^\circ$ target (Table~\ref{tab:ch4_stability_margins}).
+The scores for the three simulated schemes rest on the results of Chapter~IV. Classical VMC deviates by $6.66\,\text{V}$ under the line step and $0.68\,\text{V}$ under the load step, Single ASHC by $0.99\,\text{V}$ and $0.75\,\text{V}$, and Dual ASHC by $0.24\,\text{V}$ and $0.51\,\text{V}$ (Table~\ref{tab:ch4_direct_comparison}). Single ASHC therefore earns a high line score but a load score no better than the baseline, which is the gap stated in Chapter~I. The scores for current-mode control, DCM and the tri-state topology come from the literature of Chapter~II and are qualitative. Current-mode control needs a stabilising ramp above $D = 0.5$~[14], [21]. DCM removes the RHPZ at the price of higher peak and RMS currents~[2], [6]. The tri-state topology removes it with an auxiliary freewheeling switch and its gate driver~[7], [8]. Dual ASHC scores $3$ for stability because its worst-case boost-mode phase margin of $43.94^\circ$ is about $1^\circ$ below the $45^\circ$ target (Table~\ref{tab:ch4_stability_margins}).
 
 The weights and scores are the author's engineering judgement, so the ranking was tested against two other weightings. With equal weights of $20\%$, Dual ASHC scores $4.00$ and the next best schemes, the tri-state topology and Single ASHC, score $3.40$. With the hardware-related criteria raised to $30\%$ (simplicity), $20\%$ (stability) and $20\%$ (efficiency) and the two transient criteria lowered to $15\%$ each, Dual ASHC scores $3.95$ against $3.50$ for Single ASHC. Dual ASHC ranks first in all three cases, whereas the order of the other schemes changes. Dual ASHC is therefore selected.
 
@@ -229,7 +229,7 @@ Equations~\eqref{eq:ch2_m_nonideal} and~\eqref{eq:ch2_efficiency} reveal that as
 \input{figures/ch2/fig_2_7}
 
 \subsection{Parasitic-Inclusive State-Space Averaging (SSA) Model}
-To derive the small-signal transfer functions for controller synthesis, the State-Space Averaging (SSA) methodology~[1], [19] is applied to the non-ideal inverting buck-boost converter. Adopting the positive output-magnitude convention $y(t) = v_o(t) = |v_{out}(t)|$, the state vector $\mathbf{x}(t)$, input vector $\mathbf{u}(t)$, and scalar output $y(t)$ are defined as:
+To derive the small-signal transfer functions for controller synthesis, the State-Space Averaging (SSA) methodology~[1], [34] is applied to the non-ideal inverting buck-boost converter. Adopting the positive output-magnitude convention $y(t) = v_o(t) = |v_{out}(t)|$, the state vector $\mathbf{x}(t)$, input vector $\mathbf{u}(t)$, and scalar output $y(t)$ are defined as:
 \begin{equation}
     \mathbf{x}(t) = \begin{bmatrix} i_L(t) \\ v_C(t) \end{bmatrix}, \qquad
     \mathbf{u}(t) = \begin{bmatrix} V_{in}(t) \\ V_{fd} \end{bmatrix}, \qquad
@@ -499,7 +499,7 @@ where $T_1(s) = F_m G_c(s) G_{vd}(s) H(s)$ is the compensated open-loop gain. Eq
 The Type-III compensator is designed on the model of Section~\ref{sec:ch3_model}, and the load-channel gain $\gamma$ of Section~\ref{sec:ch3_ashc} is then bounded so that the phase-margin and rail-headroom limits (R4 and C4 of Table~\ref{tab:ch3_requirements}) hold in all three operating modes.
 
 \subsection{Type-III Compensator Synthesis Via K-Factor Method}
-To ensure zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[7] (Figure~\ref{fig:ch3_type3}).
+To ensure zero steady-state voltage error and provide adequate phase boost across the LC double pole and RHPZ, a Type-III error amplifier network is synthesized using the K-factor method~[10] (Figure~\ref{fig:ch3_type3}).
 
 \input{figures/ch3/fig_3_7}
 

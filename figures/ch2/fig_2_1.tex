@@ -29,11 +29,11 @@
   % Branch 1: topological modifications
   \node[cat, text width=6.2cm] (Topo) at (7.20,-1.75) {Topological Modifications};
   \node[leafw] (DCM) at (4.20,-3.75) {%
-    \footnotesize\textbf{DCM Operation [2], [14]}\\[1pt]
+    \footnotesize\textbf{DCM Operation [2], [6]}\\[1pt]
     Eliminates RHPZ\\[1pt]
     \color{black!70}High ripple, stress \& EMI};
   \node[leafw] (TriState) at (10.20,-3.75) {%
-    \footnotesize\textbf{Tri-State BBC [8], [11]}\\[1pt]
+    \footnotesize\textbf{Tri-State BBC [7], [8]}\\[1pt]
     Freewheeling removes RHPZ\\[1pt]
     \color{black!70}Extra MOSFET \& driver cost};
   \draw[arrow] (Root.south) -- (Topo.north);
@@ -54,15 +54,15 @@
 
   % Row 1
   \node[leaf] (VMC) at (2.25,-10.0) {%
-    \footnotesize\textbf{Classical VMC [7]}\\[1pt]
+    \footnotesize\textbf{Classical VMC [10]}\\[1pt]
     Type-III Compensator\\[1pt]
     \color{black!70}Bandwidth capped by RHPZ};
   \node[leaf] (SMC) at (7.20,-10.0) {%
-    \footnotesize\textbf{Sliding-Mode [17]}\\[1pt]
+    \footnotesize\textbf{Sliding-Mode [19]}\\[1pt]
     Fast large-signal response\\[1pt]
     \color{black!70}Variable $f_s$ \& chattering};
   \node[leaf] (Hybrid) at (12.15,-10.0) {%
-    \footnotesize\textbf{Hybrid FF + FB [10]}\\[1pt]
+    \footnotesize\textbf{Hybrid FF + FB [12]}\\[1pt]
     Voltage-mode Buck only\\[1pt]
     \color{black!70}Minimum-phase (no RHPZ)};
   \draw[arrow] (Lin.south) -- (VMC.north);
@@ -71,11 +71,11 @@
 
   % Row 2
   \node[leaf] (CMC) at (2.25,-12.65) {%
-    \footnotesize\textbf{CMC [15], [16]}\\[1pt]
+    \footnotesize\textbf{CMC [20], [21]}\\[1pt]
     Peak / Average Current\\[1pt]
     \color{black!70}Slope comp.\ needed ($D>0.5$)};
   \node[leaf] (FOPID) at (7.20,-12.65) {%
-    \footnotesize\textbf{Fractional-Order [18]}\\[1pt]
+    \footnotesize\textbf{Fractional-Order [22]}\\[1pt]
     FOPID loop shaping\\[1pt]
     \color{black!70}High analog/digital complexity};
   \node[singlebox] (Single) at (12.15,-12.65) {%
@@ -88,7 +88,7 @@
 
   % Row 3
   \node[leaf] (SDC) at (2.25,-15.45) {%
-    \footnotesize\textbf{Solid-Duty Control [9]}\\[1pt]
+    \footnotesize\textbf{Solid-Duty Control [11]}\\[1pt]
     Duty clamping on load step\\[1pt]
     \color{black!70}Line transients uncompensated};
   \node[dualbox] (Dual) at (12.15,-15.45) {%
@@ -99,6 +99,6 @@
   \draw[->, very thick, teal!80!black] (Single.south) -- (Dual.north);
 \end{tikzpicture}%
   }
-  \caption[Classification of RHPZ mitigation techniques in CCM buck-boost converters]{Classification of RHPZ mitigation techniques in CCM buck-boost converters (based on~[3], [8]--[13]).}
+  \caption[Classification of RHPZ mitigation techniques in CCM buck-boost converters]{Classification of RHPZ mitigation techniques in CCM buck-boost converters (based on~[3], [7], [8], [11]--[14]).}
   \label{fig:ch2_classification}
 \end{figure}
