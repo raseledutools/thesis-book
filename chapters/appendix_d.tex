@@ -300,19 +300,19 @@ The likelihood and impact ratings are the authors' own judgement.
 \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{2.05cm}|}{\textbf{Date}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.40cm}|}{\textbf{Progress reviewed}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.25cm}|}{\textbf{Decision / feedback}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.00cm}|}{\textbf{Action taken}} & \multicolumn{1}{|>{\centering\arraybackslash}p{2.05cm}|}{\textbf{Supervisor's initial}} \\
 \hline
 \endhead
-19/01/2026 &  &  &  &  \\[22pt] \hline
-20/02/2026 &  &  &  &  \\[22pt] \hline
-21/04/2026 &  &  &  &  \\[22pt] \hline
-25/06/2026 &  &  &  &  \\[22pt] \hline
-15/08/2026 &  &  &  &  \\[22pt] \hline
-20/10/2026 &  &  &  &  \\[22pt] \hline
-03/12/2026 &  &  &  &  \\[22pt] \hline
-15/12/2026 &  &  &  &  \\[22pt] \hline
-24/12/2026 & Review of submitted draft copy, formatting checklist, figures, references and Appendix D records. & Rename Contents to LIST OF CONTENTS, add references to Figs. 1.1, 2.1--2.11 and 3.1--3.9, minimize heading gaps (e.g., p. 59), follow IEEE reference format and complete Appendix D.10 records. & Applying figure references, tightening heading spacing, reformatting IEEE references and updating Appendix D.10. &  \\[22pt] \hline
+19/01/2026 & Thesis topic selection and proposal for CCM inverting buck-boost converter transient control (10--14\,V to $-12$\,V, 200\,kHz). & Focus on single-switch power stage with simulation-based validation; review adaptive-ramp baselines such as Single ASHC. & Finalized research objectives, scope, and work plan; initiated literature review. &  \\ \hline
+20/02/2026 & Literature review on DCM, tri-state, CMC, and Single ASHC; identification of research gaps. & Quantify RHPZ bandwidth limitation and lack of load-step compensation in Single ASHC; review IEC/IEEE codes. & Drafted Chapter II literature review and standards table; defined Dual ASHC concept ($V_{in}$ and $|I_{out}|$ channels). &  \\ \hline
+21/04/2026 & Parasitic-inclusive state-space averaged model, control-to-output transfer function, and RHPZ analysis. & Quantitatively evaluate design alternatives; derive analytical bound on load-gain coefficient to ensure stability. & Established weighted selection matrix; derived stability constraint on load channel gain coefficient $\gamma$. &  \\ \hline
+25/06/2026 & Type-III compensator design, analog conditioning circuit, and variable sawtooth generator concept. & Select $\gamma$ conservatively for boost-mode stability; verify multi-mode loop margins before transient sweeps. & Set load-gain coefficient $\gamma = 0.10$; implemented switching-level models in MATLAB/Simulink/Simscape. &  \\ \hline
+15/08/2026 & Baseline and Dual ASHC Simulink models; analytical vs.\ simulation duty cycle and sawtooth peak checks; Bode plots. & Report boost-mode phase margin shortfall honestly ($43.94^\circ$ vs.\ $45^\circ$ target); unify scenario testbenches. & Updated model validation table; documented loop margins; ran line and load step simulation sweeps. &  \\ \hline
+20/10/2026 & Transient response simulation results (line-step, load-step) and comparative performance evaluation. & Clearly explain load-transient trade-offs; use 20\,ms finite-horizon for regulation metrics; refine sensitivity analysis. & Extracted settling times and peak excursions; completed comparative tables and uncertainty discussion in Chapter IV. &  \\ \hline
+03/12/2026 & Full thesis draft (Chapters I--V) covering modeling, controller design, simulation results, and conclusions. & Migrate entire draft to the new DUET 2026 template; ensure complete traceability of objectives in Chapter IV. & Formatted manuscript into DUET 2026 template; drafted Appendices A, B, C, and D. &  \\ \hline
+15/12/2026 & Pre-submission draft including Appendices A--D, CO/PO evidence matrix, and defense presentation outline. & Refine Abstract to single-page, verify compensator equation consistency, and prepare slides for final review. & Verified course and program outcome evidence; finalized Abstract and thesis summary; prepared presentation slides. &  \\ \hline
+24/12/2026 & Review of submitted draft copy, formatting checklist, figures, references and Appendix D records. & Rename Contents to LIST OF CONTENTS, add references to Figs. 1.1, 2.1--2.11 and 3.1--3.9, minimize heading gaps (e.g., p. 59), follow IEEE reference format and complete Appendix D.10 records. & Added figure references, tightened heading spacing, reformatted IEEE references and updated Appendix D.10. &  \\[22pt] \hline
 \end{longtable}
 \endgroup
 
-To be completed by the authors from their meeting notes and initialled by the supervisor.
+To be initialled by the supervisor.
 
 \textbf{Quality assurance.} Designs and results were checked in four ways (Section~\ref{sec:ch3_risk}): the three controllers share one power stage, one disturbance profile and one set of formulas; every design value is listed once in Table~\ref{tab:ch3_params}; the analytical results are compared with the simulated ones (Table~\ref{tab:ch4_validation}); and results that depend on the observation window are labelled as finite-horizon figures. The text, equations and figure sources are kept under Git version control, and an automatic build compiles the whole document after each change (Appendix~\ref{app:B_repo}). Instrument calibration and repeat tests do not apply, because no hardware was used, and no repeated simulation runs were made (Section~\ref{sec:ch4_unc}).
 
