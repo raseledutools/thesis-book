@@ -1,7 +1,7 @@
 
 \chapter{PROFESSIONAL PRACTICE AND GRADUATE ATTRIBUTE EVIDENCE}
 \label{app:D}
-This appendix presents the professional, societal, managerial and financial dimensions of the work, and maps the thesis to the course outcomes (CO1--CO12) of EEE 4000, the programme outcomes (PO1--PO12) of BAETE, the knowledge profile (WK1--WK9), the attributes of a complex engineering problem (WP1--WP7) and complex engineering activities (EA1--EA5). Each claim refers to the section, figure, table or equation where the evidence is found. Dates, review feedback and supervisor meeting records are left blank, to be completed by hand.
+This appendix presents the professional, societal, managerial and financial dimensions of the work, and maps the thesis to the course outcomes (CO1--CO12) of EEE 4000, the programme outcomes (PO1--PO12) of BAETE, the knowledge profile (WK1--WK9), the attributes of a complex engineering problem (WP1--WP7) and complex engineering activities (EA1--EA5). Each claim refers to the section, figure, table or equation where the evidence is found. Supervisor meeting records are left blank, to be completed by hand.
 
 \section{Course Outcomes Of EEE 4000 And Their Evidence}
 The course outcomes of EEE 4000 are listed as issued by the department. The last column gives the sections of this thesis that provide the evidence.
@@ -51,7 +51,7 @@ Table~\ref{tab:D_po} shows, for each programme outcome, what must be demonstrate
 \textbf{PO4 Investigation}\newline\textbf{(CO4; WK8)} & Investigate complex problems using research methods: design of experiments, analysis and interpretation of data and synthesis of information to give valid conclusions. & \S\ref{sec:ch3_simsetup}--\ref{sec:ch3_verif}; \S\ref{sec:ch4_validation}; \S\ref{sec:ch4_bode}--\ref{sec:ch4_reg}; \S\ref{sec:ch4_unc} & The verification plan ties each requirement to a named measurement. The model was validated against stated tolerances ($\pm 10\%$ for $D$, $\pm 5\%$ for $V_p$), and the margins were read in three modes. A $5\%$ tolerance on $\beta$, $R_2$ and $C_{11}$ changes the loop gain by $-1.2$ to $+1.4\,\text{dB}$. Each scenario was simulated once, so no repeated-run statistics exist (\S\ref{sec:ch4_unc}). \\ \hline
 \textbf{PO5 Tool usage}\newline\textbf{(CO5; WK2, WK6)} & Create, select and apply appropriate techniques, resources and modern engineering and IT tools, including prediction and modelling, recognising their limitations. & Table~\ref{tab:ch3_tools}; \S\ref{sec:ch3_simsetup}; \S\ref{sec:ch4_models}; App.~B & MATLAB/Simulink with Simscape, MATLAB scripts and \LaTeX{} are listed with their use and limitation (no thermal, saturation or PCB effects; continuous-time compensator). The limits are carried into limitations L1 and L5 of \S\ref{sec:ch4_unc}. \\ \hline
 \textbf{PO6 The engineer and the world}\newline\textbf{(CO6; WK1, WK5, WK7)} & Analyse and evaluate the sustainable-development impacts of the solution on society, economy, environment, health and safety, law and culture. & \S\ref{sec:ch1_bg}; \S\ref{sec:ch2_std}; \S\ref{sec:ch3_risk}; D.6, D.7 & Impacts are discussed qualitatively. The quantitative indicator from Chapter~IV is the line-step deviation of $0.24\,\text{V}$ ($2.0\%$ of $12\,\text{V}$) for Dual ASHC against $6.66\,\text{V}$ ($55.5\%$) for Classical VMC, set against the $\pm 2\%$ to $\pm 5\%$ tolerance of sensitive loads (\S\ref{sec:ch1_bg}). No energy or emission figure is claimed, because no efficiency simulation was made. \\ \hline
-\textbf{PO7 Ethics}\newline\textbf{(CO7; WK9)} & Apply ethical principles and professional responsibility, follow norms of practice and relevant law, and show awareness of diversity and inclusion. & Declaration; \S\ref{sec:ch2_std}; \S\ref{sec:ch3_risk}; \S\ref{sec:ch4_lit}--\ref{sec:ch4_obj}; D.8; References & Unmet targets are reported as unmet: boost-mode phase margin $43.94^\circ$ against $45^\circ$, and Objective~1 only partly met. The published values of [4] are used only qualitatively because they are hardware results on a different power stage (L7). The $38$ references are cited in IEEE style. Similarity report and AI-use disclosure: D.8. \\ \hline
+\textbf{PO7 Ethics}\newline\textbf{(CO7; WK9)} & Apply ethical principles and professional responsibility, follow norms of practice and relevant law, and show awareness of diversity and inclusion. & Declaration; \S\ref{sec:ch2_std}; \S\ref{sec:ch3_risk}; \S\ref{sec:ch4_lit}--\ref{sec:ch4_obj}; D.8; References & Unmet targets are reported as unmet: boost-mode phase margin $43.94^\circ$ against $45^\circ$, and Objective~1 only partly met. The published values of [4] are used only qualitatively because they are hardware results on a different power stage (L7). The $38$ references are cited in IEEE style. AI-use disclosure: D.8. \\ \hline
 \textbf{PO8 Individual and collaborative team work}\newline\textbf{(CO8; WK9)} & Function effectively as an individual and as a member or leader of diverse, inclusive teams, including multidisciplinary settings. & D.9 & The two students shared the work (RACI matrix and contribution, D.9) and used feedback from the supervisor and department reviews (D.9, D.10). \\ \hline
 \textbf{PO9 Communication}\newline\textbf{(CO9)} & Communicate effectively and inclusively on complex engineering activities with engineers and society: reports, design documentation, presentations, taking audience differences into account. & Whole report; \S\ref{sec:ch4_results} figures and tables; \S\ref{sec:ch5_concl}; D.13 & The chapters follow the DUET 2026 structure. Objectives and targets (Table~\ref{tab:ch1_obj_map}) are traced to results (Table~\ref{tab:ch4_objectives}, Appendix~A), and every figure and table is cross-referenced. A non-technical summary is given in D.13. \\ \hline
 \textbf{PO10 Project management and finance}\newline\textbf{(CO10)} & Apply engineering management principles and economic decision-making to manage the project and its resources. & D.10, D.11; \S\ref{sec:ch3_risk} & The risk register (Table~\ref{tab:D_risk}) is built from the technical risks of \S\ref{sec:ch3_risk}. The work packages and Gantt chart are in D.10. The cost analysis in D.11 shows that the study had no cash cost to the authors, because the software was used under the university licence and no hardware was bought. \\ \hline
@@ -190,8 +190,6 @@ All results come from the authors' own simulations. Targets that were not met or
 
 All figures were prepared by the authors. The diagrams of Chapters~II and~III are drawn by the authors from \LaTeX{} (TikZ) source kept in the repository, and the waveforms, Bode plots and Simulink screenshots of Chapter~IV were produced from the authors' models. Diagrams adapted from published topologies and methods cite their sources in the captions; no image is reproduced from a published source, so no reproduction permission is needed.
 
-Similarity report: the similarity check had not been run when this appendix was written. The similarity index and the tool used will be stated here once the report is obtained from the department.
-
 Disclosure of AI-tool use: AI tools were used as writing and typesetting assistants. Claude (Anthropic) was used for \LaTeX{} formatting, language editing, and consistency checks of the text and appendices. The AI tools did not run the simulations; the models, parameters, simulation results and design decisions are the authors' own.
 
 \section{Teamwork, Leadership And RACI}
@@ -235,9 +233,8 @@ Rasel Mia led design and simulation; Md. Maidul Islam led the literature review,
 \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{4.30cm}|}{\textbf{Review (date)}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.90cm}|}{\textbf{Feedback received}} & \multicolumn{1}{|>{\centering\arraybackslash}p{3.30cm}|}{\textbf{Action taken}} & \multicolumn{1}{|>{\centering\arraybackslash}p{2.60cm}|}{\textbf{Where in thesis}} \\
 \hline
 \endhead
-Proposal defence (date: \rule{1.6cm}{0.4pt}) &  &  &  \\[18pt] \hline
-Progress / mid-term presentation (date: \rule{1.6cm}{0.4pt}) &  &  &  \\[18pt] \hline
-Pre-submission review (date: \rule{1.6cm}{0.4pt}) &  &  &  \\[18pt] \hline
+Proposal defence (6 July 2026) & (i) Identify the scheme as the proposed method. (ii) Add a comparison table, which the presentation did not have. & (i) The scheme is named the proposed Dual ASHC. (ii) Comparison tables were added. & \S\ref{sec:ch3_ashc}; Tables~\ref{tab:ch2_lit_summary} and~\ref{tab:ch4_direct_comparison} \\ \hline
+Pre-submission review (20 December 2026) & (i) Give references in IEEE style. (ii) Reduce the spacing gaps. (iii) Add the source to figures where it was missing. (iv) Correct the \LaTeX{} formatting. & (i) References set in IEEE style. (ii) Gap between paragraphs reduced. (iii) Source notes added to figure captions. (iv) Formatting revised. & References; Chapters~II--III figures; whole report \\ \hline
 \end{longtable}
 \endgroup
 
@@ -379,8 +376,7 @@ Current-mode control~[14], [21] & Control scheme & Not assessed & Needs slope co
 \rowcolor{tblhead} \multicolumn{1}{|>{\centering\arraybackslash}p{4.90cm}|}{\textbf{Activity / item}} & \multicolumn{1}{|>{\centering\arraybackslash}p{2.20cm}|}{\textbf{Date}} & \multicolumn{1}{|>{\centering\arraybackslash}p{6.90cm}|}{\textbf{Details and evidence}} \\
 \hline
 \endhead
-Proposal presentation & \rule{1.6cm}{0.4pt} &  \\ \hline
-Progress / mid-term presentation & \rule{1.6cm}{0.4pt} &  \\ \hline
+Proposal presentation & 6 July 2026 &  \\ \hline
 Final defence & \rule{1.6cm}{0.4pt} &  \\ \hline
 Paper / poster submitted (if any) & --- & None \\ \hline
 Non-technical summary for stakeholders & --- & Given below \\ \hline
@@ -416,7 +412,7 @@ Appendix D & CO6--CO12 & PO6--PO12 & WK5, WK7, WK9 & --- & EA1 & SDG 7, SDG 9 \\
 \endgroup
 
 
-The review and meeting records for PO8 are completed by hand, PO12 is covered by a reasoned statement of non-applicability (D.12), and EA5 is not claimed (D.5).
+The meeting records for PO8 are completed by hand, PO12 is covered by a reasoned statement of non-applicability (D.12), and EA5 is not claimed (D.5).
 
 \section{Supervisor's Verification And CO Attainment}
 To be completed by the supervisor or the board from the department's assessment rubrics.
